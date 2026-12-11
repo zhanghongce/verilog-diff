@@ -242,3 +242,6 @@ It is the safer checked region for the three Baseline A tools.
 The next validation step should be a single end-to-end RTL smoke test containing
 exactly the core listed above, followed by newer-tool sensitivity runs to see
 which exclusions are stable across releases.
+
+Use `./tools/check_subset design.v --tools` to check a provided source against
+this subset; see `docs/subset-checker.md` for details and limitations.

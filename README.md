@@ -64,6 +64,17 @@ structured records in [docs/findings](docs/findings).
 The conservative tested three-tool subset is summarized in
 [docs/common-subset.md](docs/common-subset.md).
 
+## Subset checker
+
+Check provided RTL and get mismatch-risk explanations:
+
+```sh
+./tools/check_subset design.v --top top_module --tools
+```
+
+See [docs/subset-checker.md](docs/subset-checker.md) for verdicts, JSON output,
+rule categories, and known limitations.
+
 The Lean scaffold is in
 [lean/VerilogSemantics.lean](lean/VerilogSemantics.lean) and builds with:
 
