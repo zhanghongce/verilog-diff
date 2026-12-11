@@ -61,6 +61,9 @@ recorded tool versions. Key differences include:
 Read the cross-tool analysis in [docs/report.md](docs/report.md) and the
 structured records in [docs/findings](docs/findings).
 
+The conservative tested three-tool subset is summarized in
+[docs/common-subset.md](docs/common-subset.md).
+
 The Lean scaffold is in
 [lean/VerilogSemantics.lean](lean/VerilogSemantics.lean) and builds with:
 
