@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_03_undriven_wire/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS undriven y=zzzzzzzz
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

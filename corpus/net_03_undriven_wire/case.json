@@ -1,0 +1,13 @@
+{
+  "id": "net_03_undriven_wire",
+  "title": "Observation of an undriven wire",
+  "category": "nets",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "What value is observed for an undriven wire at the first event boundary?",
+  "repeat": 3,
+  "timeout": 90
+}

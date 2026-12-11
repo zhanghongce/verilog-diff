@@ -1,0 +1,5 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_05_simulation_only_task/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.027s ---

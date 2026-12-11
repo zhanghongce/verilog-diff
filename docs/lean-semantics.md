@@ -1,0 +1,82 @@
+# Lean Semantic Handoff
+
+## Purpose
+
+The Lean model is not a claim that one Verilog semantics is universal. It is a
+profile-parameterized semantic core plus explicit treatment of behavioral
+differences discovered by the probe corpus.
+
+The compile-checked skeleton is in `lean/VerilogSemantics.lean`. It currently
+models:
+
+- Four-state versus two-state-zero value domains.
+- Unknown versus zero initial storage.
+- Timed versus ignored delays.
+- Unknown versus modulo out-of-range indexing.
+- Unknown versus zero division-by-zero results.
+- Deferred versus immediate initial-block nonblocking assignment.
+- Four-state net resolution versus first-driver and last-driver behavior.
+
+## Semantic axes
+
+| Axis | Icarus 11.0 | Verilator 4.038 | Yosys 0.51+46 |
+|---|---|---|---|
+| Native simulation | Yes | Yes, generated C++ | No native full simulation profile used |
+| Value domain | Four-state | Two-state-zero view | RTLIL four-state/symbolic representation |
+| Uninitialized reg | X | 0 | No runtime initial value asserted |
+| `#` delays | Timed | Ignored | Ignored for synthesis |
+| Out-of-range select/read | X | Modulo-like alias | Not established |
+| Division by zero | X | 0 | Not established |
+| Initial-block NBA | Deferred region | Converted to immediate behavior | Not a simulation oracle |
+| Conflicting continuous drivers | X resolution | Last driver in tested case | Constant 0 from first driver in tested case |
+| `fork` / `join` | Accepted | Unsupported | Unsupported |
+| `pullup` | Accepted and resolved | Unsupported | Unsupported by tested front end |
+
+The Yosys row is deliberately narrow. Yosys elaborates and transforms the
+design but does not provide the same runtime oracle as the two simulators.
+
+## Modelling requirements
+
+1. Represent width and signedness separately from raw bits.
+2. Keep a four-state value type available even for two-state tool profiles.
+3. Parameterize initial storage, delay, indexing, division-by-zero, scheduling,
+   and driver-conflict policies.
+4. Represent nonblocking assignment as a deferred effect in the general
+   semantics; a profile may collapse it for Verilator compatibility.
+5. Model races as sets or traces of allowed observations rather than choosing
+   one scheduler order in the common semantics.
+6. Keep elaboration/synthesis transforms in a distinct interpretation layer
+   from event-driven execution.
+7. Treat unsupported language constructs as an explicit front-end result, not
+   an arbitrary semantic value.
+8. Include observations such as X, Z, zero, and rejection as first-class
+   semantic outcomes.
+
+## Compile checks
+
+The scaffold proves representative inequalities for:
+
+- Division by zero: Icarus X versus Verilator zero.
+- Out-of-range select: Icarus X versus Verilator modulo-like selection.
+- Delay: Icarus observes 10 versus Verilator 0.
+- Initial state: Icarus X versus Verilator zero.
+- Conflicting drivers: all three Baseline A profiles produce different values.
+
+Run:
+
+```sh
+cd lean
+lake build
+```
+
+## Formalization backlog
+
+The next model increment should add:
+
+- Width inference and context-determined expression sizing.
+- Signed extension, truncation, and arithmetic operators.
+- A stratified event model with active, inactive, and NBA regions.
+- A small abstract syntax with elaboration into width-aware expressions.
+- Trace semantics for continuous assignments and net resolution.
+- Explicit front-end acceptance and diagnostic outcomes.
+- A translation-validation bridge for the executable probe corpus.

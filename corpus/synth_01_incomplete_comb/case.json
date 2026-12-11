@@ -1,0 +1,25 @@
+{
+  "id": "synth_01_incomplete_comb",
+  "title": "Incomplete combinational assignment and latch inference",
+  "category": "synthesis",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "dut",
+  "verilator_harness": {
+    "top": "dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "initial", "set": {"a": 0, "b": 0}, "outputs": ["y"]},
+      {"label": "selected", "set": {"a": 1, "b": 1}, "outputs": ["y"]},
+      {"label": "held", "set": {"a": 0, "b": 1}, "outputs": ["y"]}
+    ]
+  },
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "What value is observed initially and what storage does Yosys infer when an output is only conditionally assigned?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/expr_04_x_ternary/verilator-sim/build/sim
+
+--- stdout ---
+OBS ternary_unknown result=0101
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/expr_04_x_ternary/sources/tb.v:9: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

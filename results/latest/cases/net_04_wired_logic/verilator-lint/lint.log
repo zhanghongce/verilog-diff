@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_04_wired_logic/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_04_wired_logic/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_04_wired_logic/sources/dut.v:4:10: Unsupported: wand
+    4 |   output wand y_and,
+      |          ^~~~
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_04_wired_logic/sources/dut.v:5:10: Unsupported: wor
+    5 |   output wor y_or
+      |          ^~~
+%Error: Exiting due to 2 error(s)
+        ... See the manual and https://verilator.org for more assistance.
+--- result: exit=1 timeout=False elapsed=0.026s ---

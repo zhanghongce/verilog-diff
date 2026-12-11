@@ -1,0 +1,13 @@
+{
+  "id": "expr_01_divide_zero",
+  "title": "Division and modulo by zero",
+  "category": "expressions",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "What value results from runtime signed and unsigned division or modulo by zero?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,23 @@
+{
+  "id": "func_01_argument_width",
+  "title": "Function argument and return widths",
+  "category": "functions",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "function_dut",
+  "verilator_harness": {
+    "top": "function_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "function", "set": {"x": 165}, "outputs": ["y"]}
+    ]
+  },
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Are function argument truncation and zero-extension of the return value consistent?",
+  "repeat": 3,
+  "timeout": 90
+}

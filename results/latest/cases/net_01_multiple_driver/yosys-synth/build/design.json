@@ -1,0 +1,28 @@
+{
+  "creator": "Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)",
+  "modules": {
+    "multi_driver_dut": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_01_multiple_driver/sources/dut.v:1.1-4.10"
+      },
+      "ports": {
+        "y": {
+          "direction": "output",
+          "bits": [ "0" ]
+        }
+      },
+      "cells": {
+      },
+      "netnames": {
+        "y": {
+          "hide_name": 0,
+          "bits": [ "0" ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_01_multiple_driver/sources/dut.v:1.37-1.38"
+          }
+        }
+      }
+    }
+  }
+}

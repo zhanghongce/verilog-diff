@@ -1,0 +1,13 @@
+{
+  "id": "val_04_signed_arithmetic",
+  "title": "Signed division, modulo, comparison, and shifts",
+  "category": "values",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "Do tools agree on negative signed arithmetic and right-shift extension?",
+  "repeat": 3,
+  "timeout": 90
+}

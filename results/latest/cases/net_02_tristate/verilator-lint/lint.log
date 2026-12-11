@@ -1,0 +1,29 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'tri_dut'
+    1 | module tri_dut(
+      |        ^~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:13:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                        : ... In instance tb
+   13 |     #1 $display("OBS tristate_disabled y=%b", y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:15:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                        : ... In instance tb
+   15 |     #1 $display("OBS tristate_enabled y=%b", y);
+      |      ^
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:5:7: Signal is not used: 'phase'
+                                                                                                      : ... In instance tb
+    5 |   reg phase;
+      |       ^~~~~
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:4:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y'
+    4 |   wire y;
+      |        ^
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:4:8:      Example path: tb.y
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:9:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:3:7:      Example path: tb.data
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:4:8:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:4:8:      Example path: tb.y
+--- result: exit=0 timeout=False elapsed=0.027s ---

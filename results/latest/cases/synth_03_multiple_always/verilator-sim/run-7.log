@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_03_multiple_always/verilator-sim/build/sim
+
+--- stdout ---
+OBS multiple_always y=0
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

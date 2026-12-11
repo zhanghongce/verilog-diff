@@ -1,0 +1,15 @@
+{
+  "id": "mem_01_out_of_range_index",
+  "title": "Out-of-range memory read",
+  "category": "memories",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "memory_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "What value is read from a four-entry memory at index four?",
+  "repeat": 3,
+  "timeout": 90
+}

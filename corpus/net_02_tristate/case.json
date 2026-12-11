@@ -1,0 +1,24 @@
+{
+  "id": "net_02_tristate",
+  "title": "Conditional tri-state driver",
+  "category": "nets",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "tri_dut",
+  "verilator_harness": {
+    "top": "tri_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "disabled", "set": {"enable": 0, "data": 1}, "outputs": ["y"]},
+      {"label": "enabled", "set": {"enable": 1, "data": 1}, "outputs": ["y"]}
+    ]
+  },
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "How is high impedance represented and observed in disabled and enabled tri-state conditions?",
+  "repeat": 3,
+  "timeout": 90
+}

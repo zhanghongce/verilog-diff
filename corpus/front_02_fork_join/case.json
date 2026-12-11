@@ -1,0 +1,13 @@
+{
+  "id": "front_02_fork_join",
+  "title": "Fork/join front-end and scheduling support",
+  "category": "frontend",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "Is fork/join accepted, and what ordering or restriction is observable?",
+  "repeat": 5,
+  "timeout": 90
+}

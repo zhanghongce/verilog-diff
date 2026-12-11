@@ -1,0 +1,39 @@
+{
+  "creator": "Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)",
+  "modules": {
+    "multi_always_dut": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_03_multiple_always/sources/dut.v:1.1-12.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 2 ]
+        }
+      },
+      "cells": {
+      },
+      "netnames": {
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_03_multiple_always/sources/dut.v:2.14-2.15"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_03_multiple_always/sources/dut.v:3.14-3.15"
+          }
+        }
+      }
+    }
+  }
+}

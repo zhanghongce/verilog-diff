@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/sched_02_delay_ignored/verilator-sim/build/sim
+
+--- stdout ---
+OBS before_delay time=0
+OBS after_delay time=0
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/sched_02_delay_ignored/sources/tb.v:5: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

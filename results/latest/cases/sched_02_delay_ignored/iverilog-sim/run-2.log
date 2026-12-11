@@ -1,0 +1,7 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/sched_02_delay_ignored/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS before_delay time=0
+OBS after_delay time=10
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

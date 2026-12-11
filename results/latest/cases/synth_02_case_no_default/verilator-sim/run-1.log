@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_02_case_no_default/verilator-sim/build/sim
+
+--- stdout ---
+OBS uncovered y=0
+OBS covered y=1
+OBS held y=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

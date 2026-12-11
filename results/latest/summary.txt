@@ -1,0 +1,204 @@
+
+ela_01_parameter_override: Named parameter override and resulting port width
+  iverilog-sim     accepted           parameter_width o=a5
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           parameter_width o=a5
+  yosys-synth      accepted           -
+
+ela_02_generate_loop: Generate loop elaboration
+  iverilog-sim     accepted           generate_reverse y=1011
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           generated y=b
+  yosys-synth      accepted           -
+
+ela_03_port_width_mismatch: Connection to a mismatched module port width
+  iverilog-sim     accepted           mismatched_port out=05
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           mismatched_port out=05
+  yosys-synth      accepted           width4_dut=1
+
+ela_04_defparam: Out-of-line defparam override
+  iverilog-sim     accepted           defparam_width out=a5
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           defparam_width out=a5
+  yosys-synth      accepted           $paramod\def_width\WIDTH=s32'00000000000000000000000000001000=1
+
+expr_01_divide_zero: Division and modulo by zero
+  iverilog-sim     accepted           unsigned_divide=xx | unsigned_modulo=xx | signed_divide=xx
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           unsigned_divide=00 | unsigned_modulo=00 | signed_divide=00
+
+expr_02_out_of_range_select: Out-of-range bit select
+  iverilog-sim     accepted           out_of_range_bit=x | out_of_range_slice=xxxx
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           out_of_range_bit=1 | out_of_range_slice=0101
+
+expr_03_negative_shift: Shift by a negative signed amount
+  iverilog-sim     accepted           negative_left=00 | negative_right=00 | negative_ashr=ff
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           negative_left=00 | negative_right=00 | negative_ashr=ff
+
+expr_04_x_ternary: Ternary expression with an unknown condition
+  iverilog-sim     accepted           ternary_unknown result=xxxx
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           ternary_unknown result=0101
+
+front_01_preprocessor_tools: Tool-identifying preprocessor symbols
+  iverilog-sim     accepted           tool_id=1 tool_name=iverilog
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           tool_id=2 tool_name=verilator
+  yosys-read       accepted           tool_id=3 tool_name=yosys
+
+front_02_fork_join: Fork/join front-end and scheduling support
+  iverilog-sim     accepted           fork_second value=10 | fork_first value=11 | fork_final value=11
+  verilator-lint   rejected           0 warning(s)
+  verilator-sim    rejected           -
+  yosys-read       rejected           -
+
+front_03_sv_logic_1364: SystemVerilog logic under Verilog-2005 mode
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           1 warning(s)
+  verilator-sim    rejected           -
+  yosys-read       rejected           -
+
+front_04_sv_logic_2012: SystemVerilog logic under IEEE 1800-2012 mode
+  iverilog-sim     accepted           logic_mode y=1
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           logic_mode y=1
+  yosys-read       accepted           -
+
+front_05_simulation_only_task: Simulation-only $finish system task
+  iverilog-sim     accepted           simulation_only_task executed
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           simulation_only_task executed
+  yosys-read       rejected           -
+
+func_01_argument_width: Function argument and return widths
+  iverilog-sim     accepted           function_result y=05
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           function y=05
+  yosys-synth      accepted           -
+
+mem_01_out_of_range_index: Out-of-range memory read
+  iverilog-sim     accepted           out_of_range_memory data=xx
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           out_of_range_memory data=a5
+  yosys-synth      accepted           $meminit_v2=4, $memrd=1
+
+mem_02_out_of_range_write: Out-of-range memory write
+  iverilog-sim     accepted           out_of_range_write data=a5
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           after_write data=77
+  yosys-synth      accepted           $meminit_v2=5, $memrd=1
+
+net_01_multiple_driver: Conflicting continuous drivers
+  iverilog-sim     accepted           conflicting_drivers y=x
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           conflicting y=1
+  yosys-synth      accepted           -
+
+net_02_tristate: Conditional tri-state driver
+  iverilog-sim     accepted           tristate_disabled y=z | tristate_enabled y=1
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           disabled y=0 | enabled y=1
+  yosys-synth      accepted           $mux=1
+
+net_03_undriven_wire: Observation of an undriven wire
+  iverilog-sim     accepted           undriven y=zzzzzzzz
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           undriven y=00000000
+
+net_04_wired_logic: Wand and wor net resolution
+  iverilog-sim     accepted           wired_and=0 wired_or=1
+  verilator-lint   rejected           0 warning(s)
+  verilator-sim    rejected           -
+  yosys-synth      accepted           $reduce_and=1, $reduce_or=1
+
+net_05_pullup_strength: Pull-up primitive against a strong zero
+  iverilog-sim     accepted           strength_resolution y=0
+  verilator-lint   rejected           2 warning(s)
+  verilator-sim    rejected           -
+  yosys-synth      rejected           -
+
+proc_01_nba_ordering: Blocking and nonblocking assignment ordering
+  iverilog-sim     accepted           immediate a=0 b=0 c=1 d=1 | inactive a=0 b=0 c=1 d=1 | settled a=1 b=0 c=1 d=1
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           immediate a=1 b=1 c=1 d=1 | inactive a=1 b=1 c=1 d=1 | settled a=1 b=1 c=1 d=1
+
+proc_02_nba_strobe: Nonblocking assignment visibility after the active region
+  iverilog-sim     accepted           active a=0 b=0 c=1 d=1 | settled a=1 b=0 c=1 d=1
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           active a=1 b=1 c=1 d=1 | settled a=1 b=1 c=1 d=1
+
+sched_01_two_initial_race: Same-time writes from two initial blocks
+  iverilog-sim     accepted           after_active value=1
+  verilator-lint   accepted           1 warning(s)
+  verilator-sim    accepted           after_active value=0
+
+sched_02_delay_ignored: Procedure delays and simulation time
+  iverilog-sim     accepted           before_delay time=0 | after_delay time=10
+  verilator-lint   accepted           1 warning(s)
+  verilator-sim    accepted           before_delay time=0 | after_delay time=0
+
+sched_03_multiple_nba: Multiple nonblocking assignments to one variable
+  iverilog-sim     accepted           active value=0 | settled value=1
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           active value=1 | settled value=1
+
+synth_01_incomplete_comb: Incomplete combinational assignment and latch inference
+  iverilog-sim     accepted           initial a=x b=x y=x | hold_unselected a=0 b=0 y=x | selected a=1 b=1 y=1 | ... (+1)
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           initial y=0 | selected y=1 | held y=1
+  yosys-synth      accepted           $dlatch=1
+
+synth_02_case_no_default: Case statement without a default assignment
+  iverilog-sim     accepted           case_without_default y=x
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           uncovered y=0 | covered y=1 | held y=1
+  yosys-synth      accepted           $and=1, $dlatch=1, $eq=1, $logic_not=1, $mux=1, $not=2
+
+synth_03_multiple_always: Two always blocks driving one variable
+  iverilog-sim     accepted           multiple_always y=0
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           multiple_always y=0
+  yosys-synth      accepted           -
+
+synth_04_delayed_continuous: Continuous assignment delay in simulation and synthesis
+  iverilog-sim     accepted           before_delay_elapses time=2 y=x | after_delay_elapses time=7 y=1
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           initial y=0 | changed y=1
+  yosys-synth      accepted           -
+
+val_01_literal_sizing: Literal and expression sizing
+  iverilog-sim     accepted           literal_to_8=08 | signed_literal_to_8=f8 | add_self_4=0 | ... (+2)
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           literal_to_8=08 | signed_literal_to_8=f8 | add_self_4=0 | ... (+2)
+
+val_02_xz_operators: X/Z values in bitwise and logical operators
+  iverilog-sim     accepted           value=10xz | not=01xx | and_ones=10xx | ... (+7)
+  verilator-lint   accepted           1 warning(s)
+  verilator-sim    accepted           value=0000 | not=1111 | and_ones=0000 | ... (+7)
+  yosys-read       accepted           condition=true | condition=false
+
+val_03_unknown_equality: Logical and case equality on unknown values
+  iverilog-sim     accepted           eq_xx=x | neq_xx=x | ceq_xx=1 | ... (+3)
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           eq_xx=x | neq_xx=x | ceq_xx=1 | ... (+3)
+  yosys-read       accepted           eq_xx=x | neq_xx=x | ceq_xx=1 | ... (+3)
+
+val_04_signed_arithmetic: Signed division, modulo, comparison, and shifts
+  iverilog-sim     accepted           signed_div=-7/3=-2 | signed_mod=-7%3=-1 | signed_ashr=fc | ... (+1)
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           signed_div=-7/3=-2 | signed_mod=-7%3=-1 | signed_ashr=fc | ... (+1)
+  yosys-read       accepted           -
+
+val_05_case_unknown: Case, casez, and casex matching with unknown values
+  iverilog-sim     accepted           case=default | casez=default | casex=known_pattern
+  verilator-lint   accepted           1 warning(s)
+  verilator-sim    accepted           case=default | casez=default | casex=default
+
+val_06_uninitialized_reg: Uninitialized sequential register
+  iverilog-sim     accepted           initial_register q=x
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           initial q=0
+  yosys-synth      accepted           $dff=1

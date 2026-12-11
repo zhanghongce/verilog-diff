@@ -1,0 +1,10 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:14:36: Logical Operator LOGNOT expects 1 bit on the LHS, but LHS's VARREF 'v' generates 4 bits.
+                                                                                                           : ... In instance tb
+   14 |     $display("OBS logical_not=%b", !v);
+      |                                    ^
+                ... Use "/* verilator lint_off WIDTH */" and lint_on around source to disable this message.
+--- result: exit=0 timeout=False elapsed=0.027s ---

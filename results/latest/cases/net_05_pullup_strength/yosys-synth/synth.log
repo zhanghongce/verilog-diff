@@ -1,0 +1,22 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v
+hierarchy -check -top strength_dut
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_05_pullup_strength/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_05_pullup_strength/yosys-synth/build/design.rtlil'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v
+hierarchy -check -top strength_dut
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_05_pullup_strength/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_05_pullup_strength/yosys-synth/build/design.rtlil' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v:3: ERROR: syntax error, unexpected '(', expecting TOK_ID or '#'
+--- result: exit=1 timeout=False elapsed=0.004s ---

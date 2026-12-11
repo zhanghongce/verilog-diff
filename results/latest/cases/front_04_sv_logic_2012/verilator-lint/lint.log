@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1800-2012 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_04_sv_logic_2012/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_04_sv_logic_2012/sources/tb.v:1:8: Filename 'tb' does not match MODULE name: 'dut'
+    1 | module dut(input logic a, output logic y);
+      |        ^~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-INITIALDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_04_sv_logic_2012/sources/tb.v:15:10: Delayed assignments (<=) in initial or final block
+                                                                                                                   : ... Suggest blocking assignments (=)
+   15 |     done <= 1'b1;
+      |          ^~
+--- result: exit=0 timeout=False elapsed=0.027s ---

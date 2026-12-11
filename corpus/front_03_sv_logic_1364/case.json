@@ -1,0 +1,14 @@
+{
+  "id": "front_03_sv_logic_1364",
+  "title": "SystemVerilog logic under Verilog-2005 mode",
+  "category": "frontend",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "src_note": "logic and a mixed declaration are SystemVerilog constructs",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "Do tools reject a small SystemVerilog construct when explicitly asked for IEEE 1364-2005?",
+  "repeat": 1,
+  "timeout": 90
+}

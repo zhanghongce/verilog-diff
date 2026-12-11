@@ -1,0 +1,72 @@
+{
+  "creator": "Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)",
+  "modules": {
+    "tri_dut": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v:1.1-7.10"
+      },
+      "ports": {
+        "enable": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "data": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 4 ]
+        }
+      },
+      "cells": {
+        "$ternary$/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v:6$1": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v:6.14-6.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "z" ],
+            "B": [ 3 ],
+            "S": [ 2 ],
+            "Y": [ 4 ]
+          }
+        }
+      },
+      "netnames": {
+        "data": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v:3.14-3.18"
+          }
+        },
+        "enable": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v:2.14-2.20"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/dut.v:4.15-4.16"
+          }
+        }
+      }
+    }
+  }
+}

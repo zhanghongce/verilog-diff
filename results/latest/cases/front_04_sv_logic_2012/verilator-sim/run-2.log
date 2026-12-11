@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/front_04_sv_logic_2012/verilator-sim/build/sim
+
+--- stdout ---
+OBS logic_mode y=1
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_04_sv_logic_2012/sources/tb.v:21: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/sched_01_two_initial_race/verilator-sim/build/sim
+
+--- stdout ---
+OBS after_active value=0
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/sched_01_two_initial_race/sources/tb.v:17: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

@@ -1,0 +1,23 @@
+{
+  "id": "ela_02_generate_loop",
+  "title": "Generate loop elaboration",
+  "category": "elaboration",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "generate_dut",
+  "verilator_harness": {
+    "top": "generate_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 4},
+    "stimulus": [
+      {"label": "generated", "set": {"a": 13}, "outputs": ["y"]}
+    ]
+  },
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Is generate-loop indexing elaborated consistently and do selected Yosys cells reflect all generated assignments?",
+  "repeat": 3,
+  "timeout": 90
+}

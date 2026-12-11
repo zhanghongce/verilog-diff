@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_04_defparam/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS defparam_width out=a5
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

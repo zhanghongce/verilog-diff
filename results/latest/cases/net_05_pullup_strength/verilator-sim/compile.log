@@ -1,0 +1,11 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module strength_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_05_pullup_strength/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_05_pullup_strength/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v
+
+--- stdout ---
+--- stderr ---
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v:3:9: Unsupported pullup/down (weak driver) construct.
+                                                                                                                 : ... In instance strength_dut
+    3 |   pullup(y);
+      |         ^
+%Error: Exiting due to 1 error(s)
+        ... See the manual and https://verilator.org for more assistance.
+--- result: exit=1 timeout=False elapsed=0.026s ---

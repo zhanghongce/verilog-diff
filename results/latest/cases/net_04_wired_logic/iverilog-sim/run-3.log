@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_04_wired_logic/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS wired_and=0 wired_or=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

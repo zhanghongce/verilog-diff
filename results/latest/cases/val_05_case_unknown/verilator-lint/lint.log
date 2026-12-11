@@ -1,0 +1,9 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_05_case_unknown/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-CASEX: /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_05_case_unknown/sources/tb.v:17:5: Suggest casez (with ?'s) in place of casex (with X's)
+   17 |     casex (value)
+      |     ^~~~~
+                ... Use "/* verilator lint_off CASEX */" and lint_on around source to disable this message.
+--- result: exit=0 timeout=False elapsed=0.027s ---

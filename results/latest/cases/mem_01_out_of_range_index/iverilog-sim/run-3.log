@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/mem_01_out_of_range_index/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS out_of_range_memory data=xx
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

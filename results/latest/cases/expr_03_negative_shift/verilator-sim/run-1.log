@@ -1,0 +1,9 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/expr_03_negative_shift/verilator-sim/build/sim
+
+--- stdout ---
+OBS negative_left=00
+OBS negative_right=00
+OBS negative_ashr=ff
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/expr_03_negative_shift/sources/tb.v:17: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

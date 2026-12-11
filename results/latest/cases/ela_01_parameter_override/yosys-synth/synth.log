@@ -1,0 +1,129 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_01_parameter_override/sources/dut.v
+hierarchy -check -top width_dut -chparam WIDTH 8
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_01_parameter_override/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_01_parameter_override/yosys-synth/build/design.rtlil'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_01_parameter_override/sources/dut.v
+hierarchy -check -top width_dut -chparam WIDTH 8
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_01_parameter_override/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_01_parameter_override/yosys-synth/build/design.rtlil' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_01_parameter_override/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_01_parameter_override/sources/dut.v' to AST representation.
+Generating RTLIL representation for module `\width_dut'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \WIDTH = 8
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\width_dut'.
+Parameter \WIDTH = 8
+Generating RTLIL representation for module `$paramod\width_dut\WIDTH=32'00000000000000000000000000001000'.
+
+3.1. Analyzing design hierarchy..
+Top module:  \width_dut
+
+3.2. Analyzing design hierarchy..
+Top module:  \width_dut
+Removing unused module `$paramod\width_dut\WIDTH=32'00000000000000000000000000001000'.
+Removed 1 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module width_dut.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module width_dut.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\width_dut'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \width_dut..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \width_dut.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\width_dut'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \width_dut..
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module width_dut.
+
+5.9. Finished OPT passes. (There is nothing left to do.)
+
+6. Printing statistics.
+
+=== width_dut ===
+
+   Number of wires:                  2
+   Number of wire bits:             16
+   Number of public wires:           2
+   Number of public wire bits:      16
+   Number of ports:                  2
+   Number of port bits:             16
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+7. Executing JSON backend.
+
+8. Executing RTLIL backend.
+Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_01_parameter_override/yosys-synth/build/design.rtlil
+
+End of script. Logfile hash: f047f04a78, CPU: user 0.00s system 0.00s, MEM: 17.12 MB peak
+Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
+Time spent: 39% 3x opt_expr (0 sec), 12% 1x opt_clean (0 sec), ...
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.006s ---

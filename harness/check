@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+python3 "$root/harness/run.py" --clean
+python3 "$root/harness/compare.py" | tee "$root/results/latest/summary.txt"

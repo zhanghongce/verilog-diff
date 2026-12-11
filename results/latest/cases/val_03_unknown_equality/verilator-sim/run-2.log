@@ -1,0 +1,12 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_03_unknown_equality/verilator-sim/build/sim
+
+--- stdout ---
+OBS eq_xx=x
+OBS neq_xx=x
+OBS ceq_xx=1
+OBS cne_xx=0
+OBS ceq_known=0
+OBS cne_known=1
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_03_unknown_equality/sources/tb.v:10: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

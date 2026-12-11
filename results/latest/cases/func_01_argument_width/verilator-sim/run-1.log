@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/func_01_argument_width/verilator-sim/build/sim
+
+--- stdout ---
+OBS function y=05
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

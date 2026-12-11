@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/mem_01_out_of_range_index/verilator-sim/build/sim
+
+--- stdout ---
+OBS out_of_range_memory data=a5
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_01_out_of_range_index/sources/tb.v:16: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

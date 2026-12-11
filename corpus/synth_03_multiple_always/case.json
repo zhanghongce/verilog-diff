@@ -1,0 +1,23 @@
+{
+  "id": "synth_03_multiple_always",
+  "title": "Two always blocks driving one variable",
+  "category": "synthesis",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "multi_always_dut",
+  "verilator_harness": {
+    "top": "multi_always_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "multiple_always", "set": {"a": 1}, "outputs": ["y"]}
+    ]
+  },
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "How does Yosys react to two procedural drivers, and what race behavior do simulators exhibit?",
+  "repeat": 10,
+  "timeout": 90
+}

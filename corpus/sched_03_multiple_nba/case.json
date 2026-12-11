@@ -1,0 +1,13 @@
+{
+  "id": "sched_03_multiple_nba",
+  "title": "Multiple nonblocking assignments to one variable",
+  "category": "scheduling",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Which pending nonblocking update wins when two updates target the same variable?",
+  "repeat": 3,
+  "timeout": 90
+}

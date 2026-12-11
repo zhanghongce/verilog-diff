@@ -1,0 +1,94 @@
+{
+  "creator": "Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)",
+  "modules": {
+    "$paramod\\def_width\\WIDTH=s32'00000000000000000000000000001000": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "hdlname": "def_width",
+        "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:1.1-8.10"
+      },
+      "parameter_default_values": {
+        "WIDTH": "00000000000000000000000000001000"
+      },
+      "ports": {
+        "i": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ]
+        },
+        "o": {
+          "direction": "output",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ]
+        }
+      },
+      "cells": {
+      },
+      "netnames": {
+        "i": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:4.26-4.27"
+          }
+        },
+        "o": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:5.27-5.28"
+          }
+        }
+      }
+    },
+    "defparam_top": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:10.1-16.10"
+      },
+      "ports": {
+        "in": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ]
+        },
+        "out": {
+          "direction": "output",
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ]
+        }
+      },
+      "cells": {
+        "u_dut": {
+          "hide_name": 0,
+          "type": "$paramod\\def_width\\WIDTH=s32'00000000000000000000000000001000",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:15.13-15.35"
+          },
+          "port_directions": {
+            "i": "input",
+            "o": "output"
+          },
+          "connections": {
+            "i": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+            "o": [ 10, 11, 12, 13, 14, 15, 16, 17 ]
+          }
+        }
+      },
+      "netnames": {
+        "in": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5, 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:11.20-11.22"
+          }
+        },
+        "out": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13, 14, 15, 16, 17 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:12.21-12.24"
+          }
+        }
+      }
+    }
+  }
+}

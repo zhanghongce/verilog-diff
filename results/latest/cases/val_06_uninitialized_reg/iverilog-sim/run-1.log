@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_06_uninitialized_reg/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS initial_register q=x
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

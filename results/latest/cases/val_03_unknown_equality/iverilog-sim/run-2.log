@@ -1,0 +1,11 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_03_unknown_equality/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS eq_xx=x
+OBS neq_xx=x
+OBS ceq_xx=1
+OBS cne_xx=0
+OBS ceq_known=0
+OBS cne_known=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

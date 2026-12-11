@@ -1,0 +1,15 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_02_xz_operators/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS value=10xz
+OBS not=01xx
+OBS and_ones=10xx
+OBS or_zeros=10xx
+OBS xor_ones=01xx
+OBS reduce_and=0
+OBS reduce_or=1
+OBS reduce_xor=x
+OBS logical_not=0
+OBS condition=false
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

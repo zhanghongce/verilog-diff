@@ -1,0 +1,8 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/expr_03_negative_shift/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS negative_left=00
+OBS negative_right=00
+OBS negative_ashr=ff
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

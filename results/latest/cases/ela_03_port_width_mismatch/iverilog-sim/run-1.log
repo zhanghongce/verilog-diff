@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_03_port_width_mismatch/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS mismatched_port out=05
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

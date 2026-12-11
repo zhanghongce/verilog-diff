@@ -1,0 +1,14 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_03_undriven_wire/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_03_undriven_wire/sources/tb.v:5:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                            : ... In instance tb
+    5 |     #0 $display("OBS undriven y=%b", y);
+      |      ^
+                  ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
+%Warning-UNDRIVEN: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_03_undriven_wire/sources/tb.v:2:14: Signal is not driven: 'y'
+                                                                                                              : ... In instance tb
+    2 |   wire [7:0] y;
+      |              ^
+--- result: exit=0 timeout=False elapsed=0.028s ---

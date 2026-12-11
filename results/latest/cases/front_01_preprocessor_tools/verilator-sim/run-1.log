@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/front_01_preprocessor_tools/verilator-sim/build/sim
+
+--- stdout ---
+OBS tool_id=2 tool_name=verilator
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_01_preprocessor_tools/sources/tb.v:23: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

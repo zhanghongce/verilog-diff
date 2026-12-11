@@ -1,0 +1,13 @@
+{
+  "id": "front_04_sv_logic_2012",
+  "title": "SystemVerilog logic under IEEE 1800-2012 mode",
+  "category": "frontend",
+  "priority": "P0",
+  "language": "1800-2012",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "Does an explicit SystemVerilog mode make the same logic declaration uniformly accepted?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/front_05_simulation_only_task/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS simulation_only_task executed
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

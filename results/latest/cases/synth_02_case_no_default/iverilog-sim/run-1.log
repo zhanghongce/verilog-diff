@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_02_case_no_default/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS case_without_default y=x
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

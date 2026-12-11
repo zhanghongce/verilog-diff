@@ -1,0 +1,16 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'def_width'
+    1 | module def_width #(
+      |        ^~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-DEFPARAM: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/dut.v:14:24: Suggest replace defparam assignment with Verilog 2001 #(.WIDTH(...etc...))
+   14 |   defparam u_dut.WIDTH = 8;
+      |                        ^
+%Warning-INITIALDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_04_defparam/sources/tb.v:11:10: Delayed assignments (<=) in initial or final block
+                                                                                                            : ... Suggest blocking assignments (=)
+   11 |     done <= 1'b1;
+      |          ^~
+--- result: exit=0 timeout=False elapsed=0.028s ---

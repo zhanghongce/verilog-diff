@@ -1,0 +1,7 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/expr_02_out_of_range_select/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS out_of_range_bit=x
+OBS out_of_range_slice=xxxx
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

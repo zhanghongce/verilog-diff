@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_01_multiple_driver/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS conflicting_drivers y=x
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

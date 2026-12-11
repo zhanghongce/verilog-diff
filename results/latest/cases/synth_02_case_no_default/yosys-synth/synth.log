@@ -1,0 +1,169 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v
+hierarchy -check -top case_dut
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_02_case_no_default/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_02_case_no_default/yosys-synth/build/design.rtlil'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v
+hierarchy -check -top case_dut
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_02_case_no_default/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_02_case_no_default/yosys-synth/build/design.rtlil' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v' to AST representation.
+Generating RTLIL representation for module `\case_dut'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \case_dut
+
+2.2. Analyzing design hierarchy..
+Top module:  \case_dut
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v:7$1 in module case_dut.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 1 assignment to connection.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\case_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v:7$1'.
+     1/1: $1\y[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+Latch inferred for signal `\case_dut.\y' from process `\case_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v:7$1': $auto$proc_dlatch.cc:432:proc_dlatch$22
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\case_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v:7$1'.
+Removing empty process `case_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_02_case_no_default/sources/dut.v:7$1'.
+Cleaned up 1 empty switch.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module case_dut.
+<suppressed ~6 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module case_dut.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\case_dut'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \case_dut..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \case_dut.
+    New ctrl vector for $pmux cell $procmux$3: $procmux$4_CMP
+  Optimizing cells in module \case_dut.
+Performed a total of 1 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\case_dut'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \case_dut..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module case_dut.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \case_dut..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \case_dut.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\case_dut'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \case_dut..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module case_dut.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Printing statistics.
+
+=== case_dut ===
+
+   Number of wires:                 10
+   Number of wire bits:             11
+   Number of public wires:           4
+   Number of public wire bits:       5
+   Number of ports:                  4
+   Number of port bits:              5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  7
+     $and                            1
+     $dlatch                         1
+     $eq                             1
+     $logic_not                      1
+     $mux                            1
+     $not                            2
+
+6. Executing JSON backend.
+
+7. Executing RTLIL backend.
+Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_02_case_no_default/yosys-synth/build/design.rtlil
+
+End of script. Logfile hash: 55340cd580, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
+Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
+Time spent: 37% 4x opt_expr (0 sec), 14% 2x opt_clean (0 sec), ...
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.008s ---

@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_01_multiple_driver/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_01_multiple_driver/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_01_multiple_driver/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'multi_driver_dut'
+    1 | module multi_driver_dut(output wire y);
+      |        ^~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-INITIALDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_01_multiple_driver/sources/tb.v:9:10: Delayed assignments (<=) in initial or final block
+                                                                                                                  : ... Suggest blocking assignments (=)
+    9 |     done <= 1'b1;
+      |          ^~
+--- result: exit=0 timeout=False elapsed=0.027s ---

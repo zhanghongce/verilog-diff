@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_02_tristate/verilator-sim/build/sim
+
+--- stdout ---
+OBS disabled y=0
+OBS enabled y=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

@@ -1,0 +1,13 @@
+{
+  "id": "front_01_preprocessor_tools",
+  "title": "Tool-identifying preprocessor symbols",
+  "category": "frontend",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "Which tool-identification macros are predefined, and do they alter elaboration?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/front_04_sv_logic_2012/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS logic_mode y=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

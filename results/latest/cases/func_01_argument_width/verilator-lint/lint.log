@@ -1,0 +1,25 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_01_argument_width/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_01_argument_width/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_01_argument_width/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'function_dut'
+    1 | module function_dut(
+      |        ^~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_01_argument_width/sources/dut.v:12:14: Operator FUNCREF 'low_nibble' expects 4 bits on the Function Argument, but Function Argument's VARREF 'x' generates 8 bits.
+                                                                                                               : ... In instance tb.u_dut
+   12 |   assign y = low_nibble(x);
+      |              ^~~~~~~~~~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_01_argument_width/sources/dut.v:12:12: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's FUNCREF 'low_nibble' generates 4 bits.
+                                                                                                               : ... In instance tb.u_dut
+   12 |   assign y = low_nibble(x);
+      |            ^
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_01_argument_width/sources/dut.v:2:20: Bits of signal are not used: 'x'[7:4]
+                                                                                                               : ... In instance tb.u_dut
+    2 |   input wire [7:0] x,
+      |                    ^
+%Warning-INITIALDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_01_argument_width/sources/tb.v:11:10: Delayed assignments (<=) in initial or final block
+                                                                                                                   : ... Suggest blocking assignments (=)
+   11 |     done <= 1'b1;
+      |          ^~
+--- result: exit=0 timeout=False elapsed=0.027s ---

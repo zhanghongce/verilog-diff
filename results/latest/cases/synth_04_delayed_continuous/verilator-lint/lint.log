@@ -1,0 +1,24 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_04_delayed_continuous/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_04_delayed_continuous/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-ASSIGNDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_04_delayed_continuous/sources/dut.v:5:11: Unsupported: Ignoring delay on this assignment/primitive.
+    5 |   assign #5 y = a;
+      |           ^
+                    ... Use "/* verilator lint_off ASSIGNDLY */" and lint_on around source to disable this message.
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_04_delayed_continuous/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'delay_dut'
+    1 | module delay_dut(
+      |        ^~~~~~~~~
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_04_delayed_continuous/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+    9 |     #1 a = 1'b1;
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_04_delayed_continuous/sources/tb.v:10:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                    : ... In instance tb
+   10 |     #1 $display("OBS before_delay_elapses time=%0d y=%b", $time, y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_04_delayed_continuous/sources/tb.v:11:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                    : ... In instance tb
+   11 |     #5 $display("OBS after_delay_elapses time=%0d y=%b", $time, y);
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

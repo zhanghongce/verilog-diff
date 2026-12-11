@@ -1,0 +1,13 @@
+{
+  "id": "expr_02_out_of_range_select",
+  "title": "Out-of-range bit select",
+  "category": "expressions",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "What is observed when selecting bit 8 of an 8-bit vector?",
+  "repeat": 3,
+  "timeout": 90
+}

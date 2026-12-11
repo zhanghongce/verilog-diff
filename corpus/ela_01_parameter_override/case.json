@@ -1,0 +1,16 @@
+{
+  "id": "ela_01_parameter_override",
+  "title": "Named parameter override and resulting port width",
+  "category": "elaboration",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "width_dut",
+  "yosys_chparams": {"WIDTH": 8},
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Do all tools uniformly apply a named parameter override and use it to size ports?",
+  "repeat": 3,
+  "timeout": 90
+}

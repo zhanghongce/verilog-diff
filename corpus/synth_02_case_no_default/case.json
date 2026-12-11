@@ -1,0 +1,25 @@
+{
+  "id": "synth_02_case_no_default",
+  "title": "Case statement without a default assignment",
+  "category": "synthesis",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "case_dut",
+  "verilator_harness": {
+    "top": "case_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "uncovered", "set": {"select": 2, "a": 1, "b": 0}, "outputs": ["y"]},
+      {"label": "covered", "set": {"select": 0, "a": 1, "b": 0}, "outputs": ["y"]},
+      {"label": "held", "set": {"select": 2, "a": 0, "b": 0}, "outputs": ["y"]}
+    ]
+  },
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "What hardware is inferred for a case statement with no default, and how do simulators initialize its storage?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,254 @@
+# Cross-Tool Verilog Semantics: Baseline A Report
+
+Status: Initial study complete  
+Baseline date: 2026-12-11  
+Language target: IEEE 1364-2005 plus selected IEEE 1800-2012 probes
+
+## Executive summary
+
+The three tools cannot be treated as interchangeable implementations of one
+semantic function. Across 36 executable probes, the study found differences in
+front-end acceptance, value representation, initial state, expression edge
+cases, event scheduling, net resolution, and synthesis interpretation.
+
+The highest-impact result is that a legal source with conflicting continuous
+drivers produced:
+
+| Tool | Observation |
+|---|---|
+| Icarus Verilog 11.0 | X |
+| Verilator 4.038 | 1 |
+| Yosys 0.51+46 | constant 0 |
+
+The tools also split on uninitialized storage, Z handling, division by zero,
+out-of-range indexing, delays, and nonblocking updates in initial blocks.
+These are not all specification violations. Several reflect explicit tool
+design choices, especially Verilator's synthesis-oriented two-state and
+delay-free execution model.
+
+## Baseline
+
+| Component | Version |
+|---|---|
+| Yosys | 0.51+46, `f92ad7d90` |
+| Icarus Verilog | 11.0 |
+| Verilator | 4.038 |
+| Lean | 4.35.0 |
+| Python harness | 3.10.12 |
+
+The complete machine-readable environment and command provenance are in
+`results/latest/manifest.json`.
+
+## Method
+
+Each corpus directory contains:
+
+- A `case.json` metadata file naming the language mode, top module, profiles,
+  question, timeout, and repetition count.
+- Minimal design and testbench sources.
+- Optional direct Verilator port-harness metadata when RTL event sentinels are
+  sensitive to evaluation order.
+
+The harness executes Icarus simulation, Verilator lint and generated C++
+simulation, and Yosys read/elaboration or synthesis. It captures exit status,
+normalized observations, diagnostics, source hashes, cell counts, module port
+widths, and derived output connectivity. Deterministic probes run at least
+three times; the explicit scheduling race ran ten times per simulator.
+
+No profile in the final run had a harness error, timeout, or tool crash.
+Rejections described in this report are classified language/tool outcomes.
+
+## Coverage
+
+| Category | Probes |
+|---|---:|
+| Front end | 5 |
+| Values | 6 |
+| Expressions | 4 |
+| Procedural assignment | 2 |
+| Scheduling | 3 |
+| Nets and strengths | 5 |
+| Elaboration | 4 |
+| Memories | 2 |
+| Synthesis-specific | 4 |
+| Functions | 1 |
+| Total | 36 |
+
+## Key findings
+
+### Front-end acceptance is profile-dependent
+
+Each tool defines a different tool-identification macro. All three rejected a
+SystemVerilog `logic` declaration in explicit IEEE 1364-2005 mode and accepted
+it in IEEE 1800-2012 mode. Icarus accepted fork/join; Verilator and Yosys did
+not. Yosys rejected a simulation testbench when the front end executed
+`$finish`.
+
+See:
+
+- [F-FRONT-01](findings/frontend/F-FRONT-01-tool-macros.md)
+- [F-FRONT-02](findings/frontend/F-FRONT-02-subset-and-modes.md)
+
+### Four-state behavior changes observable values
+
+For a variable assigned `4'b10xz`:
+
+- Icarus printed `10xz`; bitwise and reduction operations propagated X/Z.
+- Verilator printed `0000`; the same operations produced known 0/1 results.
+- Uninitialized sequential storage was X in Icarus and 0 in Verilator.
+- An unknown ternary condition produced `xxxx` in Icarus and selected the
+  false branch in Verilator.
+
+Constant expressions are nuanced: both tools produced X for `==` on equal X/Z
+constants and agreed on `===`. The model should distinguish variable-state
+representation from constant-expression evaluation.
+
+See:
+
+- [F-VAL-01](findings/values/F-VAL-01-two-state-view.md)
+- [F-VAL-02](findings/values/F-VAL-02-uninitialized-register.md)
+- [F-EXPR-03](findings/expressions/F-EXPR-03-unknown-control.md)
+
+### Arithmetic and indexing edge cases differ
+
+- Division or modulo by runtime zero produced X in Icarus and zero in
+  Verilator.
+- Verilator returned `1` for bit 8 of 8-bit `A5`, while Icarus returned X.
+- The same modulo-like behavior appeared for memory reads and writes at index
+  four in a four-entry memory.
+
+Negative signed division, modulo, arithmetic right shift, and negative shift
+amounts agreed in the tested cases.
+
+See:
+
+- [F-EXPR-01](findings/expressions/F-EXPR-01-out-of-range.md)
+- [F-EXPR-02](findings/expressions/F-EXPR-02-divide-zero.md)
+
+### Scheduling differs for delays, initial NBAs, and races
+
+| Source behavior | Icarus | Verilator |
+|---|---|---|
+| Display after `#10` | Time 10 | Time 0 |
+| `a <= 1; b <= a;` in initial | `a=0,b=0` before NBA | `a=1,b=1` immediately |
+| Two same-time initial writers | Final value 1 | Final value 0 |
+
+The same-time race is allowed nondeterminism, but the observed schedules are
+opposite. Verilator explicitly warned that delayed statements were ignored and
+that initial-block NBAs were converted to immediate behavior.
+
+See:
+
+- [F-SCHED-01](findings/scheduling/F-SCHED-01-delays.md)
+- [F-SCHED-02](findings/scheduling/F-SCHED-02-initial-nba.md)
+- [F-SCHED-03](findings/scheduling/F-SCHED-03-same-time-race.md)
+
+### Net and driver semantics differ materially
+
+- Icarus represented disabled tri-state and undriven wires as Z.
+- Verilator observed zero in the same cases.
+- Verilator rejected `wand`, `wor`, and `pullup`; Icarus accepted them.
+- Yosys accepted `wand`/`wor` but rejected the tested pull-up syntax.
+
+Conflicting continuous drivers produced the three-way X/1/0 split. Multiple
+`always` drivers produced 0 in both simulators and behavior equivalent to the
+first assignment in Yosys.
+
+See:
+
+- [F-NET-01](findings/nets/F-NET-01-conflicting-drivers.md)
+- [F-NET-02](findings/nets/F-NET-02-tristate-and-strength.md)
+
+### Incomplete logic retains state and infers hardware
+
+Icarus retained prior values with X startup. Verilator retained prior values
+starting from zero. Yosys inferred `$dlatch` for both an incomplete if and an
+incomplete case. This connects runtime storage semantics to a synthesis
+interpretation rather than treating "no assignment" as a fresh default.
+
+See:
+
+- [F-SYNTH-01](findings/synthesis/F-SYNTH-01-incomplete-logic.md)
+- [F-SYNTH-02](findings/synthesis/F-SYNTH-02-multiple-always-delay.md)
+
+## Agreements
+
+The study also found a useful common core:
+
+- Literal extension, truncation, and basic context sizing.
+- Signed division, modulo, comparison, and arithmetic right shift.
+- `===` and `!==` in the tested constant expressions.
+- Named parameter overrides, defparam, and generate-loop elaboration.
+- Function argument truncation and return-width extension.
+- A port-width-mismatch example produced the same final value in all tools,
+  while Yosys explicitly resized the instance ports.
+
+See:
+
+- [F-AGR-01](findings/agreements/F-AGR-01-core-expressions.md)
+- [F-ELA-01](findings/elaboration/F-ELA-01-agreements.md)
+
+## Semantic profiles
+
+The Lean scaffold currently distinguishes:
+
+| Axis | Icarus | Verilator | Yosys |
+|---|---|---|---|
+| Native event simulation | Yes | Generated C++ | No |
+| Values | Four-state | Two-state variable view | RTLIL four-state representation |
+| Initial storage | X | 0 | Not asserted |
+| Delays | Timed | Ignored | Ignored |
+| Out-of-range access | X | Modulo-like in probes | Not established |
+| Division by zero | X | 0 | Not established |
+| Initial-block NBA | Deferred | Immediate | Not a runtime oracle |
+| Driver conflict | Four-state resolve | Last driver | First driver in probe |
+
+These are observed profile points, not exhaustive claims about every construct
+or release.
+
+## Lean handoff
+
+`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves five
+representative profile inequalities: division by zero, out-of-range selection,
+delay, initial storage, and conflicting drivers.
+
+The immediate modelling requirements are:
+
+1. Width and signedness-aware values.
+2. Four-state values with optional Z/strength metadata.
+3. Profile-parameterized initial, delay, indexing, division, scheduling, and
+   conflict policies.
+4. A deferred NBA effect in the general scheduler.
+5. Race outcomes represented as allowed traces or sets.
+6. Separate elaboration, execution, and synthesis interpretation layers.
+
+See [lean-semantics.md](lean-semantics.md).
+
+## Limitations
+
+- These results apply to Baseline A, not all tool releases.
+- Verilator 4.038 is old and lacks several modern timing features.
+- Yosys is not used as a native simulator; synthesis results are interpreted
+  from logs, JSON, and connectivity.
+- Exact standards-clause citations were not added because no local IEEE
+  standards copy was available. Records identify the relevant language topic
+  and avoid asserting a clause number.
+- Timescale inheritance, tasks, recursive/automatic functions, formal
+  properties, detailed strengths, and a broad SystemVerilog subset remain
+  deferred.
+- The out-of-range and conflict results are minimized observations, not a
+  complete reverse-engineering of either tool's policy.
+
+## Reproduction
+
+From the project root:
+
+```sh
+./harness/run_all
+./harness/compare.py
+cd lean
+lake build
+```
+
+The full result index is `results/latest/index.json`; the final manifest is
+`results/latest/manifest.json`.

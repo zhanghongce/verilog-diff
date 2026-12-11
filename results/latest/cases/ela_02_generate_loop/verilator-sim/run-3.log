@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_02_generate_loop/verilator-sim/build/sim
+
+--- stdout ---
+OBS generated y=b
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

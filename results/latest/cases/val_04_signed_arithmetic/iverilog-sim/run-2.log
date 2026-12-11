@@ -1,0 +1,9 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_04_signed_arithmetic/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS signed_div=-7/3=-2
+OBS signed_mod=-7%3=-1
+OBS signed_ashr=fc
+OBS signed_compare=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

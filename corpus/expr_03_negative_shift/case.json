@@ -1,0 +1,13 @@
+{
+  "id": "expr_03_negative_shift",
+  "title": "Shift by a negative signed amount",
+  "category": "expressions",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "What happens when the runtime shift amount is negative?",
+  "repeat": 3,
+  "timeout": 90
+}

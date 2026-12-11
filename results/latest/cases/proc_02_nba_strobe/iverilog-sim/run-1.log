@@ -1,0 +1,7 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/proc_02_nba_strobe/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS active a=0 b=0 c=1 d=1
+OBS settled a=1 b=0 c=1 d=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

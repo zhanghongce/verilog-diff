@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/expr_04_x_ternary/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS ternary_unknown result=xxxx
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

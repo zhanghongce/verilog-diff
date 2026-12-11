@@ -1,0 +1,6 @@
+$ iverilog -g2005 -s tb -o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/mem_02_out_of_range_write/iverilog-sim/build/sim.vvp /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/dut.v:9: warning: ignoring out of bounds l-value array access memory[4].
+--- result: exit=0 timeout=False elapsed=0.003s ---

@@ -1,0 +1,15 @@
+{
+  "id": "ela_04_defparam",
+  "title": "Out-of-line defparam override",
+  "category": "elaboration",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "defparam_top",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Is a defparam override accepted and applied consistently across tools?",
+  "repeat": 3,
+  "timeout": 90
+}

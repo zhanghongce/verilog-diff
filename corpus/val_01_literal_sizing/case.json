@@ -1,0 +1,13 @@
+{
+  "id": "val_01_literal_sizing",
+  "title": "Literal and expression sizing",
+  "category": "values",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "How are sized literals extended or truncated in self-determined and assignment contexts?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,21 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'memory_write_dut'
+    1 | module memory_write_dut(output wire [7:0] data);
+      |        ^~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-SELRANGE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/dut.v:9:11: Selection index out of range: 4 outside 3:0
+                                                                                                                    : ... In instance tb.u_dut
+    9 |     memory[4] = 8'h77;
+      |           ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                 : ... In instance tb
+    9 |     #0 $display("OBS out_of_range_write data=%h", data);
+      |      ^
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/mem_02_out_of_range_write/sources/tb.v:3:7: Signal is not used: 'done'
+                                                                                                                : ... In instance tb
+    3 |   reg done;
+      |       ^~~~
+--- result: exit=0 timeout=False elapsed=0.028s ---

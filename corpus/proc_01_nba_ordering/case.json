@@ -1,0 +1,13 @@
+{
+  "id": "proc_01_nba_ordering",
+  "title": "Blocking and nonblocking assignment ordering",
+  "category": "procedural",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "When do RHS reads and committed writes occur for blocking and nonblocking assignments?",
+  "repeat": 3,
+  "timeout": 90
+}

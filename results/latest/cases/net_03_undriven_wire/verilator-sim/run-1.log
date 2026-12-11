@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_03_undriven_wire/verilator-sim/build/sim
+
+--- stdout ---
+OBS undriven y=00000000
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_03_undriven_wire/sources/tb.v:6: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

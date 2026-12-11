@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/front_05_simulation_only_task/verilator-sim/build/sim
+
+--- stdout ---
+OBS simulation_only_task executed
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_05_simulation_only_task/sources/tb.v:4: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

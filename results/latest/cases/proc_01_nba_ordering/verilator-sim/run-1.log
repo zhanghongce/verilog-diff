@@ -1,0 +1,9 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/proc_01_nba_ordering/verilator-sim/build/sim
+
+--- stdout ---
+OBS immediate a=1 b=1 c=1 d=1
+OBS inactive a=1 b=1 c=1 d=1
+OBS settled a=1 b=1 c=1 d=1
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/proc_01_nba_ordering/sources/tb.v:21: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

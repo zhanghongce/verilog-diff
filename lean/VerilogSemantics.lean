@@ -1,0 +1,212 @@
+/-!
+Lean-facing semantic axes extracted from the Baseline A differential study.
+
+This is intentionally a small interface model, not a complete Verilog
+semantics. It records choices that otherwise get silently baked into a Lean
+formalization: value domain, initial state, out-of-range indexing, division by
+zero, delays, initial-block nonblocking assignment, and conflicting drivers.
+-/
+
+namespace VerilogSemantics
+
+inductive LogicVal where
+  | zero
+  | one
+  | x
+  | z
+deriving Repr, DecidableEq
+
+structure Word where
+  width : Nat
+  bits : List LogicVal
+deriving Repr, DecidableEq
+
+namespace Word
+
+def zero (width : Nat) : Word :=
+  { width, bits := List.replicate width .zero }
+
+def one (width : Nat) : Word :=
+  { width, bits := List.replicate width .one }
+
+def unknown (width : Nat) : Word :=
+  { width, bits := List.replicate width .x }
+
+def highZ (width : Nat) : Word :=
+  { width, bits := List.replicate width .z }
+
+/-- Bit zero is the first list element. -/
+def bitAt (word : Word) (index : Nat) : LogicVal :=
+  word.bits.getD index .x
+
+end Word
+
+inductive ValueDomain where
+  | fourState
+  | twoStateZero
+deriving Repr, DecidableEq
+
+inductive InitialValue where
+  | zero
+  | unknown
+deriving Repr, DecidableEq
+
+inductive DelayBehavior where
+  | timed
+  | ignored
+deriving Repr, DecidableEq
+
+inductive OutOfRangeBehavior where
+  | unknown
+  | modulo
+deriving Repr, DecidableEq
+
+inductive DivisionByZeroBehavior where
+  | unknown
+  | zero
+deriving Repr, DecidableEq
+
+inductive InitialNbaBehavior where
+  | deferred
+  | immediate
+deriving Repr, DecidableEq
+
+inductive ConflictBehavior where
+  | fourStateResolve
+  | firstDriver
+  | lastDriver
+deriving Repr, DecidableEq
+
+/--
+A tool profile makes semantic choices explicit. `none` means that this study
+did not establish a native runtime interpretation for that axis.
+-/
+structure ToolProfile where
+  valueDomain : ValueDomain
+  initialValue : Option InitialValue
+  delays : DelayBehavior
+  outOfRange : Option OutOfRangeBehavior
+  divisionByZero : Option DivisionByZeroBehavior
+  initialNba : Option InitialNbaBehavior
+  conflicts : Option ConflictBehavior
+  supportsSimulation : Bool
+deriving Repr, DecidableEq
+
+def icarusVerilog11 : ToolProfile where
+  valueDomain := .fourState
+  initialValue := some .unknown
+  delays := .timed
+  outOfRange := some .unknown
+  divisionByZero := some .unknown
+  initialNba := some .deferred
+  conflicts := some .fourStateResolve
+  supportsSimulation := true
+
+def verilator4038 : ToolProfile where
+  valueDomain := .twoStateZero
+  initialValue := some .zero
+  delays := .ignored
+  outOfRange := some .modulo
+  divisionByZero := some .zero
+  initialNba := some .immediate
+  conflicts := some .lastDriver
+  supportsSimulation := true
+
+def yosys051 : ToolProfile where
+  valueDomain := .fourState
+  initialValue := none
+  delays := .ignored
+  outOfRange := none
+  divisionByZero := none
+  initialNba := none
+  conflicts := some .firstDriver
+  supportsSimulation := false
+
+def selectBit (profile : ToolProfile) (word : Word) (index : Nat) : Option LogicVal :=
+  match profile.outOfRange with
+  | none => none
+  | some .unknown => some (if index < word.width then word.bitAt index else .x)
+  | some .modulo => some (word.bitAt (index % word.width))
+
+def divideByZeroResult (profile : ToolProfile) (numerator : Word) : Option Word :=
+  profile.divisionByZero.map fun behavior =>
+    match behavior with
+    | .unknown => Word.unknown numerator.width
+    | .zero => Word.zero numerator.width
+
+def initialRegisterValue (profile : ToolProfile) : Option LogicVal :=
+  profile.initialValue.map fun behavior =>
+    match behavior with
+    | .unknown => .x
+    | .zero => .zero
+
+def observedDelay (profile : ToolProfile) (requested : Nat) : Option Nat :=
+  match profile.delays with
+  | .timed => some requested
+  | .ignored => some 0
+
+def conflictingDriverValue (profile : ToolProfile) : Option LogicVal :=
+  profile.conflicts.map fun behavior =>
+    match behavior with
+    | .fourStateResolve => .x
+    | .firstDriver => .zero
+    | .lastDriver => .one
+
+def ten8 : Word :=
+  { width := 8, bits := [.zero, .one, .zero, .one, .zero, .zero, .zero, .zero] }
+
+/-- Runtime division by zero differs between the Baseline A simulators. -/
+theorem divisionByZeroDiverges :
+    divideByZeroResult icarusVerilog11 ten8 ≠
+      divideByZeroResult verilator4038 ten8 := by
+  decide
+
+/-- Verilator aliases an out-of-range select modulo the vector width in this case. -/
+theorem outOfRangeSelectDiverges :
+    selectBit icarusVerilog11
+        { width := 8, bits := [.one, .zero, .one, .zero, .zero, .one, .zero, .one] } 8 ≠
+      selectBit verilator4038
+        { width := 8, bits := [.one, .zero, .one, .zero, .zero, .one, .zero, .one] } 8 := by
+  decide
+
+/-- Procedure delay is observable in Icarus and erased by Verilator. -/
+theorem delayDiverges : observedDelay icarusVerilog11 10 ≠ observedDelay verilator4038 10 := by
+  decide
+
+/-- Uninitialized storage is X in Icarus and zero in the Verilator model. -/
+theorem initialRegisterDiverges :
+    initialRegisterValue icarusVerilog11 ≠ initialRegisterValue verilator4038 := by
+  decide
+
+/-- A 0/1 conflict is resolved differently by all three studied tools. -/
+theorem conflictingDriversDiverge :
+    conflictingDriverValue icarusVerilog11 ≠ conflictingDriverValue verilator4038 ∧
+      conflictingDriverValue verilator4038 ≠ conflictingDriverValue yosys051 := by
+  decide
+
+structure DifferentialExample where
+  caseId : String
+  profiles : List String
+  observations : List (String × String)
+
+def baselineExamples : List DifferentialExample :=
+  [
+    {
+      caseId := "expr_01_divide_zero"
+      profiles := ["iverilog-11.0", "verilator-4.038"]
+      observations := [("iverilog-11.0", "xx"), ("verilator-4.038", "00")]
+    },
+    {
+      caseId := "expr_02_out_of_range_select"
+      profiles := ["iverilog-11.0", "verilator-4.038"]
+      observations := [("iverilog-11.0", "x/xxxx"), ("verilator-4.038", "1/0101")]
+    },
+    {
+      caseId := "net_01_multiple_driver"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "x"), ("verilator-4.038", "1"), ("yosys-0.51+46", "constant 0")]
+    }
+  ]
+
+end VerilogSemantics

@@ -1,0 +1,18 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_01_incomplete_comb/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_01_incomplete_comb/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_01_incomplete_comb/sources/tb.v:12:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                 : ... In instance tb
+   12 |     #1 $display("OBS hold_unselected a=%b b=%b y=%b", a, b, y);
+      |      ^
+                  ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_01_incomplete_comb/sources/tb.v:15:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                 : ... In instance tb
+   15 |     #1 $display("OBS selected a=%b b=%b y=%b", a, b, y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/synth_01_incomplete_comb/sources/tb.v:17:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                 : ... In instance tb
+   17 |     #1 $display("OBS held_again a=%b b=%b y=%b", a, b, y);
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

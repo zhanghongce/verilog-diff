@@ -1,0 +1,22 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_01_literal_sizing/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_01_literal_sizing/sources/tb.v:5:7: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's CONST '4'h8' generates 4 bits.
+                                                                                                           : ... In instance tb
+    5 |     r = 4'b1000;
+      |       ^
+                ... Use "/* verilator lint_off WIDTH */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_01_literal_sizing/sources/tb.v:7:7: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's SIGNED generates 4 bits.
+                                                                                                           : ... In instance tb
+    7 |     r = $signed(4'b1000);
+      |       ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_01_literal_sizing/sources/tb.v:10:43: Operator ADD expects 8 bits on the RHS, but RHS's CONST '4'hf' generates 4 bits.
+                                                                                                             : ... In instance tb
+   10 |     $display("OBS add_context_8=%h", 8'd0 + 4'b1111 + 4'b0001);
+      |                                           ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_01_literal_sizing/sources/tb.v:10:53: Operator ADD expects 8 bits on the RHS, but RHS's CONST '4'h1' generates 4 bits.
+                                                                                                             : ... In instance tb
+   10 |     $display("OBS add_context_8=%h", 8'd0 + 4'b1111 + 4'b0001);
+      |                                                     ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

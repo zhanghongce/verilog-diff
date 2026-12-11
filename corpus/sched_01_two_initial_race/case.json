@@ -1,0 +1,13 @@
+{
+  "id": "sched_01_two_initial_race",
+  "title": "Same-time writes from two initial blocks",
+  "category": "scheduling",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Which same-time blocking assignment wins when two initial blocks write one register?",
+  "repeat": 10,
+  "timeout": 90
+}

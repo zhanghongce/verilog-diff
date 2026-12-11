@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_06_uninitialized_reg/verilator-sim/build/sim
+
+--- stdout ---
+OBS initial q=0
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

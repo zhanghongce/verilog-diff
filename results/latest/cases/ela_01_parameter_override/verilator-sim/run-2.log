@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_01_parameter_override/verilator-sim/build/sim
+
+--- stdout ---
+OBS parameter_width o=a5
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_01_parameter_override/sources/tb.v:16: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

@@ -1,0 +1,15 @@
+{
+  "id": "ela_03_port_width_mismatch",
+  "title": "Connection to a mismatched module port width",
+  "category": "elaboration",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "port_top",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "What widths are connected when an 8-bit actual is connected to a 4-bit module port, and is Yosys's default hierarchy adjustment observable?",
+  "repeat": 3,
+  "timeout": 90
+}

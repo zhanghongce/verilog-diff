@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/front_01_preprocessor_tools/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS tool_id=1 tool_name=iverilog
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

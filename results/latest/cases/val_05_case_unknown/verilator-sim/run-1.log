@@ -1,0 +1,9 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_05_case_unknown/verilator-sim/build/sim
+
+--- stdout ---
+OBS case=default
+OBS casez=default
+OBS casex=default
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_05_case_unknown/sources/tb.v:21: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

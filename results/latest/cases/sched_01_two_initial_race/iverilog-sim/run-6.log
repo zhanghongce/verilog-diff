@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/sched_01_two_initial_race/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS after_active value=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

@@ -1,0 +1,15 @@
+{
+  "id": "net_04_wired_logic",
+  "title": "Wand and wor net resolution",
+  "category": "nets",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "wired_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Do wand and wor resolve two 0/1 drivers by wired-AND and wired-OR behavior?",
+  "repeat": 3,
+  "timeout": 90
+}

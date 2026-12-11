@@ -1,0 +1,18 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'strength_dut'
+    1 | module strength_dut(output wire y);
+      |        ^~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/tb.v:7:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                              : ... In instance tb
+    7 |     #0 $display("OBS strength_resolution y=%b", y);
+      |      ^
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v:3:9: Unsupported pullup/down (weak driver) construct.
+                                                                                                                 : ... In instance tb.u_dut
+    3 |   pullup(y);
+      |         ^
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.027s ---

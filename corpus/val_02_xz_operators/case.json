@@ -1,0 +1,13 @@
+{
+  "id": "val_02_xz_operators",
+  "title": "X/Z values in bitwise and logical operators",
+  "category": "values",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "How do unary, bitwise, reduction, and logical operators preserve X/Z?",
+  "repeat": 3,
+  "timeout": 90
+}

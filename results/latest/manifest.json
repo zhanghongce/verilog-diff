@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "started_unix": 1796960470,
+  "started_at": "2026-12-11T11:41:10+0800",
+  "tool_versions": {
+    "yosys": {
+      "available": true,
+      "version": "Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)"
+    },
+    "iverilog": {
+      "available": true,
+      "version": "Icarus Verilog version 11.0 (stable) ()"
+    },
+    "verilator": {
+      "available": true,
+      "version": "Verilator 4.038 2020-07-11 rev v4.036-114-g0cd4a57ad"
+    },
+    "lean": {
+      "available": true,
+      "version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    },
+    "python": {
+      "available": true,
+      "version": "Python 3.10.12"
+    }
+  },
+  "environment": {
+    "platform": "linux",
+    "cwd": "/mnt/old_opt/bob_extra/verilog_language_model"
+  },
+  "finished_unix": 1796960519,
+  "case_count": 36,
+  "case_ids": [
+    "ela_01_parameter_override",
+    "ela_02_generate_loop",
+    "ela_03_port_width_mismatch",
+    "ela_04_defparam",
+    "expr_01_divide_zero",
+    "expr_02_out_of_range_select",
+    "expr_03_negative_shift",
+    "expr_04_x_ternary",
+    "front_01_preprocessor_tools",
+    "front_02_fork_join",
+    "front_03_sv_logic_1364",
+    "front_04_sv_logic_2012",
+    "front_05_simulation_only_task",
+    "func_01_argument_width",
+    "mem_01_out_of_range_index",
+    "mem_02_out_of_range_write",
+    "net_01_multiple_driver",
+    "net_02_tristate",
+    "net_03_undriven_wire",
+    "net_04_wired_logic",
+    "net_05_pullup_strength",
+    "proc_01_nba_ordering",
+    "proc_02_nba_strobe",
+    "sched_01_two_initial_race",
+    "sched_02_delay_ignored",
+    "sched_03_multiple_nba",
+    "synth_01_incomplete_comb",
+    "synth_02_case_no_default",
+    "synth_03_multiple_always",
+    "synth_04_delayed_continuous",
+    "val_01_literal_sizing",
+    "val_02_xz_operators",
+    "val_03_unknown_equality",
+    "val_04_signed_arithmetic",
+    "val_05_case_unknown",
+    "val_06_uninitialized_reg"
+  ],
+  "index": "results/latest/index.json",
+  "failed": false
+}

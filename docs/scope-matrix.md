@@ -1,0 +1,22 @@
+# Scope Matrix
+
+Status values are `covered`, `partial`, or `deferred`.
+
+| Area | Main probes | Status | Notes |
+|---|---|---|---|
+| Front end and language modes | `front_01` through `front_05` | covered | Macros, standards, subset acceptance |
+| Literals, width, signedness | `val_01`, `val_04` | covered | More exhaustive width sweeps deferred |
+| Four-state values and operators | `val_02`, `val_03`, `val_05`, `val_06` | covered | Variables and constant expressions differ |
+| Context-determined expressions | `val_01`, `expr_03`, `expr_04` | covered | Basic sizing and unknown control |
+| Blocking/nonblocking scheduling | `proc_01`, `proc_02`, `sched_03` | covered | Active and settled observations |
+| Same-time event ordering | `sched_01` | covered | Race relation demonstrated |
+| Parameters and generate | `ela_01`, `ela_02`, `ela_04` | covered | Named and defparam overrides |
+| Module ports and hierarchy | `ela_03`, `func_01` | covered | Width mismatch and function call |
+| Nets, strengths, tri-state | `net_01` through `net_05` | covered | Z, strengths, wired nets |
+| Incomplete combinational logic | `synth_01`, `synth_02` | covered | Latch inference |
+| Memories and functions | `mem_01`, `mem_02`, `func_01` | covered | Out-of-range behavior and widths |
+| Delays | `sched_02`, `synth_04` | covered | Timed versus erased |
+| Timescale unit inheritance | None | deferred | Requires dedicated unit/precision probes |
+| Tasks and recursive functions | None | deferred | Secondary language subset |
+| Full SystemVerilog subset | One representative case | deferred | Scope currently targets selected constructs |
+

@@ -1,0 +1,8 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/front_02_fork_join/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS fork_second value=10
+OBS fork_first value=11
+OBS fork_final value=11
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

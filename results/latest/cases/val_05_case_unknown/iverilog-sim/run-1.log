@@ -1,0 +1,8 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_05_case_unknown/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS case=default
+OBS casez=default
+OBS casex=known_pattern
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

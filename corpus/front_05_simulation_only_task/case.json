@@ -1,0 +1,13 @@
+{
+  "id": "front_05_simulation_only_task",
+  "title": "Simulation-only $finish system task",
+  "category": "frontend",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "Can the synthesis front end process a source that relies on $finish while simulators execute it?",
+  "repeat": 1,
+  "timeout": 90
+}

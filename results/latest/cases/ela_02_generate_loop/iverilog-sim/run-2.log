@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_02_generate_loop/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS generate_reverse y=1011
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

@@ -1,0 +1,13 @@
+{
+  "id": "sched_02_delay_ignored",
+  "title": "Procedure delays and simulation time",
+  "category": "scheduling",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Are procedure delays honored, and what simulation time is observed after #10?",
+  "repeat": 3,
+  "timeout": 90
+}

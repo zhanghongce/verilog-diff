@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/expr_02_out_of_range_select/verilator-sim/build/sim
+
+--- stdout ---
+OBS out_of_range_bit=1
+OBS out_of_range_slice=0101
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/expr_02_out_of_range_select/sources/tb.v:12: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

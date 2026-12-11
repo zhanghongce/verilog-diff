@@ -1,0 +1,24 @@
+{
+  "id": "synth_04_delayed_continuous",
+  "title": "Continuous assignment delay in simulation and synthesis",
+  "category": "synthesis",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "delay_dut",
+  "verilator_harness": {
+    "top": "delay_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "initial", "set": {"a": 0}, "outputs": ["y"]},
+      {"label": "changed", "set": {"a": 1}, "outputs": ["y"]}
+    ]
+  },
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "What value is observed before a continuous assignment delay elapses, and do Verilator and Yosys ignore that delay?",
+  "repeat": 3,
+  "timeout": 90
+}

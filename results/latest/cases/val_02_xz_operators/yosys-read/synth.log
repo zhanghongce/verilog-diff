@@ -1,0 +1,43 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v
+hierarchy -check'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v
+hierarchy -check' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v' to AST representation.
+Warning: Yosys has only limited support for tri-state logic at the moment. (/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:5)
+Generating RTLIL representation for module `\tb'.
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:6: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:7: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:8: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:9: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:10: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:11: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:12: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:13: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:14: Info: Skipping system task `$display' with non-constant argument at position 2.
+
+OBS condition=true
+OBS condition=false
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Module tb directly or indirectly displays text -> setting "keep" attribute.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 8255536152, CPU: user 0.00s system 0.00s, MEM: 17.50 MB peak
+Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
+Time spent: 91% 2x read_verilog (0 sec), 8% 1x hierarchy (0 sec)
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.004s ---

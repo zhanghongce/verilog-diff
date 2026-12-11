@@ -1,0 +1,13 @@
+{
+  "id": "val_03_unknown_equality",
+  "title": "Logical and case equality on unknown values",
+  "category": "values",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "How do ==, !=, ===, and !== treat identical and mixed X/Z values?",
+  "repeat": 3,
+  "timeout": 90
+}

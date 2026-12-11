@@ -1,0 +1,23 @@
+{
+  "id": "mem_02_out_of_range_write",
+  "title": "Out-of-range memory write",
+  "category": "memories",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "memory_write_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "memory_write_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"data": 8},
+    "stimulus": [
+      {"label": "after_write", "set": {}, "outputs": ["data"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Is a write to memory index four ignored or aliased onto a valid entry?",
+  "repeat": 3,
+  "timeout": 90
+}

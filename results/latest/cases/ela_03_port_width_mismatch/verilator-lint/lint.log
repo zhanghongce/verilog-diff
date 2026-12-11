@@ -1,0 +1,25 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_03_port_width_mismatch/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_03_port_width_mismatch/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_03_port_width_mismatch/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'width4_dut'
+    1 | module width4_dut(
+      |        ^~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_03_port_width_mismatch/sources/dut.v:12:21: Input port connection 'i' expects 4 bits on the pin connection, but pin connection's VARREF 'in' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   12 |   width4_dut u_dut(.i(in), .o(out));
+      |                     ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_03_port_width_mismatch/sources/dut.v:12:29: Output port connection 'o' expects 4 bits on the pin connection, but pin connection's VARREF 'out' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   12 |   width4_dut u_dut(.i(in), .o(out));
+      |                             ^
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_03_port_width_mismatch/sources/dut.v:9:20: Bits of signal are not used: 'in'[7:4]
+                                                                                                                   : ... In instance tb.u_dut
+    9 |   input wire [7:0] in,
+      |                    ^~
+%Warning-INITIALDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/ela_03_port_width_mismatch/sources/tb.v:11:10: Delayed assignments (<=) in initial or final block
+                                                                                                                       : ... Suggest blocking assignments (=)
+   11 |     done <= 1'b1;
+      |          ^~
+--- result: exit=0 timeout=False elapsed=0.027s ---

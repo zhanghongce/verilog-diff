@@ -1,0 +1,16 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/val_02_xz_operators/verilator-sim/build/sim
+
+--- stdout ---
+OBS value=0000
+OBS not=1111
+OBS and_ones=0000
+OBS or_zeros=0000
+OBS xor_ones=1111
+OBS reduce_and=0
+OBS reduce_or=0
+OBS reduce_xor=0
+OBS logical_not=1
+OBS condition=false
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/val_02_xz_operators/sources/tb.v:20: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

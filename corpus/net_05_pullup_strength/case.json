@@ -1,0 +1,23 @@
+{
+  "id": "net_05_pullup_strength",
+  "title": "Pull-up primitive against a strong zero",
+  "category": "nets",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "strength_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "strength_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "resolved", "set": {}, "outputs": ["y"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Does a strong zero override a pull-up one, and is the strength-bearing primitive accepted?",
+  "repeat": 3,
+  "timeout": 90
+}

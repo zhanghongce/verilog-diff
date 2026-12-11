@@ -1,0 +1,23 @@
+{
+  "id": "val_06_uninitialized_reg",
+  "title": "Uninitialized sequential register",
+  "category": "values",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "uninitialized_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "uninitialized_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"q": 1},
+    "stimulus": [
+      {"label": "initial", "set": {"clk": 0, "d": 0}, "outputs": ["q"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "What value does a sequential register have before its first clock edge?",
+  "repeat": 3,
+  "timeout": 90
+}

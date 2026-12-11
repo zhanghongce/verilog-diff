@@ -1,0 +1,13 @@
+{
+  "id": "proc_02_nba_strobe",
+  "title": "Nonblocking assignment visibility after the active region",
+  "category": "procedural",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Is a nonblocking assignment visible to $display in the active region and to an always block triggered by a later NBA?",
+  "repeat": 3,
+  "timeout": 90
+}

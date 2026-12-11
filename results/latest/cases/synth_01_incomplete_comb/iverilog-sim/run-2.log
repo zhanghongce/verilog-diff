@@ -1,0 +1,9 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_01_incomplete_comb/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS initial a=x b=x y=x
+OBS hold_unselected a=0 b=0 y=x
+OBS selected a=1 b=1 y=1
+OBS held_again a=0 b=1 y=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

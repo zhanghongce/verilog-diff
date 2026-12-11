@@ -1,0 +1,3 @@
+cases/*/iverilog-sim/build/
+cases/*/verilator-sim/build/
+cases/*/verilator-sim/sim_main.cpp
