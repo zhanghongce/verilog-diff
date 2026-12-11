@@ -36,4 +36,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                    : ... In instance conditional_unary_dut
    15 |   assign unary_signed_context = -$signed(a);
       |                                 ^
---- result: exit=0 timeout=False elapsed=1.279s ---
+--- result: exit=0 timeout=False elapsed=1.345s ---

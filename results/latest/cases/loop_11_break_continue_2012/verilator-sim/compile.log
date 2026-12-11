@@ -11,4 +11,4 @@ ranlib Vbreak_continue_dut__ALL.a
 g++    sim_main.o verilated.o Vbreak_continue_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_11_break_continue_2012/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.28s ---
+--- result: exit=0 timeout=False elapsed=1.33s ---

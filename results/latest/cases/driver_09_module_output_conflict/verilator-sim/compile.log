@@ -11,4 +11,4 @@ ranlib Vmodule_output_conflict_dut__ALL.a
 g++    sim_main.o verilated.o Vmodule_output_conflict_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_09_module_output_conflict/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.271s ---
+--- result: exit=0 timeout=False elapsed=1.335s ---

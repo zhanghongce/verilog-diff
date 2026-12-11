@@ -48,4 +48,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                         : ... In instance unsized_based_dut
    25 |   assign sized_lt_signed_zero = 32'hffffffff < 64'sd0;
       |                                              ^
---- result: exit=0 timeout=False elapsed=1.268s ---
+--- result: exit=0 timeout=False elapsed=1.341s ---

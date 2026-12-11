@@ -19,4 +19,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                                                                                                              : ... In instance tb
    10 |     $display("OBS add_context_8=%h", 8'd0 + 4'b1111 + 4'b0001);
       |                                                     ^
---- result: exit=0 timeout=False elapsed=0.026s ---
+--- result: exit=0 timeout=False elapsed=0.027s ---

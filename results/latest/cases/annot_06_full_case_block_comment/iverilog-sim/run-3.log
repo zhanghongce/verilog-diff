@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_06_full_case_block_comment/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS full_case_block plain=x comment=x attribute=x
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

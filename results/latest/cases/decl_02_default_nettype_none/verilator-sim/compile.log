@@ -6,4 +6,4 @@ $ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module 
     6 |   assign y = implicit_signal;
       |              ^~~~~~~~~~~~~~~
 %Error: Exiting due to 1 error(s)
---- result: exit=1 timeout=False elapsed=0.025s ---
+--- result: exit=1 timeout=False elapsed=0.027s ---

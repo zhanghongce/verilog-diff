@@ -3,4 +3,4 @@ $ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl
 --- stdout ---
 OBS implicit_port y=01
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

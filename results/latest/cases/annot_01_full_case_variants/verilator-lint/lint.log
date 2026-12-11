@@ -1,0 +1,57 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'full_case_variants_dut'
+    1 | module full_case_variants_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:24:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                    : ... In instance tb
+   24 |     #0 begin
+      |      ^
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:11:5: Case values incompletely covered (example pattern 0x2)
+   11 |     case (select)
+      |     ^~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:18:5: Case values incompletely covered (example pattern 0x2)
+   18 |     case (select)
+      |     ^~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:26:5: Case values incompletely covered (example pattern 0x2)
+   26 |     case (select)
+      |     ^~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:35:5: Case values incompletely covered (example pattern 0x2)
+   35 |     case (select)
+      |     ^~~~
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:5:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_plain'
+    5 |   wire y_plain;
+      |        ^~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:5:8:      Example path: tb.y_plain
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:10:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:5:8:      Example path: tb.y_plain
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:6:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_synopsys'
+    6 |   wire y_synopsys;
+      |        ^~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:6:8:      Example path: tb.y_synopsys
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:17:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:6:8:      Example path: tb.y_synopsys
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:7:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_synthesis'
+    7 |   wire y_synthesis;
+      |        ^~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:7:8:      Example path: tb.y_synthesis
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:25:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:7:8:      Example path: tb.y_synthesis
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:8:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_attribute'
+    8 |   wire y_attribute;
+      |        ^~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:8:8:      Example path: tb.y_attribute
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:33:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/tb.v:8:8:      Example path: tb.y_attribute
+--- result: exit=0 timeout=False elapsed=0.027s ---

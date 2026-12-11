@@ -142,6 +142,22 @@ inductive TimedForeverBehavior where
   | acceptedUnconnectedOutput
 deriving Repr, DecidableEq
 
+inductive SynthesisDirectiveHandling where
+  | ignored
+  | assertionChecked
+  | synthesisAttribute
+deriving Repr, DecidableEq
+
+inductive TranslateOffHandling where
+  | ignored
+  | removedForSynthesis
+deriving Repr, DecidableEq
+
+inductive BlackboxHandling where
+  | executeBody
+  | blackbox
+deriving Repr, DecidableEq
+
 /--
 A tool profile makes semantic choices explicit. `none` means that this study
 did not establish a native runtime interpretation for that axis.
@@ -174,6 +190,10 @@ structure ToolProfile where
   supportsBreakContinue : Bool
   supportsDoWhile : Bool
   timedForever : Option TimedForeverBehavior
+  fullCaseDirective : SynthesisDirectiveHandling
+  parallelCaseDirective : SynthesisDirectiveHandling
+  translateOff : TranslateOffHandling
+  blackboxAttribute : BlackboxHandling
   supportsSimulation : Bool
 deriving Repr, DecidableEq
 
@@ -205,6 +225,10 @@ def icarusVerilog11 : ToolProfile where
   supportsBreakContinue := false
   supportsDoWhile := true
   timedForever := some .togglesWithTime
+  fullCaseDirective := .ignored
+  parallelCaseDirective := .ignored
+  translateOff := .ignored
+  blackboxAttribute := .executeBody
   supportsSimulation := true
 
 def verilator4038 : ToolProfile where
@@ -235,6 +259,10 @@ def verilator4038 : ToolProfile where
   supportsBreakContinue := true
   supportsDoWhile := true
   timedForever := some .delayErasedInLint
+  fullCaseDirective := .assertionChecked
+  parallelCaseDirective := .assertionChecked
+  translateOff := .ignored
+  blackboxAttribute := .executeBody
   supportsSimulation := true
 
 def yosys051 : ToolProfile where
@@ -265,6 +293,10 @@ def yosys051 : ToolProfile where
   supportsBreakContinue := false
   supportsDoWhile := false
   timedForever := some .acceptedUnconnectedOutput
+  fullCaseDirective := .synthesisAttribute
+  parallelCaseDirective := .synthesisAttribute
+  translateOff := .removedForSynthesis
+  blackboxAttribute := .blackbox
   supportsSimulation := false
 
 def selectBit (profile : ToolProfile) (word : Word) (index : Nat) : Option LogicVal :=
@@ -368,6 +400,13 @@ def timedForeverCode (profile : ToolProfile) : Option Nat :=
     | .togglesWithTime => 0
     | .delayErasedInLint => 1
     | .acceptedUnconnectedOutput => 2
+
+/-- Encoded result of an overlapping case marked parallel_case. 0x100 denotes X. -/
+def parallelCaseOverlapValue (profile : ToolProfile) : Option Nat :=
+  match profile.parallelCaseDirective with
+  | .ignored => some 1
+  | .assertionChecked => some 1
+  | .synthesisAttribute => some 0x100
 
 def ten8 : Word :=
   { width := 8, bits := [.zero, .one, .zero, .one, .zero, .zero, .zero, .zero] }
@@ -487,6 +526,27 @@ theorem timedForeverDiverges :
     timedForeverCode icarusVerilog11 ≠ timedForeverCode yosys051 := by
   decide
 
+/-- Yosys applies pragmas to synthesis while Icarus ignores them. -/
+theorem fullCaseDirectiveDiverges :
+    icarusVerilog11.fullCaseDirective ≠ yosys051.fullCaseDirective := by
+  decide
+
+/-- Yosys turns an overlapping parallel_case match into a don't-care value. -/
+theorem parallelCaseSynthesisDiverges :
+    parallelCaseOverlapValue icarusVerilog11 ≠
+      parallelCaseOverlapValue yosys051 := by
+  decide
+
+/-- Yosys removes translate_off code; Icarus treats it as an ordinary comment. -/
+theorem translateOffDiverges :
+    icarusVerilog11.translateOff ≠ yosys051.translateOff := by
+  decide
+
+/-- Yosys honors blackbox; simulation executes the annotated module body. -/
+theorem blackboxAttributeDiverges :
+    icarusVerilog11.blackboxAttribute ≠ yosys051.blackboxAttribute := by
+  decide
+
 structure DifferentialExample where
   caseId : String
   profiles : List String
@@ -578,6 +638,20 @@ def baselineExamples : List DifferentialExample :=
       observations :=
         [("iverilog-11.0", "q=1 at time 7"), ("verilator-4.038", "delay erased"),
           ("yosys-0.51+46", "accepted, q unconnected")]
+    },
+    {
+      caseId := "annot_02_parallel_case_variants"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "1"), ("verilator-4.038", "1"),
+          ("yosys-0.51+46", "annotated outputs X")]
+    },
+    {
+      caseId := "annot_03_translate_off"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "X"), ("verilator-4.038", "0"),
+          ("yosys-0.51+46", "0")]
     }
   ]
 

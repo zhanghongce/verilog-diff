@@ -22,4 +22,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_07_dynamic_repeat/sources/tb.v:2:13:      Example path: tb.a
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_07_dynamic_repeat/sources/dut.v:8:3:      Example path: ALWAYS
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_07_dynamic_repeat/sources/tb.v:4:14:      Example path: tb.y
---- result: exit=0 timeout=False elapsed=0.026s ---
+--- result: exit=0 timeout=False elapsed=0.028s ---

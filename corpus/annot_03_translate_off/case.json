@@ -1,0 +1,32 @@
+{
+  "id": "annot_03_translate_off",
+  "title": "Synopsys translate_off and translate_on",
+  "category": "annotations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "translate_off_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "translate_off_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "translate", "set": {}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "translate_off_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "translate", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does translate_off remove the enclosed driver from synthesis while remaining visible to simulation?",
+  "repeat": 3,
+  "timeout": 90
+}

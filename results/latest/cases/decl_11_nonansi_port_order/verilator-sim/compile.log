@@ -11,4 +11,4 @@ ranlib Vport_order_dut__ALL.a
 g++    sim_main.o verilated.o Vport_order_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_11_nonansi_port_order/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.278s ---
+--- result: exit=0 timeout=False elapsed=1.338s ---

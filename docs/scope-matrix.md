@@ -7,6 +7,7 @@ Status values are `covered`, `partial`, or `deferred`.
 | Front end and language modes | `front_01` through `front_05` | covered | Macros, standards, subset acceptance |
 | Declarations and implicit inference | `decl_01` through `decl_14` | covered | Forward refs, implicit nets, duplicates, port order |
 | Loops | `loop_01` through `loop_15` | covered | Static/dynamic bounds, while/repeat/forever, controls, synthesis |
+| Synthesis annotations | `annot_01` through `annot_09` | covered | full_case, parallel_case, translate, blackbox, lint controls |
 | Literals, width, signedness | `val_01`, `val_04` | covered | More exhaustive width sweeps deferred |
 | Deep arithmetic | `arith_01` through `arith_12` | covered | Extension, mixed sign, shifts, multiply, divide, power |
 | Four-state values and operators | `val_02`, `val_03`, `val_05`, `val_06` | covered | Variables and constant expressions differ |

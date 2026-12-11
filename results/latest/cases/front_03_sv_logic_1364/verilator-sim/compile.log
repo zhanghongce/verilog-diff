@@ -11,4 +11,4 @@ $ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module 
 %Error: Internal Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_03_sv_logic_1364/sources/tb.v:1:18: ../V3LinkDot.cpp:2127: Unlinked interface
     1 | module dut(input logic a, output logic y);
       |                  ^~~~~
---- result: exit=1 timeout=False elapsed=0.025s ---
+--- result: exit=1 timeout=False elapsed=0.026s ---

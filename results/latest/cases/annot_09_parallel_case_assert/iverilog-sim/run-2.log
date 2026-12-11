@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_09_parallel_case_assert/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS parallel_case_assert y=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

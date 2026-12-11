@@ -7,7 +7,7 @@ Language target: IEEE 1364-2005 plus selected IEEE 1800-2012 probes
 ## Executive summary
 
 The three tools cannot be treated as interchangeable implementations of one
-semantic function. Across 101 executable probes, the study found differences in
+semantic function. Across 110 executable probes, the study found differences in
 front-end acceptance, value representation, initial state, expression edge
 cases, event scheduling, net resolution, and synthesis interpretation.
 
@@ -33,6 +33,8 @@ The declaration extension found different implicit-net and duplicate-
 declaration policies.
 The loop extension found simulation/synthesis subset differences and one
 accepted Yosys synthesis with an unconnected timed-loop output.
+The annotation extension found synthesis pragmas that change Yosys hardware
+without changing default simulation behavior.
 These are not all specification violations. Several reflect explicit tool
 design choices, especially Verilator's synthesis-oriented two-state and
 delay-free execution model.
@@ -77,6 +79,7 @@ outcome rather than hidden as a harness failure.
 | Front end | 5 |
 | Declarations | 14 |
 | Loops | 15 |
+| Synthesis annotations | 9 |
 | Values | 6 |
 | Expressions | 4 |
 | Procedural assignment | 2 |
@@ -89,7 +92,7 @@ outcome rather than hidden as a harness failure.
 | Arithmetic | 12 |
 | Multiple assignment and drivers | 9 |
 | Tasks | 9 |
-| Total | 101 |
+| Total | 110 |
 
 ## Key findings
 
@@ -385,6 +388,45 @@ See:
 - [F-LOOP-05](findings/loops/F-LOOP-05-sv-controls.md)
 - [F-LOOP-06](findings/loops/F-LOOP-06-forever.md)
 
+### Synthesis annotations and pragmas
+
+Directive placement matters. For Yosys, `full_case` and `parallel_case`
+directives were attached inside the case, after the `case (...)` header:
+
+```verilog
+case (select)
+  // synopsys parallel_case
+  ...
+endcase
+```
+
+Both `// synopsys`, `// synthesis`, and `(* attribute *)` forms were tested.
+
+Results:
+
+| Annotation | Icarus | Verilator default | Verilator `--assert` | Yosys |
+|---|---|---|---|---|
+| `full_case` on uncovered select | Ignored, X | Ignored, 0 | Runtime failure | Removes latch, uncovered result X |
+| `parallel_case` on overlapping patterns | First match | First match | Runtime failure | Annotated result X/don't-care |
+| `translate_off` code | Kept, creating X from two drivers | Kept in tested simulation, later driver 0 | Same | Removed, result 0 |
+| `(* blackbox *)` with a body | Executes inverter | Executes inverter | Executes inverter | Body removed; output cannot be evaluated |
+
+Under `--assert`, Verilator aborts with an assertion failure when a full case
+has a non-match or parallel patterns have multiple matches. Without `--assert`,
+the directives do not change its simulated value.
+
+Verilator-specific `lint_off WIDTH` and `lint_off DECLFILENAME` suppressed those
+diagnostics while unrelated warnings remained and behavior stayed unchanged.
+
+See:
+
+- [F-ANNOT-01](findings/annotations/F-ANNOT-01-full-case.md)
+- [F-ANNOT-02](findings/annotations/F-ANNOT-02-parallel-case.md)
+- [F-ANNOT-03](findings/annotations/F-ANNOT-03-verilator-assert.md)
+- [F-ANNOT-04](findings/annotations/F-ANNOT-04-translate-off.md)
+- [F-ANNOT-05](findings/annotations/F-ANNOT-05-blackbox.md)
+- [F-ANNOT-06](findings/annotations/F-ANNOT-06-verilator-lint.md)
+
 ### Incomplete logic retains state and infers hardware
 
 Icarus retained prior values with X startup. Verilator retained prior values
@@ -447,20 +489,25 @@ The Lean scaffold currently distinguishes:
 | break/continue in 1800-2012 | `break` unsupported | Accepted | Rejected |
 | do-while in 1800-2012 | Accepted | Accepted | Rejected |
 | Timed `forever` loop | Toggles over time | Delay erased in lint | Accepted, output unconnected |
+| `full_case` / `parallel_case` default | Ignored | Ignored | Synthesis attributes |
+| `full_case` / `parallel_case` with `--assert` | Not applicable | Runtime assertion | Not a simulation mode |
+| `translate_off` region | Kept as comments | Kept in tested simulation | Removed for synthesis |
+| `(* blackbox *)` module | Body executes | Body executes | Blackbox interface |
 
 These are observed profile points, not exhaustive claims about every construct
 or release.
 
 ## Lean handoff
 
-`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves nineteen
+`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves twenty-three
 representative profile inequalities: division by zero, out-of-range selection,
 delay, initial storage, conflicting drivers, unsized based extension, and
 unsigned unary-minus power context, plus tri-state and cross-process NBA
 resolution, callable-local lifetime, actual-argument order, and nonblocking
 task-output copy behavior, implicit-net policy, duplicate declarations, and
 procedural lvalue inference, dynamic-loop support, named-block disable,
-break/continue support, and timed-forever realizability.
+break/continue support, timed-forever realizability, case pragmas,
+translate_off filtering, and blackbox handling.
 
 The immediate modelling requirements are:
 
@@ -479,6 +526,8 @@ The immediate modelling requirements are:
    retaining profile-specific implicit-net and duplicate-declaration checks.
 10. Separate runtime loop execution from synthesis unrolling and require an
     explicit realizability result for accepted synthesized loops.
+11. Treat synthesis pragmas and attributes as interpretation-layer
+    transformations with separate simulation and assertion behavior.
 
 See [lean-semantics.md](lean-semantics.md).
 

@@ -1,0 +1,55 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'parallel_case_variants_dut'
+    1 | module parallel_case_variants_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:22:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                        : ... In instance tb
+   22 |     #0 $display("OBS parallel_case plain=%b synopsys=%b attribute=%b",
+      |      ^
+%Warning-CASEOVERLAP: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:13:7: Case values overlap (example pattern 0x3)
+   13 |       2'b1?: y_plain = b;
+      |       ^~~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:11:5: Case values incompletely covered (example pattern 0x0)
+   11 |     casez (select)
+      |     ^~~~~
+%Warning-CASEOVERLAP: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:22:7: Case values overlap (example pattern 0x3)
+   22 |       2'b1?: y_synopsys = b;
+      |       ^~~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:19:5: Case values incompletely covered (example pattern 0x0)
+   19 |     casez (select)
+      |     ^~~~~
+%Warning-CASEOVERLAP: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:31:7: Case values overlap (example pattern 0x3)
+   31 |       2'b1?: y_attribute = b;
+      |       ^~~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:29:5: Case values incompletely covered (example pattern 0x0)
+   29 |     casez (select)
+      |     ^~~~~
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:5:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_plain'
+    5 |   wire y_plain;
+      |        ^~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:5:8:      Example path: tb.y_plain
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:18:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:9:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:5:8:      Example path: tb.y_plain
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:6:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_synopsys'
+    6 |   wire y_synopsys;
+      |        ^~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:6:8:      Example path: tb.y_synopsys
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:18:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:17:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:6:8:      Example path: tb.y_synopsys
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:7:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_attribute'
+    7 |   wire y_attribute;
+      |        ^~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:7:8:      Example path: tb.y_attribute
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:18:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/dut.v:26:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_02_parallel_case_variants/sources/tb.v:7:8:      Example path: tb.y_attribute
+--- result: exit=0 timeout=False elapsed=0.028s ---

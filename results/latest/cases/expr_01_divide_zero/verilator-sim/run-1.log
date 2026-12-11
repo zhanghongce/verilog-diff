@@ -6,4 +6,4 @@ OBS unsigned_modulo=00
 OBS signed_divide=00
 - /mnt/old_opt/bob_extra/verilog_language_model/corpus/expr_01_divide_zero/sources/tb.v:19: Verilog $finish
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.001s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

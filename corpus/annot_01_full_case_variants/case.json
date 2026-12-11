@@ -1,0 +1,37 @@
+{
+  "id": "annot_01_full_case_variants",
+  "title": "full_case comment and attribute variants",
+  "category": "annotations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "full_case_variants_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "full_case_variants_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "y_plain": 1,
+      "y_synopsys": 1,
+      "y_synthesis": 1,
+      "y_attribute": 1
+    },
+    "stimulus": [
+      {"label": "uncovered", "set": {"select": 2, "a": 1, "b": 0}, "outputs": ["y_plain", "y_synopsys", "y_synthesis", "y_attribute"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "full_case_variants_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"select": 2, "a": 1, "b": 1},
+    "outputs": ["y_plain", "y_synopsys", "y_synthesis", "y_attribute"],
+    "stimulus": [
+      {"label": "uncovered", "set": {"select": 2, "a": 1, "b": 0}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval", "yosys-synth"],
+  "question": "Do synopsys and synthesis comments and the full_case attribute remove latches consistently?",
+  "repeat": 3,
+  "timeout": 90
+}

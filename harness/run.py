@@ -285,11 +285,13 @@ def iverilog_profile(case: dict[str, Any], profile_dir: Path) -> dict[str, Any]:
 def verilator_lint_profile(case: dict[str, Any], profile_dir: Path) -> dict[str, Any]:
     sources = resolve_sources(case)
     language = LANGUAGE_FLAGS[case["language"]]["verilator"]
+    extra_args = [str(arg) for arg in case.get("verilator_extra_args", [])]
     command = [
         "verilator",
         "--lint-only",
         "-Wall",
         "-Wno-fatal",
+        *extra_args,
         "--language",
         language,
         "--top-module",
@@ -393,6 +395,7 @@ int main(int argc, char** argv) {{
 """
     main_cpp.write_text(main_source, encoding="utf-8")
     language = LANGUAGE_FLAGS[case["language"]]["verilator"]
+    extra_args = [str(arg) for arg in case.get("verilator_extra_args", [])]
     command = [
         "verilator",
         "--cc",
@@ -400,6 +403,7 @@ int main(int argc, char** argv) {{
         "--build",
         "-Wno-fatal",
         "-O1",
+        *extra_args,
         "--language",
         language,
         "--top-module",
@@ -753,6 +757,7 @@ def execute_case(case: dict[str, Any]) -> dict[str, Any]:
         "top": case["top"],
         "source_hashes": {str(path.relative_to(case_dir)): sha256_file(path) for path in sources},
         "case_hash": sha256_file(case_dir / "case.json"),
+        "expected_profile_statuses": case.get("expected_profile_statuses", {}),
         "elapsed_seconds": round(time.time() - started, 3),
         "profiles": results,
     }
@@ -835,13 +840,15 @@ def main() -> int:
             }
         index[case_result["id"]] = case_result
         print(json.dumps(case_result, indent=2), flush=True)
-        for profile_result in case_result.get("profiles", {}).values():
-            if profile_result.get("status") in {
+        expected_statuses = case_result.get("expected_profile_statuses", {})
+        for profile_name, profile_result in case_result.get("profiles", {}).items():
+            status = profile_result.get("status")
+            if status in {
                 "harness-error",
                 "tool-error",
                 "timeout",
                 "simulation-failed",
-            }:
+            } and expected_statuses.get(profile_name) != status:
                 failed = True
 
     with INDEX_PATH.open("w", encoding="utf-8") as stream:

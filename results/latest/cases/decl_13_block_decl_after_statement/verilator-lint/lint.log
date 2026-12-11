@@ -6,4 +6,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
     7 |     reg [7:0] temporary;
       |               ^~~~~~~~~
 %Error: Exiting due to 1 error(s)
---- result: exit=1 timeout=False elapsed=0.025s ---
+--- result: exit=1 timeout=False elapsed=0.027s ---

@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_05_verilator_lint_control/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS lint_control y=05
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

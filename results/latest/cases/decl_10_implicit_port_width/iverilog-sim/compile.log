@@ -4,4 +4,4 @@ $ iverilog -g2005 -s tb -o /mnt/old_opt/bob_extra/verilog_language_model/results
 --- stderr ---
 /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_10_implicit_port_width/sources/dut.v:6: warning: Port 1 (value) of eight_bit_source expects 8 bits, got 1.
 /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_10_implicit_port_width/sources/dut.v:6:        : Padding 7 high bits of the port.
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.004s ---

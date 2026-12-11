@@ -11,4 +11,4 @@ ranlib Vunknown_arithmetic_dut__ALL.a
 g++    sim_main.o verilated.o Vunknown_arithmetic_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_11_unknown_operations/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.291s ---
+--- result: exit=0 timeout=False elapsed=1.353s ---

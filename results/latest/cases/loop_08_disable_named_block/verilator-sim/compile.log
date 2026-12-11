@@ -11,4 +11,4 @@ ranlib Vdisable_loop_dut__ALL.a
 g++    sim_main.o verilated.o Vdisable_loop_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_08_disable_named_block/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.268s ---
+--- result: exit=0 timeout=False elapsed=1.347s ---

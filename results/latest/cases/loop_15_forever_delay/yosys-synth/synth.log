@@ -152,8 +152,8 @@ Optimizing module forever_delay_dut.
 7. Executing RTLIL backend.
 Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_15_forever_delay/yosys-synth/build/design.rtlil
 
-End of script. Logfile hash: 44d12091a5, CPU: user 0.00s system 0.00s, MEM: 18.88 MB peak
+End of script. Logfile hash: 44d12091a5, CPU: user 0.00s system 0.00s, MEM: 19.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 44% 4x opt_expr (0 sec), 13% 2x opt_clean (0 sec), ...
+Time spent: 43% 4x opt_expr (0 sec), 13% 2x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.006s ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

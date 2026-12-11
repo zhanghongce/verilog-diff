@@ -1,0 +1,23 @@
+{
+  "id": "annot_08_full_case_assert",
+  "title": "Verilator assertion for an uncovered full_case",
+  "category": "annotations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "verilator_extra_args": ["--assert"],
+  "expected_profile_statuses": {"verilator-sim": "simulation-failed"},
+  "verilator_harness": {
+    "top": "full_case_assert_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "uncovered", "set": {"select": 2, "a": 1, "b": 0}, "outputs": ["y"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "With --assert, does Verilator detect an actual uncovered case claimed full_case?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -127,8 +127,8 @@ Optimizing module constant_repeat_dut.
 5. Executing EVAL pass (evaluate the circuit given an input).
 Eval result: \y = 8'01101001.
 
-End of script. Logfile hash: 76123661df, CPU: user 0.01s system 0.00s, MEM: 18.75 MB peak
+End of script. Logfile hash: 76123661df, CPU: user 0.01s system 0.00s, MEM: 19.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 36% 4x opt_expr (0 sec), 15% 2x read_verilog (0 sec), ...
+Time spent: 35% 4x opt_expr (0 sec), 17% 2x read_verilog (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.009s ---
+--- result: exit=0 timeout=False elapsed=0.01s ---

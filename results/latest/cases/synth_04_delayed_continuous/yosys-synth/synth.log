@@ -116,8 +116,8 @@ Optimizing module delay_dut.
 7. Executing RTLIL backend.
 Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_04_delayed_continuous/yosys-synth/build/design.rtlil
 
-End of script. Logfile hash: 226e23f691, CPU: user 0.00s system 0.00s, MEM: 19.12 MB peak
+End of script. Logfile hash: 226e23f691, CPU: user 0.00s system 0.00s, MEM: 19.38 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 43% 3x opt_expr (0 sec), 12% 2x opt_merge (0 sec), ...
+Time spent: 40% 3x opt_expr (0 sec), 12% 2x read_verilog (0 sec), ...
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.006s ---

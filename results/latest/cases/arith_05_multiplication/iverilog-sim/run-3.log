@@ -12,4 +12,4 @@ OBS 80_02 mul_wide=0100
 OBS 80_02 mul_unsized=0400
 OBS 80_02 mul_signed=ff00
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

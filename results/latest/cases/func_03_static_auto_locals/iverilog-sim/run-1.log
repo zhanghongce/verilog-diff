@@ -7,4 +7,4 @@ OBS static_call3=03
 OBS automatic_call1=01
 OBS automatic_call2=01
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

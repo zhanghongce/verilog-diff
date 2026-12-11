@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "started_unix": 1796966630,
-  "started_at": "2026-12-11T13:23:50+0800",
+  "started_unix": 1796979911,
+  "started_at": "2026-12-11T17:05:11+0800",
   "tool_versions": {
     "yosys": {
       "available": true,
@@ -28,9 +28,18 @@
     "platform": "linux",
     "cwd": "/mnt/old_opt/bob_extra/verilog_language_model"
   },
-  "finished_unix": 1796966752,
-  "case_count": 101,
+  "finished_unix": 1796980053,
+  "case_count": 110,
   "case_ids": [
+    "annot_01_full_case_variants",
+    "annot_02_parallel_case_variants",
+    "annot_03_translate_off",
+    "annot_04_blackbox_attribute",
+    "annot_05_verilator_lint_control",
+    "annot_06_full_case_block_comment",
+    "annot_07_parallel_case_block_comment",
+    "annot_08_full_case_assert",
+    "annot_09_parallel_case_assert",
     "arith_01_extension_context",
     "arith_02_mixed_compare",
     "arith_03_shift_context",

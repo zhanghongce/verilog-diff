@@ -97,6 +97,6 @@ Eval result: \y = 8'10100101.
 
 End of script. Logfile hash: fbe919cabe, CPU: user 0.00s system 0.00s, MEM: 18.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 43% 3x opt_expr (0 sec), 12% 1x opt_clean (0 sec), ...
+Time spent: 43% 3x opt_expr (0 sec), 13% 2x opt_merge (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.005s ---
+--- result: exit=0 timeout=False elapsed=0.006s ---

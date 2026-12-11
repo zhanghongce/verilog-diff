@@ -11,4 +11,4 @@ ranlib Vuse_before_wire_dut__ALL.a
 g++    sim_main.o verilated.o Vuse_before_wire_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_03_use_before_wire_decl/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.281s ---
+--- result: exit=0 timeout=False elapsed=1.338s ---

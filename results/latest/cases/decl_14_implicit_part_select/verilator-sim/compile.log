@@ -31,4 +31,4 @@ $ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module 
     7 |   assign y = implicit_bus;
       |            ^
 %Error: Exiting due to 4 error(s)
---- result: exit=1 timeout=False elapsed=0.025s ---
+--- result: exit=1 timeout=False elapsed=0.028s ---

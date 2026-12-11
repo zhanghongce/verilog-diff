@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_09_parallel_case_assert/verilator-sim/build/sim
+
+--- stdout ---
+[0] %Error: dut.v:9: Assertion failed in TOP.parallel_case_assert_dut: synthesis parallel_case, but multiple matches found
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_09_parallel_case_assert/sources/dut.v:9: Verilog $stop
+Aborting...
+--- stderr ---
+--- result: exit=-6 timeout=False elapsed=0.049s ---

@@ -1,4 +1,60 @@
 
+annot_01_full_case_variants: full_case comment and attribute variants
+  iverilog-sim     accepted           full_case plain=x synopsys=x synthesis=x attribute=x
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           uncovered y_plain=0 | uncovered y_synopsys=0 | uncovered y_synthesis=0 | ... (+1)
+  yosys-eval       evaluation-incomplete uncovered y_synopsys=1'bx | uncovered y_synthesis=1'bx | uncovered y_attribute=1'bx
+  yosys-synth      accepted           $and=1, $dlatch=1, $eq=1, $logic_not=1, $mux=1, $not=2, $pmux=1
+
+annot_02_parallel_case_variants: parallel_case comment and attribute variants with overlapping patterns
+  iverilog-sim     accepted           parallel_case plain=1 synopsys=1 attribute=1
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           overlap y_plain=1 | overlap y_synopsys=1 | overlap y_attribute=1
+  yosys-eval       accepted           overlap y_plain=1'b1 | overlap y_synopsys=1'bx | overlap y_attribute=1'bx
+  yosys-synth      accepted           $mux=2, $pmux=1
+
+annot_03_translate_off: Synopsys translate_off and translate_on
+  iverilog-sim     accepted           translate_off y=x
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           translate y=0
+  yosys-eval       accepted           translate y=1'b0
+
+annot_04_blackbox_attribute: Standard blackbox attribute on a module with a body
+  iverilog-sim     accepted           blackbox y=0
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           blackbox y=0
+  yosys-eval       evaluation-incomplete -
+
+annot_05_verilator_lint_control: Verilator lint_off and lint_on comments
+  iverilog-sim     accepted           lint_control y=05
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           lint y=05
+  yosys-eval       accepted           lint y=05
+
+annot_06_full_case_block_comment: Block-comment full_case and full_case attribute
+  iverilog-sim     accepted           full_case_block plain=x comment=x attribute=x
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           uncovered y_plain=0 | uncovered y_comment=0 | uncovered y_attribute=0
+  yosys-eval       evaluation-incomplete uncovered y_comment=1'bx | uncovered y_attribute=1'bx
+  yosys-synth      accepted           $and=1, $dlatch=1, $eq=1, $logic_not=1, $mux=1, $not=2, $pmux=1
+
+annot_07_parallel_case_block_comment: Block-comment parallel_case and parallel_case attribute
+  iverilog-sim     accepted           parallel_case_block plain=1 comment=1 attribute=1
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           overlap y_plain=1 | overlap y_comment=1 | overlap y_attribute=1
+  yosys-eval       accepted           overlap y_plain=1'b1 | overlap y_comment=1'bx | overlap y_attribute=1'bx
+  yosys-synth      accepted           $mux=2, $pmux=1
+
+annot_08_full_case_assert: Verilator assertion for an uncovered full_case
+  iverilog-sim     accepted           full_case_assert y=x
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    simulation-failed  -
+
+annot_09_parallel_case_assert: Verilator assertion for overlapping parallel_case patterns
+  iverilog-sim     accepted           parallel_case_assert y=1
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    simulation-failed  -
+
 arith_01_extension_context: Sign versus zero extension in assignment and expression contexts
   iverilog-sim     accepted           extension from_signed_whole=ff80 | extension from_unsigned_whole=0001 | extension from_signed_part=0080 | ... (+5)
   verilator-lint   accepted           5 warning(s)

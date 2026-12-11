@@ -11,4 +11,4 @@ OBS boundaries arithmetic_right_by_9=ff
 OBS boundaries left_by_negative=00
 OBS boundaries arithmetic_right_by_negative=ff
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

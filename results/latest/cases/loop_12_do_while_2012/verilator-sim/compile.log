@@ -11,4 +11,4 @@ ranlib Vdo_while_dut__ALL.a
 g++    sim_main.o verilated.o Vdo_while_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_12_do_while_2012/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.282s ---
+--- result: exit=0 timeout=False elapsed=1.35s ---

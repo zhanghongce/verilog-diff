@@ -10,4 +10,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1800-2012 --top-module tb /m
                                                                                                                   : ... In instance tb
     9 |     #0 $display("OBS for_decl y=%h", y);
       |      ^
---- result: exit=0 timeout=False elapsed=0.026s ---
+--- result: exit=0 timeout=False elapsed=0.028s ---

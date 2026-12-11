@@ -28,7 +28,7 @@ for the charter and execution plan.
 
 ## Baseline A results
 
-The completed initial corpus contains 101 probes. Results in
+The completed initial corpus contains 110 probes. Results in
 `results/latest/index.json` are reproducible from the case identifiers and
 recorded tool versions. Key differences include:
 
@@ -53,6 +53,8 @@ recorded tool versions. Key differences include:
   duplicate declarations, procedural inference, and non-ANSI port order.
 - Loop support differences for runtime bounds, `while` in always blocks,
   named-block disable, SystemVerilog loop controls, and timed `forever` loops.
+- Synthesis annotation differences for `full_case`, `parallel_case`,
+  `translate_off`, blackbox modules, and Verilator lint controls.
 - Distinct out-of-range indexing, tri-state, arithmetic edge-case, and
   front-end-subset behavior.
 

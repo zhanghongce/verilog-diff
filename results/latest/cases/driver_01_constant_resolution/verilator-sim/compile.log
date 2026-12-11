@@ -11,4 +11,4 @@ ranlib Vconstant_resolution_dut__ALL.a
 g++    sim_main.o verilated.o Vconstant_resolution_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_01_constant_resolution/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.273s ---
+--- result: exit=0 timeout=False elapsed=1.333s ---

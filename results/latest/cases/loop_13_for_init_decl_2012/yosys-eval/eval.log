@@ -125,7 +125,7 @@ Optimizing module for_init_decl_dut.
 5. Executing EVAL pass (evaluate the circuit given an input).
 Eval result: \y = 8'01101001.
 
-End of script. Logfile hash: 9780f8e713, CPU: user 0.00s system 0.00s, MEM: 18.88 MB peak
+End of script. Logfile hash: 9780f8e713, CPU: user 0.00s system 0.00s, MEM: 19.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 38% 4x opt_expr (0 sec), 14% 2x opt_clean (0 sec), ...
 --- stderr ---

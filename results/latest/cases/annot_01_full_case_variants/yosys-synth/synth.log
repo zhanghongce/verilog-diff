@@ -1,0 +1,189 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v
+hierarchy -check -top full_case_variants_dut
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_01_full_case_variants/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_01_full_case_variants/yosys-synth/build/design.rtlil'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v
+hierarchy -check -top full_case_variants_dut
+proc
+opt
+stat
+write_json /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_01_full_case_variants/yosys-synth/build/design.json
+write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_01_full_case_variants/yosys-synth/build/design.rtlil' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v' to AST representation.
+Warning: Encountered `full_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `full_case' attribute or the SystemVerilog `unique' or `unique0' keywords is recommended!
+Generating RTLIL representation for module `\full_case_variants_dut'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \full_case_variants_dut
+
+2.2. Analyzing design hierarchy..
+Top module:  \full_case_variants_dut
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:10$1 in module full_case_variants_dut.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~4 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:33$4'.
+     1/1: $1\y_attribute[0:0]
+Creating decoders for process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:25$3'.
+     1/1: $1\y_synthesis[0:0]
+Creating decoders for process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:17$2'.
+     1/1: $1\y_synopsys[0:0]
+Creating decoders for process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:10$1'.
+     1/1: $1\y_plain[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\full_case_variants_dut.\y_attribute' from process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:33$4'.
+No latch inferred for signal `\full_case_variants_dut.\y_synthesis' from process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:25$3'.
+No latch inferred for signal `\full_case_variants_dut.\y_synopsys' from process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:17$2'.
+Latch inferred for signal `\full_case_variants_dut.\y_plain' from process `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:10$1': $auto$proc_dlatch.cc:432:proc_dlatch$37
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:33$4'.
+Removing empty process `full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:33$4'.
+Found and cleaned up 1 empty switch in `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:25$3'.
+Removing empty process `full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:25$3'.
+Found and cleaned up 1 empty switch in `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:17$2'.
+Removing empty process `full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:17$2'.
+Found and cleaned up 1 empty switch in `\full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:10$1'.
+Removing empty process `full_case_variants_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_01_full_case_variants/sources/dut.v:10$1'.
+Cleaned up 4 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module full_case_variants_dut.
+<suppressed ~9 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module full_case_variants_dut.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\full_case_variants_dut'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \full_case_variants_dut..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \full_case_variants_dut.
+    New ctrl vector for $pmux cell $procmux$18: $procmux$19_CMP
+  Optimizing cells in module \full_case_variants_dut.
+Performed a total of 1 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\full_case_variants_dut'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \full_case_variants_dut..
+Removed 1 unused cells and 22 unused wires.
+<suppressed ~2 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module full_case_variants_dut.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \full_case_variants_dut..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \full_case_variants_dut.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\full_case_variants_dut'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \full_case_variants_dut..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module full_case_variants_dut.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Printing statistics.
+
+=== full_case_variants_dut ===
+
+   Number of wires:                 13
+   Number of wire bits:             14
+   Number of public wires:           7
+   Number of public wire bits:       8
+   Number of ports:                  7
+   Number of port bits:              8
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $and                            1
+     $dlatch                         1
+     $eq                             1
+     $logic_not                      1
+     $mux                            1
+     $not                            2
+     $pmux                           1
+
+6. Executing JSON backend.
+
+7. Executing RTLIL backend.
+Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_01_full_case_variants/yosys-synth/build/design.rtlil
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: d15b7b5c7d, CPU: user 0.00s system 0.00s, MEM: 18.75 MB peak
+Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
+Time spent: 37% 4x opt_expr (0 sec), 13% 2x opt_clean (0 sec), ...
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.008s ---

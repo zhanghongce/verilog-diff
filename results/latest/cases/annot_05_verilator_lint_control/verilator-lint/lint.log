@@ -1,0 +1,14 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_05_verilator_lint_control/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_05_verilator_lint_control/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_05_verilator_lint_control/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                       : ... In instance tb
+    9 |     #0 $display("OBS lint_control y=%h", y);
+      |      ^
+                  ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_05_verilator_lint_control/sources/dut.v:4:20: Bits of signal are not used: 'a'[7:4]
+                                                                                                                        : ... In instance tb.u_dut
+    4 |   input wire [7:0] a,
+      |                    ^
+--- result: exit=0 timeout=False elapsed=0.028s ---

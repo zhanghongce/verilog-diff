@@ -11,4 +11,4 @@ ranlib Vshift_boundary_dut__ALL.a
 g++    sim_main.o verilated.o Vshift_boundary_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_04_shift_boundaries/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.267s ---
+--- result: exit=0 timeout=False elapsed=1.33s ---

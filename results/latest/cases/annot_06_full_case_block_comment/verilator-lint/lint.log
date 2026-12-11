@@ -1,0 +1,46 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'full_case_block_dut'
+    1 | module full_case_block_dut(
+      |        ^~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:22:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                         : ... In instance tb
+   22 |     #0 $display("OBS full_case_block plain=%b comment=%b attribute=%b",
+      |      ^
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v:10:5: Case values incompletely covered (example pattern 0x2)
+   10 |     case (select)
+      |     ^~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v:17:5: Case values incompletely covered (example pattern 0x2)
+   17 |     case (select)
+      |     ^~~~
+%Warning-CASEINCOMPLETE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v:26:5: Case values incompletely covered (example pattern 0x2)
+   26 |     case (select)
+      |     ^~~~
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:5:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_plain'
+    5 |   wire y_plain;
+      |        ^~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:5:8:      Example path: tb.y_plain
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:18:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v:9:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:5:8:      Example path: tb.y_plain
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:6:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_comment'
+    6 |   wire y_comment;
+      |        ^~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:6:8:      Example path: tb.y_comment
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:18:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v:16:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:6:8:      Example path: tb.y_comment
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:7:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y_attribute'
+    7 |   wire y_attribute;
+      |        ^~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:7:8:      Example path: tb.y_attribute
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:18:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:2:13:      Example path: tb.select
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/dut.v:24:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_06_full_case_block_comment/sources/tb.v:7:8:      Example path: tb.y_attribute
+--- result: exit=0 timeout=False elapsed=0.027s ---

@@ -1,0 +1,23 @@
+{
+  "id": "annot_09_parallel_case_assert",
+  "title": "Verilator assertion for overlapping parallel_case patterns",
+  "category": "annotations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "verilator_extra_args": ["--assert"],
+  "expected_profile_statuses": {"verilator-sim": "simulation-failed"},
+  "verilator_harness": {
+    "top": "parallel_case_assert_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "overlap", "set": {"select": 3, "a": 1, "b": 0}, "outputs": ["y"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "With --assert, does Verilator detect overlapping patterns claimed parallel_case?",
+  "repeat": 3,
+  "timeout": 90
+}

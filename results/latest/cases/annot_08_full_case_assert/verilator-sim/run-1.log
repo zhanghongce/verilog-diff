@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_08_full_case_assert/verilator-sim/build/sim
+
+--- stdout ---
+[0] %Error: dut.v:8: Assertion failed in TOP.full_case_assert_dut: synthesis full_case, but non-match found
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/annot_08_full_case_assert/sources/dut.v:8: Verilog $stop
+Aborting...
+--- stderr ---
+--- result: exit=-6 timeout=False elapsed=0.052s ---

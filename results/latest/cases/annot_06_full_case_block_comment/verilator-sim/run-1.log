@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_06_full_case_block_comment/verilator-sim/build/sim
+
+--- stdout ---
+OBS uncovered y_plain=0
+OBS uncovered y_comment=0
+OBS uncovered y_attribute=0
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

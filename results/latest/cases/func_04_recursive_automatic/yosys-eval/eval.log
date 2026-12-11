@@ -18,4 +18,4 @@ Generating RTLIL representation for module `\recursive_function_dut'.
 Warning: Deep recursion in AST simplifier.
 Does this design contain overly long or deeply nested expressions, or excessive recursion?
 --- stderr ---
---- result: exit=-11 timeout=False elapsed=0.819s ---
+--- result: exit=-11 timeout=False elapsed=0.843s ---

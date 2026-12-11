@@ -136,8 +136,8 @@ Eval result: \mixed_div = 16'0000000001111111.
 Eval result: \mod_context16 = 16'1111111111111111.
 Eval result: \unsigned_div = 16'0000000001111111.
 
-End of script. Logfile hash: 2d1ea2a35d, CPU: user 0.01s system 0.00s, MEM: 17.75 MB peak
+End of script. Logfile hash: 2d1ea2a35d, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 38% 4x opt_expr (0 sec), 17% 2x opt_clean (0 sec), ...
+Time spent: 36% 4x opt_expr (0 sec), 17% 2x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.008s ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

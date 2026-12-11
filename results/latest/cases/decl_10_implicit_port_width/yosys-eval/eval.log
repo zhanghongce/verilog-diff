@@ -111,8 +111,8 @@ Optimizing module implicit_port_top.
 Failed to evaluate signal \y: Missing value for \bus.
 
 Warnings: 2 unique messages, 2 total
-End of script. Logfile hash: 23b384e074, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
+End of script. Logfile hash: 23b384e074, CPU: user 0.00s system 0.00s, MEM: 18.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 44% 3x opt_expr (0 sec), 16% 2x opt_merge (0 sec), ...
+Time spent: 43% 3x opt_expr (0 sec), 16% 2x opt_merge (0 sec), ...
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.006s ---

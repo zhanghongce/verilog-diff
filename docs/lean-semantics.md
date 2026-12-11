@@ -31,6 +31,9 @@ models:
   SystemVerilog break/continue/do-while availability.
 - Timed `forever` behavior: simulation toggling versus Yosys acceptance with
   an unconnected output.
+- `full_case`/`parallel_case` handling: ignored, assertion-checked, or
+  converted into synthesis assumptions.
+- `translate_off` filtering and blackbox module interpretation.
 
 ## Semantic axes
 
@@ -62,6 +65,10 @@ models:
 | break/continue in 1800-2012 | `break` unsupported | Accepted | Rejected |
 | do-while in 1800-2012 | Accepted | Accepted | Syntax rejected |
 | Timed `forever` loop | Toggles over time | Delay erased in lint | Accepted with unconnected output |
+| `full_case` / `parallel_case` default | Ignored | Ignored | Synthesis attributes |
+| `full_case` / `parallel_case` with `--assert` | Not applicable | Runtime assertion | Not a simulation mode |
+| `translate_off` region | Kept as comments | Kept in tested simulation | Removed from synthesis |
+| `(* blackbox *)` module | Body executes | Body executes | Body replaced by blackbox interface |
 | `fork` / `join` | Accepted | Unsupported | Unsupported |
 | `pullup` | Accepted and resolved | Unsupported | Unsupported by tested front end |
 
@@ -97,6 +104,8 @@ design but does not provide the same runtime oracle as the two simulators.
     implicit-net inference and duplicate-declaration checks profile-specific.
 15. Keep simulation loop execution separate from synthesis loop unrolling and
     realizability checks.
+16. Apply synthesis pragmas as interpretation-layer transformations, not as
+    ordinary comments visible only to a parser.
 
 ## Compile checks
 
@@ -122,6 +131,10 @@ The scaffold proves representative inequalities for:
 - Named-block disable: Icarus/Verilator support; Yosys rejects.
 - Verilator supports break/continue; tested Icarus/Yosys profiles do not.
 - Timed forever: Icarus toggles; Yosys accepts with an unconnected output.
+- `parallel_case` overlap: Icarus/Verilator select first match; Yosys makes the
+  annotated result don't-care.
+- `translate_off`: Icarus X, Verilator last-driver 0, Yosys filtered 0.
+- blackbox: simulators execute the body; Yosys cannot evaluate the output.
 
 Run:
 
@@ -146,3 +159,4 @@ The next model increment should add:
   duplicate/conflict diagnostics.
 - A loop semantics parameterized by runtime execution versus bounded synthesis
   unrolling, with explicit unsupported-control outcomes.
+- Annotation and pragma handling as a distinct preprocessing/elaboration layer.

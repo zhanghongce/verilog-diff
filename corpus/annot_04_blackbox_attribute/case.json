@@ -1,0 +1,32 @@
+{
+  "id": "annot_04_blackbox_attribute",
+  "title": "Standard blackbox attribute on a module with a body",
+  "category": "annotations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "blackbox_top",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "blackbox_top",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "blackbox", "set": {"a": 1}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "blackbox_top",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 1},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "blackbox", "set": {"a": 1}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does a blackbox attribute hide an existing module body from synthesis while simulation uses it?",
+  "repeat": 3,
+  "timeout": 90
+}

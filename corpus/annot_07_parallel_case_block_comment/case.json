@@ -1,0 +1,32 @@
+{
+  "id": "annot_07_parallel_case_block_comment",
+  "title": "Block-comment parallel_case and parallel_case attribute",
+  "category": "annotations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "parallel_case_block_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "parallel_case_block_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y_plain": 1, "y_comment": 1, "y_attribute": 1},
+    "stimulus": [
+      {"label": "overlap", "set": {"select": 3, "a": 1, "b": 0}, "outputs": ["y_plain", "y_comment", "y_attribute"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "parallel_case_block_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"select": 2, "a": 1, "b": 1},
+    "outputs": ["y_plain", "y_comment", "y_attribute"],
+    "stimulus": [
+      {"label": "overlap", "set": {"select": 3, "a": 1, "b": 0}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval", "yosys-synth"],
+  "question": "Does Yosys recognize block-comment parallel_case and change priority for overlapping patterns?",
+  "repeat": 3,
+  "timeout": 90
+}

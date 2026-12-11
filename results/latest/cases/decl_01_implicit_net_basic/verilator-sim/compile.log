@@ -23,4 +23,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                   : ... In instance implicit_net_dut
     6 |   assign implicit_signal = a;
       |                          ^
---- result: exit=0 timeout=False elapsed=1.27s ---
+--- result: exit=0 timeout=False elapsed=1.353s ---

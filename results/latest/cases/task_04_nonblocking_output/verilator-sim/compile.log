@@ -20,4 +20,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                       : ... Suggest blocking assignments (=)
     9 |       result <= source + 8'd1;
       |              ^~
---- result: exit=0 timeout=False elapsed=1.48s ---
+--- result: exit=0 timeout=False elapsed=1.553s ---

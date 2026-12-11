@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_05_verilator_lint_control/verilator-sim/build/sim
+
+--- stdout ---
+OBS lint y=05
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

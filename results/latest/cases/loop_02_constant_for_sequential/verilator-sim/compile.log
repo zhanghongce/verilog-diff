@@ -11,4 +11,4 @@ ranlib Vconstant_for_seq_dut__ALL.a
 g++    sim_main.o verilated.o Vconstant_for_seq_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_02_constant_for_sequential/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.272s ---
+--- result: exit=0 timeout=False elapsed=1.33s ---

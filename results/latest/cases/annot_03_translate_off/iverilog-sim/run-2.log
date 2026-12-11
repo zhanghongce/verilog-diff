@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_03_translate_off/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS translate_off y=x
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

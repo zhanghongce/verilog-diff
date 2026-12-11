@@ -9,4 +9,4 @@ hierarchy -check' --
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_10_break_continue_1364/sources/dut.v
 --- stderr ---
 /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_10_break_continue_1364/sources/dut.v:11: ERROR: Can't resolve task name `\continue'.
---- result: exit=1 timeout=False elapsed=0.003s ---
+--- result: exit=1 timeout=False elapsed=0.004s ---

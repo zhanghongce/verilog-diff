@@ -126,8 +126,8 @@ Optimizing module forward_function_dut.
 5. Executing EVAL pass (evaluate the circuit given an input).
 Eval result: \y = 8'01011010.
 
-End of script. Logfile hash: d8f2095a88, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
+End of script. Logfile hash: d8f2095a88, CPU: user 0.00s system 0.00s, MEM: 18.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 40% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.006s ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

@@ -8,4 +8,4 @@ $ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module 
       |          ^~~~~~
 %Error: Exiting due to 1 error(s)
         ... See the manual and https://verilator.org for more assistance.
---- result: exit=1 timeout=False elapsed=0.026s ---
+--- result: exit=1 timeout=False elapsed=0.027s ---

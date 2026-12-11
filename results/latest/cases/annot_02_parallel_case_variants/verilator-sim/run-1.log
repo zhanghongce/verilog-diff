@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/annot_02_parallel_case_variants/verilator-sim/build/sim
+
+--- stdout ---
+OBS overlap y_plain=1
+OBS overlap y_synopsys=1
+OBS overlap y_attribute=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

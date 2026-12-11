@@ -6,4 +6,4 @@ OBS inout value=06
 OBS alias value=06
 OBS multi_alias first=06 second=07
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

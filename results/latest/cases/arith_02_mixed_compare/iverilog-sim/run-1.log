@@ -10,4 +10,4 @@ OBS mixed lt_neg_vs_9=0
 OBS mixed lt_neg_vs_129=1
 OBS mixed lt_signed_129=1
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

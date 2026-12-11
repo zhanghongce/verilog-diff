@@ -149,8 +149,8 @@ Optimizing module tri_dut.
 Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_02_tristate/yosys-synth/build/design.rtlil
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: 66e0913294, CPU: user 0.00s system 0.00s, MEM: 18.88 MB peak
+End of script. Logfile hash: 66e0913294, CPU: user 0.00s system 0.00s, MEM: 19.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 42% 4x opt_expr (0 sec), 14% 2x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.006s ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

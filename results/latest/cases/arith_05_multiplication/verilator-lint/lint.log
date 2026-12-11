@@ -46,4 +46,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:3:13:      Example path: tb.b
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v:14:21:      Example path: ASSIGNW
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:8:15:      Example path: tb.mul_signed
---- result: exit=0 timeout=False elapsed=0.026s ---
+--- result: exit=0 timeout=False elapsed=0.027s ---
