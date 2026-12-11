@@ -1,0 +1,11 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/func_03_static_auto_locals/verilator-sim/build/sim
+
+--- stdout ---
+OBS static_call1=01
+OBS static_call2=01
+OBS static_call3=01
+OBS automatic_call1=01
+OBS automatic_call2=01
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_03_static_auto_locals/sources/tb.v:30: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

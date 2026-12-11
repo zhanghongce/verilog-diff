@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_08_argument_order/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS argument_order first=01 second=02 counter=02
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

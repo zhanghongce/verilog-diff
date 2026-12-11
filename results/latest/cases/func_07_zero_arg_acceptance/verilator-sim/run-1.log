@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/func_07_zero_arg_acceptance/verilator-sim/build/sim
+
+--- stdout ---
+OBS zero_arg result=a5
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_07_zero_arg_acceptance/sources/tb.v:14: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

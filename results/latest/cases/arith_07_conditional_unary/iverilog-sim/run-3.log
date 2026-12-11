@@ -12,4 +12,4 @@ OBS select_b unary_context=ff80
 OBS select_b unary_self=0080
 OBS select_b unary_signed_context=0080
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

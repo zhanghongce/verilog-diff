@@ -1,0 +1,13 @@
+{
+  "id": "task_01_copy_semantics",
+  "title": "Task input, output, inout, and aliased argument copying",
+  "category": "tasks",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Do task output and inout arguments copy back to actuals consistently, including aliased actuals?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,13 @@
+{
+  "id": "func_07_zero_arg_acceptance",
+  "title": "Zero-input function acceptance",
+  "category": "functions",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-read"],
+  "question": "Do front ends accept a function with no input ports?",
+  "repeat": 1,
+  "timeout": 90
+}

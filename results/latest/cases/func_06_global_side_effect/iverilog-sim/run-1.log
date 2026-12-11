@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/func_06_global_side_effect/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS global_side_effect first=01 second=02 state=02
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

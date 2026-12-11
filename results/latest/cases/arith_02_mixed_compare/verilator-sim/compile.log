@@ -20,4 +20,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                : ... In instance mixed_compare_dut
    15 |   assign lt_both_signed = s < $signed(16'sd1);
       |                             ^
---- result: exit=0 timeout=False elapsed=1.329s ---
+--- result: exit=0 timeout=False elapsed=1.339s ---

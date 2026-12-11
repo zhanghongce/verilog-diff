@@ -1,0 +1,32 @@
+{
+  "id": "task_09_synth_signed_args",
+  "title": "Synthesizable task with signed input and output",
+  "category": "tasks",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "synth_task_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "synth_task_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8, "z": 8},
+    "stimulus": [
+      {"label": "signed_task", "set": {"x": 136}, "outputs": ["y", "z"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "synth_task_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"x": 8},
+    "outputs": ["y", "z"],
+    "stimulus": [
+      {"label": "signed_task", "set": {"x": 136}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Can a simple task be used in synthesizable combinational logic, and is signed argument extension preserved?",
+  "repeat": 3,
+  "timeout": 90
+}

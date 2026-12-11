@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_04_nonblocking_output/verilator-sim/build/sim
+
+--- stdout ---
+OBS task_nba immediate=06
+OBS task_nba settled=06
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_04_nonblocking_output/sources/tb.v:19: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

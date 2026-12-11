@@ -1,0 +1,11 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module tb --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_07_recursive_automatic/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_07_recursive_automatic/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_07_recursive_automatic/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_07_recursive_automatic/sources/tb.v:4:18: Unsupported: Recursive function or task call
+                                                                                                                      : ... In instance tb
+    4 |   task automatic factorial;
+      |                  ^~~~~~~~~
+%Error: Exiting due to 1 error(s)
+        ... See the manual and https://verilator.org for more assistance.
+--- result: exit=1 timeout=False elapsed=0.026s ---

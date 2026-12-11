@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'recursive_function_dut'
+    1 | module recursive_function_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v:11:29: Found definition of 'factorial' as a VAR but expected a task/function
+   11 |         factorial = value * factorial(value - 1);
+      |                             ^~~~~~~~~
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.027s ---

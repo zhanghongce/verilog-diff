@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_06_delay/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS delayed_task output=06 time=5
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

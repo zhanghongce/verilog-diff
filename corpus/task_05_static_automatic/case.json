@@ -1,0 +1,13 @@
+{
+  "id": "task_05_static_automatic",
+  "title": "Static and automatic task-local lifetime",
+  "category": "tasks",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Do static task locals persist across calls while automatic locals reset?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -11,4 +11,4 @@ ranlib Vmulti_always_dut__ALL.a
 g++    sim_main.o verilated.o Vmulti_always_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synth_03_multiple_always/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.332s ---
+--- result: exit=0 timeout=False elapsed=1.334s ---

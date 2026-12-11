@@ -141,6 +141,8 @@ def process_status(result: dict[str, Any], accepted_codes: set[int] | None = Non
         return "timeout"
     if result["exit_code"] is None:
         return "tool-error"
+    if result["exit_code"] < 0:
+        return "crashed"
     accepted = {0} if accepted_codes is None else accepted_codes
     if result["exit_code"] in accepted:
         return "accepted"

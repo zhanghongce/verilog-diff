@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_06_delay/verilator-sim/build/sim
+
+--- stdout ---
+OBS delayed_task output=06 time=0
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_06_delay/sources/tb.v:22: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/func_02_signed_return_args/verilator-sim/build/sim
+
+--- stdout ---
+OBS signedness unsigned_arg_return=0088
+OBS signedness signed_arg_return=ff88
+OBS signedness signed_narrow_arg_return=fff8
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

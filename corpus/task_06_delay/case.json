@@ -1,0 +1,13 @@
+{
+  "id": "task_06_delay",
+  "title": "Delay inside a task and copy-out timing",
+  "category": "tasks",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Does a delayed task preserve the delayed copy-out and observation time?",
+  "repeat": 3,
+  "timeout": 90
+}

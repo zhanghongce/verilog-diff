@@ -1,0 +1,13 @@
+{
+  "id": "func_06_global_side_effect",
+  "title": "Function side effects on a module global",
+  "category": "functions",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Do functions that update a module-global variable produce the same call sequence?",
+  "repeat": 3,
+  "timeout": 90
+}

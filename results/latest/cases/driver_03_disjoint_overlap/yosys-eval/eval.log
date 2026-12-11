@@ -95,4 +95,4 @@ Optimizing module slice_driver_dut.
 5. Executing EVAL pass (evaluate the circuit given an input).
 --- stderr ---
 ERROR: Assert `current_val[i].wire != NULL || current_val[i] == value[i]' failed in ./kernel/consteval.h:79.
---- result: exit=1 timeout=False elapsed=0.006s ---
+--- result: exit=1 timeout=False elapsed=0.005s ---

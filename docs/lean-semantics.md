@@ -20,6 +20,9 @@ models:
 - Power base context after unsigned unary minus.
 - Four-state, Boolean-OR-like, and first-driver tri-state conflicts.
 - First-process, last-process, and constant-first cross-process NBA behavior.
+- Static-persistent versus per-call callable-local lifetime.
+- Left-to-right versus right-to-left actual-argument evaluation.
+- X versus immediate-visible nonblocking task outputs.
 
 ## Semantic axes
 
@@ -37,6 +40,10 @@ models:
 | `(-8'd2) ** 2` widened to 16 bits | `0004` | `fc04` | `0004` |
 | Enabled 0/1 tri-state conflict | X | 1 | First driver |
 | Cross-process NBA scheduling 0 then 1 | 0 | 1 | Constant 0 synthesis |
+| Static function/task local call sequence | `1,2,3` | `1,1,1` | Not modeled as runtime |
+| Side-effecting actual order | Left-to-right | Right-to-left | Not established |
+| Recursive automatic callable | Supported | Unsupported | Function probe crashed |
+| Nonblocking task output | Copy occurs before update: X | Updated value visible | Not established |
 | `fork` / `join` | Accepted | Unsupported | Unsupported |
 | `pullup` | Accepted and resolved | Unsupported | Unsupported by tested front end |
 
@@ -65,6 +72,9 @@ design but does not provide the same runtime oracle as the two simulators.
     tool widens a unary-negated base identically.
 11. Track drivers per bit and retain source-process identity for procedural
     updates.
+12. Separate static callable storage from automatic invocation frames.
+13. Keep actual-argument evaluation order and task output copy-back timing
+    explicit in the effect semantics.
 
 ## Compile checks
 
@@ -80,6 +90,9 @@ The scaffold proves representative inequalities for:
 - Unsigned unary-minus power context: Icarus `0004` versus Verilator `fc04`.
 - Tri-state conflict: Icarus X, Verilator OR-like 1, Yosys first driver.
 - Cross-process NBA: Icarus 0, Verilator 1, Yosys constant 0.
+- Static callable local: Icarus persists `1,2,3`; Verilator repeats `1`.
+- Side-effecting actual order: Icarus `1,2`; Verilator `2,1`.
+- Nonblocking task output: Icarus X; Verilator immediate value.
 
 Run:
 
@@ -99,3 +112,4 @@ The next model increment should add:
 - Trace semantics for continuous assignments and net resolution.
 - Explicit front-end acceptance and diagnostic outcomes.
 - A translation-validation bridge for the executable probe corpus.
+- Callable frames, static storage, argument modes, and copy-back scheduling.

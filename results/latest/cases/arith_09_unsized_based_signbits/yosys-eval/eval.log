@@ -104,8 +104,8 @@ Eval result: \top_bit_zero = 64'000000000000000000000000000000000111111111111111
 Eval result: \unsized_lt_signed_zero = 1'0.
 Eval result: \unsized_plus_zero = 64'1111111111111111111111111111111110000000000000000000000000000000.
 
-End of script. Logfile hash: ffd3844a56, CPU: user 0.01s system 0.00s, MEM: 17.88 MB peak
+End of script. Logfile hash: ffd3844a56, CPU: user 0.00s system 0.00s, MEM: 17.74 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 38% 3x opt_expr (0 sec), 13% 1x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.007s ---
+--- result: exit=0 timeout=False elapsed=0.006s ---

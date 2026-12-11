@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_09_synth_signed_args/verilator-sim/build/sim
+
+--- stdout ---
+OBS signed_task y=f8
+OBS signed_task z=08
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

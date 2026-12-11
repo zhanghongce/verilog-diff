@@ -1,0 +1,29 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'function_sign_dut'
+    1 | module function_sign_dut(
+      |        ^~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/dut.v:10:20: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'arg' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   10 |       unsigned_arg = arg;
+      |                    ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/dut.v:17:18: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'arg' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   17 |       signed_arg = arg;
+      |                  ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/dut.v:24:25: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'arg' generates 4 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   24 |       signed_narrow_arg = arg;
+      |                         ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/dut.v:30:37: Operator FUNCREF 'signed_narrow_arg' expects 4 bits on the Function Argument, but Function Argument's VARREF 'x' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   30 |   assign signed_narrow_arg_return = signed_narrow_arg(x);
+      |                                     ^~~~~~~~~~~~~~~~~
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_02_signed_return_args/sources/tb.v:16:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+   16 |     #0 begin
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

@@ -1,0 +1,32 @@
+{
+  "id": "func_04_recursive_automatic",
+  "title": "Recursive automatic function",
+  "category": "functions",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "recursive_function_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "recursive_function_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 16},
+    "stimulus": [
+      {"label": "factorial", "set": {"n": 5}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "recursive_function_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"n": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "factorial", "set": {"n": 5}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Is recursive automatic-function evaluation accepted, and does it produce the same factorial result?",
+  "repeat": 3,
+  "timeout": 90
+}

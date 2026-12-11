@@ -1,0 +1,14 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_04_nonblocking_output/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_04_nonblocking_output/sources/tb.v:18:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+   18 |     #1 $display("OBS task_nba settled=%h", output_value);
+      |      ^
+                  ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
+%Warning-INITIALDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_04_nonblocking_output/sources/tb.v:9:14: Delayed assignments (<=) in initial or final block
+                                                                                                                      : ... Suggest blocking assignments (=)
+    9 |       result <= source + 8'd1;
+      |              ^~
+--- result: exit=0 timeout=False elapsed=0.026s ---

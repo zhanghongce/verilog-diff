@@ -1,0 +1,21 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_05_default_input_width/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_05_default_input_width/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_05_default_input_width/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'default_function_arg_dut'
+    1 | module default_function_arg_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_05_default_input_width/sources/dut.v:12:14: Operator FUNCREF 'one_bit_arg' expects 1 bits on the Function Argument, but Function Argument's VARREF 'x' generates 8 bits.
+                                                                                                                    : ... In instance tb.u_dut
+   12 |   assign y = one_bit_arg(x);
+      |              ^~~~~~~~~~~
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_05_default_input_width/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+    9 |     #0 $display("OBS default_width y=%h", y);
+      |      ^
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_05_default_input_width/sources/dut.v:2:20: Bits of signal are not used: 'x'[7:1]
+                                                                                                                    : ... In instance tb.u_dut
+    2 |   input wire [7:0] x,
+      |                    ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

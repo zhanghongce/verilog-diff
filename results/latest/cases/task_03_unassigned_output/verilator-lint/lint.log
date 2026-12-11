@@ -1,0 +1,10 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_03_unassigned_output/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-UNDRIVEN: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_03_unassigned_output/sources/tb.v:6:18: Signal is not driven: 'result'
+                                                                                                                   : ... In instance tb
+    6 |     output [7:0] result;
+      |                  ^~~~~~
+                   ... Use "/* verilator lint_off UNDRIVEN */" and lint_on around source to disable this message.
+--- result: exit=0 timeout=False elapsed=0.027s ---

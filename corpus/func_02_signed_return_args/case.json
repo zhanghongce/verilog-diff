@@ -1,0 +1,36 @@
+{
+  "id": "func_02_signed_return_args",
+  "title": "Function argument and return signedness",
+  "category": "functions",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "function_sign_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "function_sign_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "unsigned_arg_return": 16,
+      "signed_arg_return": 16,
+      "signed_narrow_arg_return": 16
+    },
+    "stimulus": [
+      {"label": "signedness", "set": {"x": 136}, "outputs": ["unsigned_arg_return", "signed_arg_return", "signed_narrow_arg_return"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "function_sign_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"x": 8},
+    "outputs": ["unsigned_arg_return", "signed_arg_return", "signed_narrow_arg_return"],
+    "stimulus": [
+      {"label": "signedness", "set": {"x": 136}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Do function input signedness and return signedness control extension into a wider output?",
+  "repeat": 3,
+  "timeout": 90
+}

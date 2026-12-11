@@ -16,9 +16,10 @@ Status values are `covered`, `partial`, or `deferred`.
 | Nets, strengths, tri-state | `net_01` through `net_05` | covered | Z, strengths, wired nets |
 | Multiple assignment and drivers | `driver_01` through `driver_09` | covered | Per-bit, procedural, tri-state, strength, hierarchy |
 | Incomplete combinational logic | `synth_01`, `synth_02` | covered | Latch inference |
-| Memories and functions | `mem_01`, `mem_02`, `func_01` | covered | Out-of-range behavior and widths |
+| Memories and functions | `mem_01`, `mem_02`, `func_01` through `func_07` | covered | Widths, lifetime, recursion, side effects |
+| Tasks | `task_01` through `task_09` | covered | Copy semantics, outputs, timing, argument order, synthesis |
 | Delays | `sched_02`, `synth_04` | covered | Timed versus erased |
 | Timescale unit inheritance | None | deferred | Requires dedicated unit/precision probes |
-| Tasks and recursive functions | None | deferred | Secondary language subset |
+| Recursive tasks on Yosys | One function recursion crash | partial | Task-specific Yosys recursion remains deferred |
 | Full SystemVerilog subset | One representative case | deferred | Scope currently targets selected constructs |
 

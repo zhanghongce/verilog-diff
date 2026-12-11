@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_09_synth_signed_args/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS synth_task signed=f8 unsigned=08
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

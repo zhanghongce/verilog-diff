@@ -7,7 +7,7 @@ Language target: IEEE 1364-2005 plus selected IEEE 1800-2012 probes
 ## Executive summary
 
 The three tools cannot be treated as interchangeable implementations of one
-semantic function. Across 57 executable probes, the study found differences in
+semantic function. Across 72 executable probes, the study found differences in
 front-end acceptance, value representation, initial state, expression edge
 cases, event scheduling, net resolution, and synthesis interpretation.
 
@@ -27,6 +27,8 @@ literals and a Verilator power-context difference.
 The driver extension showed that repeated assignments inside one process are
 consistent, while assignments from separate processes and multiple continuous
 drivers remain highly tool-specific.
+The callable extension found differences in static-local lifetime, recursion,
+task output copy behavior, timing, and actual-argument evaluation order.
 These are not all specification violations. Several reflect explicit tool
 design choices, especially Verilator's synthesis-oriented two-state and
 delay-free execution model.
@@ -60,8 +62,9 @@ normalized observations, diagnostics, source hashes, cell counts, module port
 widths, and derived output connectivity. Deterministic probes run at least
 three times; the explicit scheduling race ran ten times per simulator.
 
-No profile in the final run had a harness error, timeout, or tool crash.
-Rejections described in this report are classified language/tool outcomes.
+No profile in the final run had a harness error or timeout. One confirmed
+Yosys front-end crash on recursive function evaluation is recorded as a tool
+outcome rather than hidden as a harness failure.
 
 ## Coverage
 
@@ -76,10 +79,11 @@ Rejections described in this report are classified language/tool outcomes.
 | Elaboration | 4 |
 | Memories | 2 |
 | Synthesis-specific | 4 |
-| Functions | 1 |
+| Functions | 7 |
 | Arithmetic | 12 |
 | Multiple assignment and drivers | 9 |
-| Total | 57 |
+| Tasks | 9 |
+| Total | 72 |
 
 ## Key findings
 
@@ -246,6 +250,49 @@ See:
 - [F-DRIVER-07](findings/drivers/F-DRIVER-07-strength-conflict.md)
 - [F-DRIVER-08](findings/drivers/F-DRIVER-08-module-output-conflict.md)
 
+### Function and task semantics
+
+Basic callable agreement was strong:
+
+- Signed function and task argument conversion.
+- Signed return/output extension.
+- Task input, output, inout, and aliased actual copying.
+- Functions and tasks that read or modify module globals.
+- Simple non-recursive tasks inside synthesizable combinational logic.
+
+Important differences were found:
+
+| Behavior | Icarus | Verilator | Yosys |
+|---|---|---|---|
+| Static function/task local across calls | `1,2,3` | `1,1,1` | Not a runtime oracle |
+| Zero-input function | Rejected | Accepted | Accepted |
+| Recursive automatic function | `120` | Unsupported | Eval crashed with `SIGSEGV` |
+| Recursive automatic task | `120` | Unsupported | Not run |
+| Unassigned task output | Unchanged or X depending on task | 0 | Not run |
+| Nonblocking task output | Copied back as X | Updated value visible | Not run |
+| Task `#5` completion time | 5 | 0 | Not a runtime oracle |
+| Two side-effecting actual arguments | Left-to-right | Right-to-left | Not established |
+
+The side-effecting argument result was especially clear: Icarus supplied
+`first=1, second=2`, while Verilator supplied `first=2, second=1`. The final
+counter was 2 in both tools.
+
+See:
+
+- [F-FUNC-01](findings/functions/F-FUNC-01-widths.md)
+- [F-FUNC-02](findings/functions/F-FUNC-02-zero-arg.md)
+- [F-FUNC-03](findings/functions/F-FUNC-03-static-auto.md)
+- [F-FUNC-04](findings/functions/F-FUNC-04-recursion.md)
+- [F-FUNC-05](findings/functions/F-FUNC-05-side-effects.md)
+- [F-TASK-01](findings/tasks/F-TASK-01-copy-semantics.md)
+- [F-TASK-02](findings/tasks/F-TASK-02-unassigned-output.md)
+- [F-TASK-03](findings/tasks/F-TASK-03-nba-output.md)
+- [F-TASK-04](findings/tasks/F-TASK-04-static-auto.md)
+- [F-TASK-05](findings/tasks/F-TASK-05-delay.md)
+- [F-TASK-06](findings/tasks/F-TASK-06-recursion.md)
+- [F-TASK-07](findings/tasks/F-TASK-07-argument-order.md)
+- [F-TASK-08](findings/tasks/F-TASK-08-synth-task.md)
+
 ### Incomplete logic retains state and infers hardware
 
 Icarus retained prior values with X startup. Verilator retained prior values
@@ -295,17 +342,22 @@ The Lean scaffold currently distinguishes:
 | Unsigned unary power context | Self width | Widen before power | Self width |
 | Enabled tri-state conflict | Four-state X | Boolean-OR-like 1 | First driver |
 | Cross-process NBA 0/1 | First scheduled | Last scheduled | Constant first driver |
+| Static callable locals | Persistent | Per-call reset | Not a runtime oracle |
+| Actual-argument order | Left-to-right | Right-to-left | Not established |
+| Recursive automatic callable | Supported | Unsupported | Probe crashed |
+| Nonblocking task output copy | Before update | Immediate update | Not established |
 
 These are observed profile points, not exhaustive claims about every construct
 or release.
 
 ## Lean handoff
 
-`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves nine
+`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves twelve
 representative profile inequalities: division by zero, out-of-range selection,
 delay, initial storage, conflicting drivers, unsized based extension, and
 unsigned unary-minus power context, plus tri-state and cross-process NBA
-resolution.
+resolution, callable-local lifetime, actual-argument order, and nonblocking
+task-output copy behavior.
 
 The immediate modelling requirements are:
 
@@ -316,6 +368,10 @@ The immediate modelling requirements are:
 4. A deferred NBA effect in the general scheduler.
 5. Race outcomes represented as allowed traces or sets.
 6. Separate elaboration, execution, and synthesis interpretation layers.
+7. Give automatic callables reentrant frames and static callables persistent
+   storage.
+8. Model actual-argument evaluation and task copy-back as effects with explicit
+   ordering.
 
 See [lean-semantics.md](lean-semantics.md).
 
@@ -328,9 +384,8 @@ See [lean-semantics.md](lean-semantics.md).
 - Exact standards-clause citations were not added because no local IEEE
   standards copy was available. Records identify the relevant language topic
   and avoid asserting a clause number.
-- Timescale inheritance, tasks, recursive/automatic functions, formal
-  properties, detailed strengths, and a broad SystemVerilog subset remain
-  deferred.
+- Timescale inheritance, task-specific Yosys recursion, formal properties,
+  detailed strengths, and a broad SystemVerilog subset remain deferred.
 - The out-of-range and conflict results are minimized observations, not a
   complete reverse-engineering of either tool's policy.
 

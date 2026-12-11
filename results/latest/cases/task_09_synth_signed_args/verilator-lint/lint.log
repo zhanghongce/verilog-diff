@@ -1,0 +1,25 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_09_synth_signed_args/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_09_synth_signed_args/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_09_synth_signed_args/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'synth_task_dut'
+    1 | module synth_task_dut(
+      |        ^~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_09_synth_signed_args/sources/dut.v:10:14: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's VARREF 'value' generates 4 bits.
+                                                                                                                  : ... In instance tb.u_dut
+   10 |       result = value;
+      |              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_09_synth_signed_args/sources/dut.v:18:14: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's VARREF 'value' generates 4 bits.
+                                                                                                                  : ... In instance tb.u_dut
+   18 |       result = value;
+      |              ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_09_synth_signed_args/sources/tb.v:10:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                  : ... In instance tb
+   10 |     #0 $display("OBS synth_task signed=%h unsigned=%h", y, z);
+      |      ^
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_09_synth_signed_args/sources/dut.v:2:20: Bits of signal are not used: 'x'[7:4]
+                                                                                                                  : ... In instance tb.u_dut
+    2 |   input wire [7:0] x,
+      |                    ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

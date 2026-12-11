@@ -1,0 +1,10 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_01_copy_semantics/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_01_copy_semantics/sources/tb.v:6:13: Signal is not driven, nor used: 'first_output'
+                                                                                                              : ... In instance tb
+    6 |   reg [7:0] first_output;
+      |             ^~~~~~~~~~~~
+                 ... Use "/* verilator lint_off UNUSED */" and lint_on around source to disable this message.
+--- result: exit=0 timeout=False elapsed=0.027s ---

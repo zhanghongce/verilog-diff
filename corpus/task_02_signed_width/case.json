@@ -1,0 +1,13 @@
+{
+  "id": "task_02_signed_width",
+  "title": "Signed and unsigned task argument widths",
+  "category": "tasks",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "How do signed and unsigned narrow task arguments extend into wider outputs?",
+  "repeat": 3,
+  "timeout": 90
+}

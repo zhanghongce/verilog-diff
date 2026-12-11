@@ -1,0 +1,13 @@
+{
+  "id": "task_08_argument_order",
+  "title": "Task actual-argument evaluation order",
+  "category": "tasks",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "In what order are side-effecting function calls evaluated when supplied as task actual arguments?",
+  "repeat": 5,
+  "timeout": 90
+}

@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_02_signed_width/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS width signed_width unsigned=0008 signed=fff8
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

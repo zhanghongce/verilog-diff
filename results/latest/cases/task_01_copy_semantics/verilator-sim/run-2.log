@@ -1,0 +1,10 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_01_copy_semantics/verilator-sim/build/sim
+
+--- stdout ---
+OBS basic input=05 output=06
+OBS inout value=06
+OBS alias value=06
+OBS multi_alias first=06 second=07
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_01_copy_semantics/sources/tb.v:51: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

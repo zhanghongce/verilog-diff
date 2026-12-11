@@ -204,6 +204,40 @@ func_01_argument_width: Function argument and return widths
   verilator-sim    accepted           function y=05
   yosys-synth      accepted           -
 
+func_02_signed_return_args: Function argument and return signedness
+  iverilog-sim     accepted           signedness unsigned_arg_return=0088 | signedness signed_arg_return=ff88 | signedness signed_narrow_arg_return=fff8
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           signedness unsigned_arg_return=0088 | signedness signed_arg_return=ff88 | signedness signed_narrow_arg_return=fff8
+  yosys-eval       accepted           signedness unsigned_arg_return=0088 | signedness signed_arg_return=ff88 | signedness signed_narrow_arg_return=fff8
+
+func_03_static_auto_locals: Static and automatic function-local lifetime
+  iverilog-sim     accepted           static_call1=01 | static_call2=02 | static_call3=03 | ... (+2)
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           static_call1=01 | static_call2=01 | static_call3=01 | ... (+2)
+
+func_04_recursive_automatic: Recursive automatic function
+  iverilog-sim     accepted           factorial y=0078
+  verilator-lint   rejected           1 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       crashed            -
+
+func_05_default_input_width: Function input without an explicit range
+  iverilog-sim     accepted           default_width y=01
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           default_width y=01
+  yosys-eval       accepted           default_width y=01
+
+func_06_global_side_effect: Function side effects on a module global
+  iverilog-sim     accepted           global_side_effect first=01 second=02 state=02
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           global_side_effect first=01 second=02 state=02
+
+func_07_zero_arg_acceptance: Zero-input function acceptance
+  iverilog-sim     rejected           -
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           zero_arg result=a5
+  yosys-read       accepted           -
+
 mem_01_out_of_range_index: Out-of-range memory read
   iverilog-sim     accepted           out_of_range_memory data=xx
   verilator-lint   accepted           4 warning(s)
@@ -293,6 +327,52 @@ synth_04_delayed_continuous: Continuous assignment delay in simulation and synth
   verilator-lint   accepted           5 warning(s)
   verilator-sim    accepted           initial y=0 | changed y=1
   yosys-synth      accepted           -
+
+task_01_copy_semantics: Task input, output, inout, and aliased argument copying
+  iverilog-sim     accepted           basic input=05 output=06 | inout value=06 | alias value=06 | ... (+1)
+  verilator-lint   accepted           1 warning(s)
+  verilator-sim    accepted           basic input=05 output=06 | inout value=06 | alias value=06 | ... (+1)
+
+task_02_signed_width: Signed and unsigned task argument widths
+  iverilog-sim     accepted           width signed_width unsigned=0008 signed=fff8
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           width signed_width unsigned=0008 signed=fff8
+
+task_03_unassigned_output: Task output argument that is never assigned
+  iverilog-sim     accepted           unassigned never=5a | conditional value=xx
+  verilator-lint   accepted           1 warning(s)
+  verilator-sim    accepted           unassigned never=00 | conditional value=00
+
+task_04_nonblocking_output: Nonblocking assignment to a task output
+  iverilog-sim     accepted           task_nba immediate=xx | task_nba settled=xx
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           task_nba immediate=06 | task_nba settled=06
+
+task_05_static_automatic: Static and automatic task-local lifetime
+  iverilog-sim     accepted           static_task call1=01 | static_task call2=02 | static_task call3=03 | ... (+2)
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           static_task call1=01 | static_task call2=01 | static_task call3=01 | ... (+2)
+
+task_06_delay: Delay inside a task and copy-out timing
+  iverilog-sim     accepted           delayed_task output=06 time=5
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           delayed_task output=06 time=0
+
+task_07_recursive_automatic: Recursive automatic task
+  iverilog-sim     accepted           recursive_task result=0078
+  verilator-lint   rejected           0 warning(s)
+  verilator-sim    rejected           -
+
+task_08_argument_order: Task actual-argument evaluation order
+  iverilog-sim     accepted           argument_order first=01 second=02 counter=02
+  verilator-lint   accepted           0 warning(s)
+  verilator-sim    accepted           argument_order first=02 second=01 counter=02
+
+task_09_synth_signed_args: Synthesizable task with signed input and output
+  iverilog-sim     accepted           synth_task signed=f8 unsigned=08
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           signed_task y=f8 | signed_task z=08
+  yosys-eval       accepted           signed_task y=f8 | signed_task z=08
 
 val_01_literal_sizing: Literal and expression sizing
   iverilog-sim     accepted           literal_to_8=08 | signed_literal_to_8=f8 | add_self_4=0 | ... (+2)

@@ -1,0 +1,13 @@
+{
+  "id": "func_03_static_auto_locals",
+  "title": "Static and automatic function-local lifetime",
+  "category": "functions",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Do static and automatic function-local variables retain or reset their value across calls?",
+  "repeat": 3,
+  "timeout": 90
+}

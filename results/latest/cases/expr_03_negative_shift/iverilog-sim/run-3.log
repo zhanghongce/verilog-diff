@@ -5,4 +5,4 @@ OBS negative_left=00
 OBS negative_right=00
 OBS negative_ashr=ff
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

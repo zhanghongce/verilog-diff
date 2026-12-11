@@ -1,0 +1,26 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_02_signed_width/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_02_signed_width/sources/tb.v:10:14: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'value' generates 4 bits.
+                                                                                                            : ... In instance tb
+   10 |       result = value;
+      |              ^
+                ... Use "/* verilator lint_off WIDTH */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_02_signed_width/sources/tb.v:18:14: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'value' generates 4 bits.
+                                                                                                            : ... In instance tb
+   18 |       result = value;
+      |              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_02_signed_width/sources/tb.v:24:5: Operator TASKREF 'unsigned_argument' expects 4 bits on the Function Argument, but Function Argument's VARREF 'source' generates 8 bits.
+                                                                                                           : ... In instance tb
+   24 |     unsigned_argument(source, unsigned_result);
+      |     ^~~~~~~~~~~~~~~~~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_02_signed_width/sources/tb.v:25:5: Operator TASKREF 'signed_argument' expects 4 bits on the Function Argument, but Function Argument's VARREF 'source' generates 8 bits.
+                                                                                                           : ... In instance tb
+   25 |     signed_argument(source, signed_result);
+      |     ^~~~~~~~~~~~~~~
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_02_signed_width/sources/tb.v:2:13: Bits of signal are not used: 'source'[7:4]
+                                                                                                            : ... In instance tb
+    2 |   reg [7:0] source;
+      |             ^~~~~~
+--- result: exit=0 timeout=False elapsed=0.027s ---

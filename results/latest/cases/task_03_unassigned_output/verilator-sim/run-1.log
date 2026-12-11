@@ -1,0 +1,8 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_03_unassigned_output/verilator-sim/build/sim
+
+--- stdout ---
+OBS unassigned never=00
+OBS conditional value=00
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_03_unassigned_output/sources/tb.v:29: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

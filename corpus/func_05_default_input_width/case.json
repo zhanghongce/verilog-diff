@@ -1,0 +1,32 @@
+{
+  "id": "func_05_default_input_width",
+  "title": "Function input without an explicit range",
+  "category": "functions",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "default_function_arg_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "default_function_arg_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "default_width", "set": {"x": 165}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "default_function_arg_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"x": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "default_width", "set": {"x": 165}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "When a function input has no range, is it interpreted as one bit uniformly?",
+  "repeat": 3,
+  "timeout": 90
+}

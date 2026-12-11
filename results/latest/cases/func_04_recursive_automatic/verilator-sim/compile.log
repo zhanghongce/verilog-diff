@@ -1,0 +1,9 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module recursive_function_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/func_04_recursive_automatic/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/func_04_recursive_automatic/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v
+
+--- stdout ---
+--- stderr ---
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v:11:29: Found definition of 'factorial' as a VAR but expected a task/function
+   11 |         factorial = value * factorial(value - 1);
+      |                             ^~~~~~~~~
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.026s ---

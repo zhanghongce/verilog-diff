@@ -128,7 +128,7 @@ Eval result: \lt_same_width = 1'0.
 Eval result: \lt_signed_129 = 1'1.
 Eval result: \lt_wide_unsigned = 1'0.
 
-End of script. Logfile hash: 44dbd9da8c, CPU: user 0.01s system 0.00s, MEM: 17.75 MB peak
+End of script. Logfile hash: 44dbd9da8c, CPU: user 0.00s system 0.00s, MEM: 17.75 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 40% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
 --- stderr ---

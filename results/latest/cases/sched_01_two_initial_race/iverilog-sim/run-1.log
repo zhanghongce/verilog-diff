@@ -3,4 +3,4 @@ $ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/sche
 --- stdout ---
 OBS after_active value=1
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

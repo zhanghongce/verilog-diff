@@ -1,0 +1,10 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_05_static_automatic/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS static_task call1=01
+OBS static_task call2=02
+OBS static_task call3=03
+OBS automatic_task call1=01
+OBS automatic_task call2=01
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

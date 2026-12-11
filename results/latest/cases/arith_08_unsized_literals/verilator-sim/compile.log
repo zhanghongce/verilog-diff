@@ -32,4 +32,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                   : ... In instance literal_extension_dut
    14 |   assign unary_negated_8 = -8'sd1;
       |                            ^
---- result: exit=0 timeout=False elapsed=1.328s ---
+--- result: exit=0 timeout=False elapsed=1.344s ---

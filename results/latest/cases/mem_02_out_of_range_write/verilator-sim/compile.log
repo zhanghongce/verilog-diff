@@ -16,4 +16,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
     9 |     memory[4] = 8'h77;
       |           ^
                    ... Use "/* verilator lint_off SELRANGE */" and lint_on around source to disable this message.
---- result: exit=0 timeout=False elapsed=1.332s ---
+--- result: exit=0 timeout=False elapsed=1.349s ---

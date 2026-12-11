@@ -1,0 +1,13 @@
+{
+  "id": "task_03_unassigned_output",
+  "title": "Task output argument that is never assigned",
+  "category": "tasks",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/tb.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "Does an unassigned output argument overwrite the actual with X/zero or leave it unchanged?",
+  "repeat": 3,
+  "timeout": 90
+}

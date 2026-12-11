@@ -1,0 +1,21 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v
+hierarchy -check -top recursive_function_dut
+proc
+opt
+eval -set n 8'"'"'h5 recursive_function_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v
+hierarchy -check -top recursive_function_dut
+proc
+opt
+eval -set n 8'h5 recursive_function_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/func_04_recursive_automatic/sources/dut.v' to AST representation.
+Generating RTLIL representation for module `\recursive_function_dut'.
+Warning: Deep recursion in AST simplifier.
+Does this design contain overly long or deeply nested expressions, or excessive recursion?
+--- stderr ---
+--- result: exit=-11 timeout=False elapsed=0.833s ---

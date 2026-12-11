@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_02_signed_width/verilator-sim/build/sim
+
+--- stdout ---
+OBS width signed_width unsigned=0008 signed=fff8
+- /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_02_signed_width/sources/tb.v:27: Verilog $finish
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

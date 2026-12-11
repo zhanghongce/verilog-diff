@@ -50,4 +50,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:2:7:      Example path: tb.enable0
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/dut.v:9:10:      Example path: ASSIGNW
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:13:6:      Example path: tb.y__en0
---- result: exit=0 timeout=False elapsed=0.028s ---
+--- result: exit=0 timeout=False elapsed=0.027s ---

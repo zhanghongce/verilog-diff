@@ -12,4 +12,4 @@ OBS signbits parameter_plus_zero=0000000080000000
 OBS signbits unsized_lt_signed_zero=0
 OBS signbits sized_lt_signed_zero=0
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

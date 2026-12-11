@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_07_recursive_automatic/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS recursive_task result=0078
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

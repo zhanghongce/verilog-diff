@@ -103,6 +103,28 @@ inductive CrossProcessNbaBehavior where
   | firstDriverConstant
 deriving Repr, DecidableEq
 
+inductive CallableLocalLifetime where
+  | staticPersistent
+  | reinitializedPerCall
+deriving Repr, DecidableEq
+
+inductive CallableRecursionSupport where
+  | supported
+  | unsupported
+  | frontendCrash
+deriving Repr, DecidableEq
+
+inductive ActualArgumentOrder where
+  | leftToRight
+  | rightToLeft
+deriving Repr, DecidableEq
+
+/-- Copy-back behavior for a task output assigned with a nonblocking assignment. -/
+inductive TaskNbaOutputBehavior where
+  | copyBeforeUpdate
+  | immediateUpdate
+deriving Repr, DecidableEq
+
 /--
 A tool profile makes semantic choices explicit. `none` means that this study
 did not establish a native runtime interpretation for that axis.
@@ -119,6 +141,11 @@ structure ToolProfile where
   powerBaseContext : Option PowerBaseContext
   triStateConflicts : Option TriStateConflictBehavior
   crossProcessNba : Option CrossProcessNbaBehavior
+  callableLocals : Option CallableLocalLifetime
+  callableRecursion : Option CallableRecursionSupport
+  actualArgumentOrder : Option ActualArgumentOrder
+  taskNbaOutput : Option TaskNbaOutputBehavior
+  allowsZeroArgumentFunctions : Bool
   supportsSimulation : Bool
 deriving Repr, DecidableEq
 
@@ -134,6 +161,11 @@ def icarusVerilog11 : ToolProfile where
   powerBaseContext := some .selfThenExtend
   triStateConflicts := some .fourStateResolve
   crossProcessNba := some .firstScheduled
+  callableLocals := some .staticPersistent
+  callableRecursion := some .supported
+  actualArgumentOrder := some .leftToRight
+  taskNbaOutput := some .copyBeforeUpdate
+  allowsZeroArgumentFunctions := false
   supportsSimulation := true
 
 def verilator4038 : ToolProfile where
@@ -148,6 +180,11 @@ def verilator4038 : ToolProfile where
   powerBaseContext := some .widenBeforePower
   triStateConflicts := some .booleanOr
   crossProcessNba := some .lastScheduled
+  callableLocals := some .reinitializedPerCall
+  callableRecursion := some .unsupported
+  actualArgumentOrder := some .rightToLeft
+  taskNbaOutput := some .immediateUpdate
+  allowsZeroArgumentFunctions := true
   supportsSimulation := true
 
 def yosys051 : ToolProfile where
@@ -162,6 +199,11 @@ def yosys051 : ToolProfile where
   powerBaseContext := some .selfThenExtend
   triStateConflicts := some .firstDriver
   crossProcessNba := some .firstDriverConstant
+  callableLocals := none
+  callableRecursion := some .frontendCrash
+  actualArgumentOrder := none
+  taskNbaOutput := none
+  allowsZeroArgumentFunctions := true
   supportsSimulation := false
 
 def selectBit (profile : ToolProfile) (word : Word) (index : Nat) : Option LogicVal :=
@@ -224,6 +266,27 @@ def crossProcessNbaValue (profile : ToolProfile) : Option LogicVal :=
     | .lastScheduled => .one
     | .firstDriverConstant => .zero
 
+/-- Value on the third static-local call after initialization on call one. -/
+def thirdStaticCallValue (profile : ToolProfile) : Option Nat :=
+  profile.callableLocals.map fun behavior =>
+    match behavior with
+    | .staticPersistent => 3
+    | .reinitializedPerCall => 1
+
+/-- Encoded actuals `(first, second)` for two side-effecting arguments. -/
+def actualArgumentPairCode (profile : ToolProfile) : Option Nat :=
+  profile.actualArgumentOrder.map fun behavior =>
+    match behavior with
+    | .leftToRight => 12
+    | .rightToLeft => 21
+
+/-- Encoded first observation of a nonblocking task output; 0x100 denotes X. -/
+def taskNbaOutputValue (profile : ToolProfile) : Option Nat :=
+  profile.taskNbaOutput.map fun behavior =>
+    match behavior with
+    | .copyBeforeUpdate => 0x100
+    | .immediateUpdate => 0x06
+
 def ten8 : Word :=
   { width := 8, bits := [.zero, .one, .zero, .one, .zero, .zero, .zero, .zero] }
 
@@ -284,6 +347,24 @@ theorem crossProcessNbaDiverges :
         crossProcessNbaValue yosys051 := by
   decide
 
+/-- Icarus preserves a static callable local; Verilator resets it per call. -/
+theorem callableLocalLifetimeDiverges :
+    thirdStaticCallValue icarusVerilog11 ≠
+      thirdStaticCallValue verilator4038 := by
+  decide
+
+/-- The two simulators evaluate side-effecting actual arguments in opposite order. -/
+theorem actualArgumentOrderDiverges :
+    actualArgumentPairCode icarusVerilog11 ≠
+      actualArgumentPairCode verilator4038 := by
+  decide
+
+/-- A nonblocking task output is copied as X in Icarus and updated in Verilator. -/
+theorem taskNbaOutputDiverges :
+    taskNbaOutputValue icarusVerilog11 ≠
+      taskNbaOutputValue verilator4038 := by
+  decide
+
 structure DifferentialExample where
   caseId : String
   profiles : List String
@@ -335,6 +416,18 @@ def baselineExamples : List DifferentialExample :=
       observations :=
         [("iverilog-11.0", "0"), ("verilator-4.038", "1"),
           ("yosys-0.51+46", "constant 0")]
+    },
+    {
+      caseId := "func_03_static_auto_locals"
+      profiles := ["iverilog-11.0", "verilator-4.038"]
+      observations :=
+        [("iverilog-11.0", "01,02,03"), ("verilator-4.038", "01,01,01")]
+    },
+    {
+      caseId := "task_08_argument_order"
+      profiles := ["iverilog-11.0", "verilator-4.038"]
+      observations :=
+        [("iverilog-11.0", "01,02"), ("verilator-4.038", "02,01")]
     }
   ]
 

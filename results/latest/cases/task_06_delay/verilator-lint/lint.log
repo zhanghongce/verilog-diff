@@ -1,0 +1,14 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_06_delay/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_06_delay/sources/tb.v:11:8: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                      : ... In instance tb
+   11 |       #5 result = source + 8'd1;
+      |        ^
+                  ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_06_delay/sources/tb.v:12:19: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's TIME generates 64 bits.
+                                                                                                     : ... In instance tb
+   12 |       finish_time = $time;
+      |                   ^
+--- result: exit=0 timeout=False elapsed=0.028s ---

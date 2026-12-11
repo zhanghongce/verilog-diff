@@ -1,0 +1,7 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_03_unassigned_output/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS unassigned never=5a
+OBS conditional value=xx
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

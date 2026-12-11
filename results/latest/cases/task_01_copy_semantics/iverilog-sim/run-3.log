@@ -1,0 +1,9 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task_01_copy_semantics/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS basic input=05 output=06
+OBS inout value=06
+OBS alias value=06
+OBS multi_alias first=06 second=07
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---
