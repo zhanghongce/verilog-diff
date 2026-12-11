@@ -505,10 +505,12 @@ def yosys_profile(
     combined = normalize_text(result["stdout"] + "\n" + result["stderr"], replacements)
     cell_counts: Counter[str] = Counter()
     design_json_path = build / "design.json"
+    design_parsed = False
     if design_json_path.is_file():
         try:
             with design_json_path.open(encoding="utf-8") as stream:
                 design = json.load(stream)
+            design_parsed = True
             for module in design.get("modules", {}).values():
                 for cell in module.get("cells", {}).values():
                     cell_counts[str(cell.get("type", "unknown"))] += 1
@@ -552,7 +554,7 @@ def yosys_profile(
     else:
         module_ports = {}
         module_outputs = {}
-    if not cell_counts:
+    if not design_parsed:
         for cell in ("$dlatch", "$dff", "$adff", "$mux", "$mem"):
             cell_counts[cell] = len(
                 re.findall(rf"(?:^|\s){re.escape(cell)}(?:\s|$)", combined)
@@ -605,6 +607,7 @@ def yosys_eval_profile(case: dict[str, Any], profile_dir: Path) -> dict[str, Any
             width = input_widths[name]
             literal = f"{width}'h{int(value):x}"
             eval_parts.extend(["-set", name, literal])
+        eval_parts.append(shlex.quote(top))
         script.append(" ".join(eval_parts))
 
     command = ["yosys", "-Q", "-p", "\n".join(script)]
@@ -664,6 +667,18 @@ def yosys_eval_profile(case: dict[str, Any], profile_dir: Path) -> dict[str, Any
             "deterministic": True,
         }
     )
+    expected_count = sum(
+        len(phase.get("outputs", outputs)) for phase in config.get("stimulus", [])
+    )
+    if (
+        compact.get("status") == "accepted"
+        and expected_count
+        and len(observations) < expected_count
+    ):
+        compact["status"] = "evaluation-incomplete"
+        compact["error"] = (
+            f"Yosys eval returned {len(observations)} of {expected_count} outputs"
+        )
     return compact
 
 
@@ -819,7 +834,12 @@ def main() -> int:
         index[case_result["id"]] = case_result
         print(json.dumps(case_result, indent=2), flush=True)
         for profile_result in case_result.get("profiles", {}).values():
-            if profile_result.get("status") in {"harness-error", "tool-error", "timeout"}:
+            if profile_result.get("status") in {
+                "harness-error",
+                "tool-error",
+                "timeout",
+                "simulation-failed",
+            }:
                 failed = True
 
     with INDEX_PATH.open("w", encoding="utf-8") as stream:

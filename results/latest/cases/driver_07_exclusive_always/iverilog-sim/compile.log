@@ -1,0 +1,5 @@
+$ iverilog -g2005 -s tb -o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_07_exclusive_always/iverilog-sim/build/sim.vvp /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_07_exclusive_always/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_07_exclusive_always/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

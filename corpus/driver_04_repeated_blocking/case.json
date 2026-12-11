@@ -1,0 +1,34 @@
+{
+  "id": "driver_04_repeated_blocking",
+  "title": "Repeated blocking assignments within one process",
+  "category": "drivers",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "repeated_blocking_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "repeated_blocking_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y_chain": 8, "y_final": 8, "y_partial": 8},
+    "stimulus": [
+      {"label": "a_one", "set": {"a": 1}, "outputs": ["y_chain", "y_final", "y_partial"]},
+      {"label": "a_zero", "set": {"a": 0}, "outputs": ["y_chain", "y_final", "y_partial"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "repeated_blocking_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y_chain", "y_final", "y_partial"],
+    "stimulus": [
+      {"label": "a_one", "set": {"a": 1}},
+      {"label": "a_zero", "set": {"a": 0}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "When one process assigns the same variable repeatedly, does the last assignment determine the result?",
+  "repeat": 3,
+  "timeout": 90
+}

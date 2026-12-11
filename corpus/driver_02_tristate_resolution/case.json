@@ -1,0 +1,44 @@
+{
+  "id": "driver_02_tristate_resolution",
+  "title": "Two conditional tri-state drivers",
+  "category": "drivers",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "tristate_resolution_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "tristate_resolution_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "both_off", "set": {"enable0": 0, "enable1": 0, "data0": 0, "data1": 1}, "outputs": ["y"]},
+      {"label": "zero_and_z", "set": {"enable0": 1, "enable1": 0, "data0": 0, "data1": 1}, "outputs": ["y"]},
+      {"label": "one_and_z", "set": {"enable0": 1, "enable1": 0, "data0": 1, "data1": 0}, "outputs": ["y"]},
+      {"label": "zero_one", "set": {"enable0": 1, "enable1": 1, "data0": 0, "data1": 1}, "outputs": ["y"]},
+      {"label": "one_zero", "set": {"enable0": 1, "enable1": 1, "data0": 1, "data1": 0}, "outputs": ["y"]},
+      {"label": "both_zero", "set": {"enable0": 1, "enable1": 1, "data0": 0, "data1": 0}, "outputs": ["y"]},
+      {"label": "both_one", "set": {"enable0": 1, "enable1": 1, "data0": 1, "data1": 1}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "tristate_resolution_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"enable0": 1, "enable1": 1, "data0": 1, "data1": 1},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "both_off", "set": {"enable0": 0, "enable1": 0, "data0": 0, "data1": 1}},
+      {"label": "zero_and_z", "set": {"enable0": 1, "enable1": 0, "data0": 0, "data1": 1}},
+      {"label": "one_and_z", "set": {"enable0": 1, "enable1": 0, "data0": 1, "data1": 0}},
+      {"label": "zero_one", "set": {"enable0": 1, "enable1": 1, "data0": 0, "data1": 1}},
+      {"label": "one_zero", "set": {"enable0": 1, "enable1": 1, "data0": 1, "data1": 0}},
+      {"label": "both_zero", "set": {"enable0": 1, "enable1": 1, "data0": 0, "data1": 0}},
+      {"label": "both_one", "set": {"enable0": 1, "enable1": 1, "data0": 1, "data1": 1}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "How does a wire resolve disabled, identical, and conflicting tri-state drivers?",
+  "repeat": 3,
+  "timeout": 90
+}

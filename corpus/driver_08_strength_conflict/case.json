@@ -1,0 +1,32 @@
+{
+  "id": "driver_08_strength_conflict",
+  "title": "Unequal-strength continuous driver conflict",
+  "category": "drivers",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "strength_conflict_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "strength_conflict_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 1},
+    "stimulus": [
+      {"label": "strength", "set": {}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "strength_conflict_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "strength", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does a supply-strength zero override a strong one, and do all front ends preserve strength information?",
+  "repeat": 3,
+  "timeout": 90
+}

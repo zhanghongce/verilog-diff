@@ -1,0 +1,7 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_07_exclusive_always/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS select_a y=a5
+OBS select_b y=5a
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

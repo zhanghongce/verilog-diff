@@ -1,0 +1,19 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module strength_conflict_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_08_strength_conflict/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_08_strength_conflict/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v
+
+--- stdout ---
+--- stderr ---
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v:2:11: Unsupported: Verilog 1995 strength specifiers
+    2 |   assign (supply0, supply1) y = 1'b0;
+      |           ^~~~~~~
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v:2:20: Unsupported: Verilog 1995 strength specifiers
+    2 |   assign (supply0, supply1) y = 1'b0;
+      |                    ^~~~~~~
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v:3:11: Unsupported: Verilog 1995 strength specifiers
+    3 |   assign (strong0, strong1) y = 1'b1;
+      |           ^~~~~~~
+%Error-UNSUPPORTED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v:3:20: Unsupported: Verilog 1995 strength specifiers
+    3 |   assign (strong0, strong1) y = 1'b1;
+      |                    ^~~~~~~
+%Error: Exiting due to 4 error(s)
+        ... See the manual and https://verilator.org for more assistance.
+--- result: exit=1 timeout=False elapsed=0.025s ---

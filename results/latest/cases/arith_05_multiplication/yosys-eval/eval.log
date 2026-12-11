@@ -2,8 +2,8 @@ $ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus
 hierarchy -check -top multiply_dut
 proc
 opt
-eval -set a 8'"'"'hff -set b 8'"'"'hff
-eval -set a 8'"'"'h80 -set b 8'"'"'h2'
+eval -set a 8'"'"'hff -set b 8'"'"'hff multiply_dut
+eval -set a 8'"'"'h80 -set b 8'"'"'h2 multiply_dut'
 
 --- stdout ---
 
@@ -11,8 +11,8 @@ eval -set a 8'"'"'h80 -set b 8'"'"'h2'
 hierarchy -check -top multiply_dut
 proc
 opt
-eval -set a 8'hff -set b 8'hff
-eval -set a 8'h80 -set b 8'h2' --
+eval -set a 8'hff -set b 8'hff multiply_dut
+eval -set a 8'h80 -set b 8'h2 multiply_dut' --
 
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v
 Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v' to AST representation.
@@ -135,8 +135,8 @@ Eval result: \mul_signed = 16'1111111100000000.
 Eval result: \mul_unsized = 16'0000010000000000.
 Eval result: \mul_wide = 16'0000000100000000.
 
-End of script. Logfile hash: 376b0a71e5, CPU: user 0.01s system 0.00s, MEM: 17.62 MB peak
+End of script. Logfile hash: 0691dd3068, CPU: user 0.00s system 0.00s, MEM: 17.62 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 41% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
+Time spent: 40% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.008s ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

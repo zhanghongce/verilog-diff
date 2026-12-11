@@ -1,0 +1,45 @@
+{
+  "id": "driver_01_constant_resolution",
+  "title": "Continuous-driver resolution for constant and Z pairs",
+  "category": "drivers",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "constant_resolution_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "constant_resolution_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "y00": 1,
+      "y11": 1,
+      "y01": 1,
+      "y10": 1,
+      "yz0": 1,
+      "yz1": 1,
+      "yzz": 1,
+      "y0z": 1
+    },
+    "stimulus": [
+      {
+        "label": "constants",
+        "set": {},
+        "outputs": ["y00", "y11", "y01", "y10", "yz0", "yz1", "yzz", "y0z"]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "constant_resolution_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["y00", "y11", "y01", "y10", "yz0", "yz1", "yzz", "y0z"],
+    "stimulus": [
+      {"label": "constants", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "How are identical, conflicting, and high-impedance constant driver pairs resolved?",
+  "repeat": 3,
+  "timeout": 90
+}

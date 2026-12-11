@@ -28,7 +28,7 @@ for the charter and execution plan.
 
 ## Baseline A results
 
-The completed initial corpus contains 48 probes. Results in
+The completed initial corpus contains 57 probes. Results in
 `results/latest/index.json` are reproducible from the case identifiers and
 recorded tool versions. Key differences include:
 
@@ -42,6 +42,10 @@ recorded tool versions. Key differences include:
   zero-extend.
 - A Verilator-specific 16-bit result for unsigned unary-minus followed by
   power.
+- First-driver, last-driver, Boolean-OR-like tri-state, and four-state X
+  behavior for multiple drivers.
+- Last-wins agreement for repeated assignments within one process versus
+  divergent cross-process nonblocking updates.
 - Distinct out-of-range indexing, tri-state, arithmetic edge-case, and
   front-end-subset behavior.
 

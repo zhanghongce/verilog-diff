@@ -2,8 +2,8 @@ $ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus
 hierarchy -check -top division_edge_dut
 proc
 opt
-eval -set s_a 8'"'"'h80 -set s_b 8'"'"'hff -set u_a 8'"'"'h80 -set u_b 8'"'"'hff
-eval -set s_a 8'"'"'hff -set s_b 8'"'"'h2 -set u_a 8'"'"'hff -set u_b 8'"'"'h2'
+eval -set s_a 8'"'"'h80 -set s_b 8'"'"'hff -set u_a 8'"'"'h80 -set u_b 8'"'"'hff division_edge_dut
+eval -set s_a 8'"'"'hff -set s_b 8'"'"'h2 -set u_a 8'"'"'hff -set u_b 8'"'"'h2 division_edge_dut'
 
 --- stdout ---
 
@@ -11,8 +11,8 @@ eval -set s_a 8'"'"'hff -set s_b 8'"'"'h2 -set u_a 8'"'"'hff -set u_b 8'"'"'h2'
 hierarchy -check -top division_edge_dut
 proc
 opt
-eval -set s_a 8'h80 -set s_b 8'hff -set u_a 8'h80 -set u_b 8'hff
-eval -set s_a 8'hff -set s_b 8'h2 -set u_a 8'hff -set u_b 8'h2' --
+eval -set s_a 8'h80 -set s_b 8'hff -set u_a 8'h80 -set u_b 8'hff division_edge_dut
+eval -set s_a 8'hff -set s_b 8'h2 -set u_a 8'hff -set u_b 8'h2 division_edge_dut' --
 
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v
 Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v' to AST representation.
@@ -136,8 +136,8 @@ Eval result: \mixed_div = 16'0000000001111111.
 Eval result: \mod_context16 = 16'1111111111111111.
 Eval result: \unsigned_div = 16'0000000001111111.
 
-End of script. Logfile hash: 5c5d06da8c, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
+End of script. Logfile hash: 2d1ea2a35d, CPU: user 0.01s system 0.00s, MEM: 17.88 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 36% 4x opt_expr (0 sec), 18% 2x opt_clean (0 sec), ...
+Time spent: 39% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.007s ---
+--- result: exit=0 timeout=False elapsed=0.008s ---

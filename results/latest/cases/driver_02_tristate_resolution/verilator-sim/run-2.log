@@ -1,0 +1,12 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_02_tristate_resolution/verilator-sim/build/sim
+
+--- stdout ---
+OBS both_off y=0
+OBS zero_and_z y=0
+OBS one_and_z y=1
+OBS zero_one y=1
+OBS one_zero y=1
+OBS both_zero y=0
+OBS both_one y=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

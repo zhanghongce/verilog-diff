@@ -14,4 +14,4 @@ OBS minus_one_over_two mixed_div=007f
 OBS minus_one_over_two unsigned_div=007f
 OBS minus_one_over_two min_div_minus_one_8=01
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

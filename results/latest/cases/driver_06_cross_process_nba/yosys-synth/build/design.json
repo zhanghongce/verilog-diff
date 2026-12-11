@@ -1,0 +1,39 @@
+{
+  "creator": "Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)",
+  "modules": {
+    "cross_process_nba_dut": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_06_cross_process_nba/sources/dut.v:1.1-16.10"
+      },
+      "ports": {
+        "start": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "value": {
+          "direction": "output",
+          "bits": [ "0" ]
+        }
+      },
+      "cells": {
+      },
+      "netnames": {
+        "start": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_06_cross_process_nba/sources/dut.v:2.14-2.19"
+          }
+        },
+        "value": {
+          "hide_name": 0,
+          "bits": [ "0" ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_06_cross_process_nba/sources/dut.v:3.14-3.19"
+          }
+        }
+      }
+    }
+  }
+}

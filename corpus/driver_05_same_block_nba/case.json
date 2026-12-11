@@ -1,0 +1,24 @@
+{
+  "id": "driver_05_same_block_nba",
+  "title": "Repeated nonblocking assignments in one sequential block",
+  "category": "drivers",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "same_block_nba_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "same_block_nba_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"q": 8},
+    "stimulus": [
+      {"label": "before_edge", "set": {"clk": 0, "d": 165}, "outputs": ["q"]},
+      {"label": "after_edge", "set": {"clk": 1, "d": 165}, "outputs": ["q"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "When several nonblocking assignments target one register in the same block, which pending update determines the next state?",
+  "repeat": 3,
+  "timeout": 90
+}

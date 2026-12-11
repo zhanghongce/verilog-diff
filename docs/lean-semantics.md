@@ -18,6 +18,8 @@ models:
 - Four-state net resolution versus first-driver and last-driver behavior.
 - Unsized based literal extension: zero versus sign.
 - Power base context after unsigned unary minus.
+- Four-state, Boolean-OR-like, and first-driver tri-state conflicts.
+- First-process, last-process, and constant-first cross-process NBA behavior.
 
 ## Semantic axes
 
@@ -33,6 +35,8 @@ models:
 | Conflicting continuous drivers | X resolution | Last driver in tested case | Constant 0 from first driver in tested case |
 | Unsized based literal with bit 31 one | Zero-extend | Zero-extend | Sign-extend in probes |
 | `(-8'd2) ** 2` widened to 16 bits | `0004` | `fc04` | `0004` |
+| Enabled 0/1 tri-state conflict | X | 1 | First driver |
+| Cross-process NBA scheduling 0 then 1 | 0 | 1 | Constant 0 synthesis |
 | `fork` / `join` | Accepted | Unsupported | Unsupported |
 | `pullup` | Accepted and resolved | Unsupported | Unsupported by tested front end |
 
@@ -59,6 +63,8 @@ design but does not provide the same runtime oracle as the two simulators.
    context.
 10. Treat power-base context as a profile property rather than assuming every
     tool widens a unary-negated base identically.
+11. Track drivers per bit and retain source-process identity for procedural
+    updates.
 
 ## Compile checks
 
@@ -68,9 +74,12 @@ The scaffold proves representative inequalities for:
 - Out-of-range select: Icarus X versus Verilator modulo-like selection.
 - Delay: Icarus observes 10 versus Verilator 0.
 - Initial state: Icarus X versus Verilator zero.
-- Conflicting drivers: all three Baseline A profiles produce different values.
+- Conflicting continuous drivers: all three Baseline A profiles produce
+  different values.
 - Unsized based high-bit extension: Icarus zero versus Yosys sign.
 - Unsigned unary-minus power context: Icarus `0004` versus Verilator `fc04`.
+- Tri-state conflict: Icarus X, Verilator OR-like 1, Yosys first driver.
+- Cross-process NBA: Icarus 0, Verilator 1, Yosys constant 0.
 
 Run:
 

@@ -70,6 +70,60 @@ arith_12_power_context: Power operand context and unary-minus interaction
   verilator-sim    accepted           power_context unary_then_power=fc04 | power_context negative_of_power=fffc | power_context unary_signed_then_power=0004 | ... (+3)
   yosys-eval       accepted           power_context unary_then_power=0004 | power_context negative_of_power=fffc | power_context unary_signed_then_power=0004 | ... (+3)
 
+driver_01_constant_resolution: Continuous-driver resolution for constant and Z pairs
+  iverilog-sim     accepted           constants y00=0 | constants y11=1 | constants y01=x | ... (+5)
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           constants y00=0 | constants y11=1 | constants y01=1 | ... (+5)
+  yosys-eval       accepted           constants y00=1'b0 | constants y11=1'b1 | constants y01=1'b0 | ... (+5)
+
+driver_02_tristate_resolution: Two conditional tri-state drivers
+  iverilog-sim     accepted           both_off y=z | zero_and_z y=0 | one_and_z y=1 | ... (+4)
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           both_off y=0 | zero_and_z y=0 | one_and_z y=1 | ... (+4)
+  yosys-eval       accepted           both_off y=1'bz | zero_and_z y=1'b0 | one_and_z y=1'b1 | ... (+4)
+
+driver_03_disjoint_overlap: Disjoint and overlapping bit-slice drivers
+  iverilog-sim     accepted           slices y_disjoint=a3 | slices y_overlap=aX
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           slices y_disjoint=a3 | slices y_overlap=a3
+  yosys-eval       rejected           -
+
+driver_04_repeated_blocking: Repeated blocking assignments within one process
+  iverilog-sim     accepted           a_one y_chain=fe | a_one y_final=5a | a_one y_partial=01 | ... (+3)
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           a_one y_chain=fe | a_one y_final=5a | a_one y_partial=01 | ... (+3)
+  yosys-eval       accepted           a_one y_chain=fe | a_one y_final=5a | a_one y_partial=01 | ... (+3)
+
+driver_05_same_block_nba: Repeated nonblocking assignments in one sequential block
+  iverilog-sim     accepted           same_block_nba q=a5
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           before_edge q=00 | after_edge q=a5
+  yosys-synth      accepted           $dff=1
+
+driver_06_cross_process_nba: Nonblocking updates to one variable from separate processes
+  iverilog-sim     accepted           cross_process_nba value=0
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           before_start value=0 | after_start value=1
+  yosys-synth      accepted           -
+
+driver_07_exclusive_always: Two always blocks with mutually exclusive assignments
+  iverilog-sim     accepted           select_a y=a5 | select_b y=5a
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           select_a y=a5 | select_b y=5a
+  yosys-eval       evaluation-incomplete -
+
+driver_08_strength_conflict: Unequal-strength continuous driver conflict
+  iverilog-sim     accepted           strength_conflict y=0
+  verilator-lint   rejected           0 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       rejected           -
+
+driver_09_module_output_conflict: Continuous and submodule output on one net
+  iverilog-sim     accepted           module_output_conflict y=x
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           conflict y=1
+  yosys-eval       accepted           conflict y=1'b0
+
 ela_01_parameter_override: Named parameter override and resulting port width
   iverilog-sim     accepted           parameter_width o=a5
   verilator-lint   accepted           2 warning(s)

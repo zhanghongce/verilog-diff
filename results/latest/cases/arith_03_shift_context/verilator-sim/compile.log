@@ -32,4 +32,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                : ... In instance shift_context_dut
    18 |   assign small_context_arithmetic = $signed(4'b1000) >>> 1;
       |                                                      ^~~
---- result: exit=0 timeout=False elapsed=1.329s ---
+--- result: exit=0 timeout=False elapsed=1.33s ---

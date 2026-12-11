@@ -151,8 +151,8 @@ Optimizing module memory_write_dut.
 7. Executing RTLIL backend.
 Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/mem_02_out_of_range_write/yosys-synth/build/design.rtlil
 
-End of script. Logfile hash: 8b6d04d8d6, CPU: user 0.01s system 0.00s, MEM: 18.00 MB peak
+End of script. Logfile hash: 8b6d04d8d6, CPU: user 0.01s system 0.00s, MEM: 18.25 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 36% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
+Time spent: 35% 4x opt_expr (0 sec), 14% 2x opt_clean (0 sec), ...
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.007s ---

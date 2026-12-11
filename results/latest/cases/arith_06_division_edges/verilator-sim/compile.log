@@ -44,4 +44,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                 : ... In instance division_edge_dut
    17 |   assign unsigned_div = u_a / u_b;
       |                             ^
---- result: exit=0 timeout=False elapsed=1.341s ---
+--- result: exit=0 timeout=False elapsed=1.343s ---

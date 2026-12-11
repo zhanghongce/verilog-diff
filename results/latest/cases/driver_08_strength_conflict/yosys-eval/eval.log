@@ -1,0 +1,18 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v
+hierarchy -check -top strength_conflict_dut
+proc
+opt
+eval strength_conflict_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v
+hierarchy -check -top strength_conflict_dut
+proc
+opt
+eval strength_conflict_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_08_strength_conflict/sources/dut.v:2: ERROR: syntax error, unexpected '(', expecting TOK_ID or '#' or '{'
+--- result: exit=1 timeout=False elapsed=0.004s ---

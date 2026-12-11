@@ -2,7 +2,7 @@ $ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus
 hierarchy -check -top shift_boundary_dut
 proc
 opt
-eval'
+eval shift_boundary_dut'
 
 --- stdout ---
 
@@ -10,7 +10,7 @@ eval'
 hierarchy -check -top shift_boundary_dut
 proc
 opt
-eval' --
+eval shift_boundary_dut' --
 
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_04_shift_boundaries/sources/dut.v
 Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_04_shift_boundaries/sources/dut.v' to AST representation.
@@ -103,7 +103,7 @@ Eval result: \left_by_negative = 8'00000000.
 Eval result: \right_by_8 = 8'00000000.
 Eval result: \right_by_9 = 8'00000000.
 
-End of script. Logfile hash: 893bc992d3, CPU: user 0.00s system 0.00s, MEM: 17.50 MB peak
+End of script. Logfile hash: e66682155d, CPU: user 0.00s system 0.00s, MEM: 17.62 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 40% 3x opt_expr (0 sec), 14% 2x read_verilog (0 sec), ...
 --- stderr ---

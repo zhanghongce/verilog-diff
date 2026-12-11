@@ -1,0 +1,24 @@
+{
+  "id": "driver_06_cross_process_nba",
+  "title": "Nonblocking updates to one variable from separate processes",
+  "category": "drivers",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "cross_process_nba_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "cross_process_nba_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"value": 1},
+    "stimulus": [
+      {"label": "before_start", "set": {"start": 0}, "outputs": ["value"]},
+      {"label": "after_start", "set": {"start": 1}, "outputs": ["value"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Which process wins when separate processes schedule different nonblocking values for one variable at the same time?",
+  "repeat": 10,
+  "timeout": 90
+}

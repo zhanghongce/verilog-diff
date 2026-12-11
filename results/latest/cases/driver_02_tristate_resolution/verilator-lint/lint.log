@@ -1,0 +1,53 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'tristate_resolution_dut'
+    1 | module tristate_resolution_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:21:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                      : ... In instance tb
+   21 |     #1 $display("OBS both_off y=%b", y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:26:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                      : ... In instance tb
+   26 |     #1 $display("OBS zero_and_z y=%b", y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:29:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                      : ... In instance tb
+   29 |     #1 $display("OBS one_and_z y=%b", y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:34:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                      : ... In instance tb
+   34 |     #1 $display("OBS zero_one y=%b", y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:38:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                      : ... In instance tb
+   38 |     #1 $display("OBS one_zero y=%b", y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:42:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                      : ... In instance tb
+   42 |     #1 $display("OBS both_zero y=%b", y);
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:46:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                      : ... In instance tb
+   46 |     #1 $display("OBS both_one y=%b", y);
+      |      ^
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:6:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y__out1'
+    6 |   wire y;
+      |        ^
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:6:8:      Example path: tb.y__out1
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:16:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:4:7:      Example path: tb.data0
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/dut.v:6:15:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:6:8:      Example path: tb.y__out1
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:13:6: Signal unoptimizable: Feedback to clock or circular logic: 'tb.y__en0'
+   13 |     .y(y)
+      |      ^
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:13:6:      Example path: tb.y__en0
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:16:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:2:7:      Example path: tb.enable0
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/dut.v:9:10:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_02_tristate_resolution/sources/tb.v:13:6:      Example path: tb.y__en0
+--- result: exit=0 timeout=False elapsed=0.028s ---

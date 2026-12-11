@@ -2,7 +2,7 @@ $ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus
 hierarchy -check -top arith_extend_dut
 proc
 opt
-eval -set s8 8'"'"'h80 -set u8 8'"'"'h1'
+eval -set s8 8'"'"'h80 -set u8 8'"'"'h1 arith_extend_dut'
 
 --- stdout ---
 
@@ -10,7 +10,7 @@ eval -set s8 8'"'"'h80 -set u8 8'"'"'h1'
 hierarchy -check -top arith_extend_dut
 proc
 opt
-eval -set s8 8'h80 -set u8 8'h1' --
+eval -set s8 8'h80 -set u8 8'h1 arith_extend_dut' --
 
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v
 Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v' to AST representation.
@@ -128,8 +128,8 @@ Eval result: \from_zeropad = 16'0000000000000001.
 Eval result: \mixed_add_context = 16'0000000010000001.
 Eval result: \signed_add_context = 16'1111111110000001.
 
-End of script. Logfile hash: 780341355f, CPU: user 0.00s system 0.00s, MEM: 17.62 MB peak
+End of script. Logfile hash: 63cfcf4f49, CPU: user 0.00s system 0.00s, MEM: 17.62 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 38% 4x opt_expr (0 sec), 17% 2x opt_clean (0 sec), ...
+Time spent: 39% 4x opt_expr (0 sec), 17% 2x opt_clean (0 sec), ...
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.007s ---

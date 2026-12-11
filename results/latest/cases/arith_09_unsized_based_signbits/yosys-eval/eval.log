@@ -2,7 +2,7 @@ $ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus
 hierarchy -check -top unsized_based_dut
 proc
 opt
-eval'
+eval unsized_based_dut'
 
 --- stdout ---
 
@@ -10,7 +10,7 @@ eval'
 hierarchy -check -top unsized_based_dut
 proc
 opt
-eval' --
+eval unsized_based_dut' --
 
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v
 Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v' to AST representation.
@@ -104,8 +104,8 @@ Eval result: \top_bit_zero = 64'000000000000000000000000000000000111111111111111
 Eval result: \unsized_lt_signed_zero = 1'0.
 Eval result: \unsized_plus_zero = 64'1111111111111111111111111111111110000000000000000000000000000000.
 
-End of script. Logfile hash: 7d9596ef79, CPU: user 0.00s system 0.00s, MEM: 17.62 MB peak
+End of script. Logfile hash: ffd3844a56, CPU: user 0.01s system 0.00s, MEM: 17.88 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 38% 3x opt_expr (0 sec), 14% 1x opt_clean (0 sec), ...
+Time spent: 38% 3x opt_expr (0 sec), 13% 1x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.006s ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

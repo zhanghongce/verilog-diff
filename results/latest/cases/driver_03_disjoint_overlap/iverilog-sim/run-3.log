@@ -1,0 +1,7 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_03_disjoint_overlap/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS slices y_disjoint=a3
+OBS slices y_overlap=aX
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

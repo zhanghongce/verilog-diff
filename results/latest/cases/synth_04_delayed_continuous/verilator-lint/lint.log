@@ -21,4 +21,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                                                                                                                     : ... In instance tb
    11 |     #5 $display("OBS after_delay_elapses time=%0d y=%b", $time, y);
       |      ^
---- result: exit=0 timeout=False elapsed=0.028s ---
+--- result: exit=0 timeout=False elapsed=0.027s ---

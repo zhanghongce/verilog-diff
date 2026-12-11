@@ -7,7 +7,7 @@ Language target: IEEE 1364-2005 plus selected IEEE 1800-2012 probes
 ## Executive summary
 
 The three tools cannot be treated as interchangeable implementations of one
-semantic function. Across 48 executable probes, the study found differences in
+semantic function. Across 57 executable probes, the study found differences in
 front-end acceptance, value representation, initial state, expression edge
 cases, event scheduling, net resolution, and synthesis interpretation.
 
@@ -24,6 +24,9 @@ The tools also split on uninitialized storage, Z handling, division by zero,
 out-of-range indexing, delays, and nonblocking updates in initial blocks.
 The arithmetic extension also found Yosys sign-extension of unsized based
 literals and a Verilator power-context difference.
+The driver extension showed that repeated assignments inside one process are
+consistent, while assignments from separate processes and multiple continuous
+drivers remain highly tool-specific.
 These are not all specification violations. Several reflect explicit tool
 design choices, especially Verilator's synthesis-oriented two-state and
 delay-free execution model.
@@ -75,7 +78,8 @@ Rejections described in this report are classified language/tool outcomes.
 | Synthesis-specific | 4 |
 | Functions | 1 |
 | Arithmetic | 12 |
-| Total | 48 |
+| Multiple assignment and drivers | 9 |
+| Total | 57 |
 
 ## Key findings
 
@@ -204,6 +208,44 @@ See:
 - [F-NET-01](findings/nets/F-NET-01-conflicting-drivers.md)
 - [F-NET-02](findings/nets/F-NET-02-tristate-and-strength.md)
 
+### Multi-assignment and multi-driver semantics
+
+Repeated assignments within one process agreed across all tested tools:
+
+- Repeated blocking assignments use the final effective assignment.
+- Repeated nonblocking assignments to one target use the last pending update.
+- Partial assignments after a full-vector assignment update only the selected
+  bits.
+
+Drivers from separate assignments or processes diverged:
+
+| Case | Icarus | Verilator | Yosys |
+|---|---|---|---|
+| Constant continuous `0,1` | X | Later driver 1 | First driver 0 |
+| Enabled tri-state `0,1` | X | Boolean-OR-like 1 | First driver |
+| Overlapping slice conflict | X in overlapping bits | Later slice | Evaluator assertion |
+| Two-process NBA `0` then `1` | Final 0 | Final 1 | Output optimized to constant 0 |
+| Top continuous 0 plus child output 1 | X | 1 | 0 |
+
+For high-impedance pairs, Icarus resolved Z with the enabled value, while
+Yosys selected the first driver even when it was Z. Verilator represented
+fully disabled tri-state output as zero in its two-state model.
+
+Verilator rejected explicit Verilog-1995 drive strengths. Yosys rejected the
+same front-end syntax. Icarus accepted the source and selected a supply-strength
+zero over a strong one.
+
+See:
+
+- [F-DRIVER-01](findings/drivers/F-DRIVER-01-constant-resolution.md)
+- [F-DRIVER-02](findings/drivers/F-DRIVER-02-tristate-resolution.md)
+- [F-DRIVER-03](findings/drivers/F-DRIVER-03-slice-drivers.md)
+- [F-DRIVER-04](findings/drivers/F-DRIVER-04-repeated-assignment.md)
+- [F-DRIVER-05](findings/drivers/F-DRIVER-05-cross-process-nba.md)
+- [F-DRIVER-06](findings/drivers/F-DRIVER-06-multiple-always.md)
+- [F-DRIVER-07](findings/drivers/F-DRIVER-07-strength-conflict.md)
+- [F-DRIVER-08](findings/drivers/F-DRIVER-08-module-output-conflict.md)
+
 ### Incomplete logic retains state and infers hardware
 
 Icarus retained prior values with X startup. Verilator retained prior values
@@ -251,23 +293,26 @@ The Lean scaffold currently distinguishes:
 | Driver conflict | Four-state resolve | Last driver | First driver in probe |
 | Unsized based extension | Zero | Zero | Sign when bit 31 is one |
 | Unsigned unary power context | Self width | Widen before power | Self width |
+| Enabled tri-state conflict | Four-state X | Boolean-OR-like 1 | First driver |
+| Cross-process NBA 0/1 | First scheduled | Last scheduled | Constant first driver |
 
 These are observed profile points, not exhaustive claims about every construct
 or release.
 
 ## Lean handoff
 
-`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves seven
+`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves nine
 representative profile inequalities: division by zero, out-of-range selection,
 delay, initial storage, conflicting drivers, unsized based extension, and
-unsigned unary-minus power context.
+unsigned unary-minus power context, plus tri-state and cross-process NBA
+resolution.
 
 The immediate modelling requirements are:
 
 1. Width and signedness-aware values.
 2. Four-state values with optional Z/strength metadata.
 3. Profile-parameterized initial, delay, indexing, division, scheduling,
-   conflict, literal-extension, and power-context policies.
+   driver-conflict, literal-extension, and power-context policies.
 4. A deferred NBA effect in the general scheduler.
 5. Race outcomes represented as allowed traces or sets.
 6. Separate elaboration, execution, and synthesis interpretation layers.

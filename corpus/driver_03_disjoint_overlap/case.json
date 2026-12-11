@@ -1,0 +1,32 @@
+{
+  "id": "driver_03_disjoint_overlap",
+  "title": "Disjoint and overlapping bit-slice drivers",
+  "category": "drivers",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "slice_driver_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "slice_driver_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y_disjoint": 8, "y_overlap": 8},
+    "stimulus": [
+      {"label": "slices", "set": {"a": 165, "b": 3}, "outputs": ["y_disjoint", "y_overlap"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "slice_driver_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8, "b": 4},
+    "outputs": ["y_disjoint", "y_overlap"],
+    "stimulus": [
+      {"label": "slices", "set": {"a": 165, "b": 3}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Are non-overlapping slice drivers combined while only the overlapping bits of a full-vector driver conflict?",
+  "repeat": 3,
+  "timeout": 90
+}

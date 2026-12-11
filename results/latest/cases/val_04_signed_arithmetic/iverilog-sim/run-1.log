@@ -6,4 +6,4 @@ OBS signed_mod=-7%3=-1
 OBS signed_ashr=fc
 OBS signed_compare=1
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

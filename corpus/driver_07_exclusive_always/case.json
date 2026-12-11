@@ -1,0 +1,34 @@
+{
+  "id": "driver_07_exclusive_always",
+  "title": "Two always blocks with mutually exclusive assignments",
+  "category": "drivers",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "exclusive_always_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "exclusive_always_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "select_a", "set": {"select": 1, "a": 165, "b": 90}, "outputs": ["y"]},
+      {"label": "select_b", "set": {"select": 0, "a": 165, "b": 90}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "exclusive_always_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"select": 1, "a": 8, "b": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "select_a", "set": {"select": 1, "a": 165, "b": 90}},
+      {"label": "select_b", "set": {"select": 0, "a": 165, "b": 90}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does synthesis preserve a mutually exclusive relationship between two procedural drivers?",
+  "repeat": 3,
+  "timeout": 90
+}

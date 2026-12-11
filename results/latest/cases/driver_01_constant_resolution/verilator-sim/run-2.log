@@ -1,0 +1,13 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_01_constant_resolution/verilator-sim/build/sim
+
+--- stdout ---
+OBS constants y00=0
+OBS constants y11=1
+OBS constants y01=1
+OBS constants y10=0
+OBS constants yz0=0
+OBS constants yz1=1
+OBS constants yzz=0
+OBS constants y0z=0
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

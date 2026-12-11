@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_06_cross_process_nba/verilator-sim/build/sim
+
+--- stdout ---
+OBS before_start value=0
+OBS after_start value=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

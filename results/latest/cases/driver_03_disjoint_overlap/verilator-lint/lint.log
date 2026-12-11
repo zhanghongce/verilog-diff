@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_03_disjoint_overlap/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_03_disjoint_overlap/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_03_disjoint_overlap/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'slice_driver_dut'
+    1 | module slice_driver_dut(
+      |        ^~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_03_disjoint_overlap/sources/tb.v:12:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+   12 |     #0 begin
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.028s ---

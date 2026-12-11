@@ -15,4 +15,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                                                                                                                  : ... In instance tb
    17 |     #1 $display("OBS held_again a=%b b=%b y=%b", a, b, y);
       |      ^
---- result: exit=0 timeout=False elapsed=0.027s ---
+--- result: exit=0 timeout=False elapsed=0.028s ---

@@ -1,0 +1,17 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_04_repeated_blocking/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_04_repeated_blocking/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_04_repeated_blocking/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'repeated_blocking_dut'
+    1 | module repeated_blocking_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_04_repeated_blocking/sources/tb.v:16:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                    : ... In instance tb
+   16 |     #1 begin
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_04_repeated_blocking/sources/tb.v:22:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                    : ... In instance tb
+   22 |     #1 begin
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.028s ---

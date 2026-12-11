@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_08_strength_conflict/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS strength_conflict y=0
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

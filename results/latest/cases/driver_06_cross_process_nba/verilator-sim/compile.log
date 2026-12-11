@@ -1,0 +1,14 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module cross_process_nba_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_06_cross_process_nba/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_06_cross_process_nba/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/driver_06_cross_process_nba/sources/dut.v
+
+--- stdout ---
+make: Entering directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_06_cross_process_nba/verilator-sim/build'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o sim_main.o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_06_cross_process_nba/verilator-sim/sim_main.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+/usr/bin/perl /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcross_process_nba_dut.cpp Vcross_process_nba_dut__Slow.cpp Vcross_process_nba_dut__Syms.cpp > Vcross_process_nba_dut__ALL.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o Vcross_process_nba_dut__ALL.o Vcross_process_nba_dut__ALL.cpp
+ar -cr Vcross_process_nba_dut__ALL.a Vcross_process_nba_dut__ALL.o
+ranlib Vcross_process_nba_dut__ALL.a
+g++    sim_main.o verilated.o Vcross_process_nba_dut__ALL.a      -o sim
+make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_06_cross_process_nba/verilator-sim/build'
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=1.34s ---

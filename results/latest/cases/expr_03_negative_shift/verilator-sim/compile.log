@@ -11,4 +11,4 @@ ranlib Vtb__ALL.a
 g++    sim_main.o verilated.o Vtb__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/expr_03_negative_shift/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.534s ---
+--- result: exit=0 timeout=False elapsed=1.531s ---

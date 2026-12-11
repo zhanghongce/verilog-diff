@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_05_same_block_nba/verilator-sim/build/sim
+
+--- stdout ---
+OBS before_edge q=00
+OBS after_edge q=a5
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

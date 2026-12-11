@@ -89,6 +89,20 @@ inductive PowerBaseContext where
   | widenBeforePower
 deriving Repr, DecidableEq
 
+/-- Resolution of enabled 0 and 1 tri-state drivers. -/
+inductive TriStateConflictBehavior where
+  | fourStateResolve
+  | booleanOr
+  | firstDriver
+deriving Repr, DecidableEq
+
+/-- Observed winner policy for separate processes scheduling the same NBA target. -/
+inductive CrossProcessNbaBehavior where
+  | firstScheduled
+  | lastScheduled
+  | firstDriverConstant
+deriving Repr, DecidableEq
+
 /--
 A tool profile makes semantic choices explicit. `none` means that this study
 did not establish a native runtime interpretation for that axis.
@@ -103,6 +117,8 @@ structure ToolProfile where
   conflicts : Option ConflictBehavior
   unsizedBasedExtension : Option UnsizedBasedExtension
   powerBaseContext : Option PowerBaseContext
+  triStateConflicts : Option TriStateConflictBehavior
+  crossProcessNba : Option CrossProcessNbaBehavior
   supportsSimulation : Bool
 deriving Repr, DecidableEq
 
@@ -116,6 +132,8 @@ def icarusVerilog11 : ToolProfile where
   conflicts := some .fourStateResolve
   unsizedBasedExtension := some .zero
   powerBaseContext := some .selfThenExtend
+  triStateConflicts := some .fourStateResolve
+  crossProcessNba := some .firstScheduled
   supportsSimulation := true
 
 def verilator4038 : ToolProfile where
@@ -128,6 +146,8 @@ def verilator4038 : ToolProfile where
   conflicts := some .lastDriver
   unsizedBasedExtension := some .zero
   powerBaseContext := some .widenBeforePower
+  triStateConflicts := some .booleanOr
+  crossProcessNba := some .lastScheduled
   supportsSimulation := true
 
 def yosys051 : ToolProfile where
@@ -140,6 +160,8 @@ def yosys051 : ToolProfile where
   conflicts := some .firstDriver
   unsizedBasedExtension := some .sign
   powerBaseContext := some .selfThenExtend
+  triStateConflicts := some .firstDriver
+  crossProcessNba := some .firstDriverConstant
   supportsSimulation := false
 
 def selectBit (profile : ToolProfile) (word : Word) (index : Nat) : Option LogicVal :=
@@ -186,6 +208,22 @@ def unsignedUnaryPowerSquare (profile : ToolProfile) : Option Nat :=
     | .selfThenExtend => 0x0004
     | .widenBeforePower => 0xfc04
 
+/-- A simultaneous enabled 0 and enabled 1 tri-state driver. -/
+def triStateConflictValue (profile : ToolProfile) : Option LogicVal :=
+  profile.triStateConflicts.map fun behavior =>
+    match behavior with
+    | .fourStateResolve => .x
+    | .booleanOr => .one
+    | .firstDriver => .zero
+
+/-- The result of two processes scheduling 0 then 1 for one NBA target. -/
+def crossProcessNbaValue (profile : ToolProfile) : Option LogicVal :=
+  profile.crossProcessNba.map fun behavior =>
+    match behavior with
+    | .firstScheduled => .zero
+    | .lastScheduled => .one
+    | .firstDriverConstant => .zero
+
 def ten8 : Word :=
   { width := 8, bits := [.zero, .one, .zero, .one, .zero, .zero, .zero, .zero] }
 
@@ -230,6 +268,22 @@ theorem unsignedUnaryPowerDiverges :
       unsignedUnaryPowerSquare verilator4038 := by
   decide
 
+/-- A tri-state 0/1 conflict is X, OR-like 1, or first-driver 0. -/
+theorem triStateConflictDiverges :
+    triStateConflictValue icarusVerilog11 ≠
+        triStateConflictValue verilator4038 ∧
+      triStateConflictValue verilator4038 ≠
+        triStateConflictValue yosys051 := by
+  decide
+
+/-- Separate-process NBA order is not shared across the Baseline A tools. -/
+theorem crossProcessNbaDiverges :
+    crossProcessNbaValue icarusVerilog11 ≠
+        crossProcessNbaValue verilator4038 ∧
+      crossProcessNbaValue verilator4038 ≠
+        crossProcessNbaValue yosys051 := by
+  decide
+
 structure DifferentialExample where
   caseId : String
   profiles : List String
@@ -267,6 +321,20 @@ def baselineExamples : List DifferentialExample :=
       observations :=
         [("iverilog-11.0", "0004"), ("verilator-4.038", "fc04"),
           ("yosys-0.51+46", "0004")]
+    },
+    {
+      caseId := "driver_02_tristate_resolution"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "x"), ("verilator-4.038", "1"),
+          ("yosys-0.51+46", "first driver")]
+    },
+    {
+      caseId := "driver_06_cross_process_nba"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "0"), ("verilator-4.038", "1"),
+          ("yosys-0.51+46", "constant 0")]
     }
   ]
 

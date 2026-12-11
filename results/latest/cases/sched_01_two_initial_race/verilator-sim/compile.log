@@ -16,4 +16,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
     8 |     done <= 1'b1;
       |          ^~
                      ... Use "/* verilator lint_off INITIALDLY */" and lint_on around source to disable this message.
---- result: exit=0 timeout=False elapsed=1.542s ---
+--- result: exit=0 timeout=False elapsed=1.537s ---

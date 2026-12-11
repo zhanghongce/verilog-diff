@@ -1,0 +1,11 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_04_repeated_blocking/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS a_one y_chain=fe
+OBS a_one y_final=5a
+OBS a_one y_partial=01
+OBS a_zero y_chain=ff
+OBS a_zero y_final=5a
+OBS a_zero y_partial=00
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

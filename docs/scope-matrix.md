@@ -14,6 +14,7 @@ Status values are `covered`, `partial`, or `deferred`.
 | Parameters and generate | `ela_01`, `ela_02`, `ela_04` | covered | Named and defparam overrides |
 | Module ports and hierarchy | `ela_03`, `func_01` | covered | Width mismatch and function call |
 | Nets, strengths, tri-state | `net_01` through `net_05` | covered | Z, strengths, wired nets |
+| Multiple assignment and drivers | `driver_01` through `driver_09` | covered | Per-bit, procedural, tri-state, strength, hierarchy |
 | Incomplete combinational logic | `synth_01`, `synth_02` | covered | Latch inference |
 | Memories and functions | `mem_01`, `mem_02`, `func_01` | covered | Out-of-range behavior and widths |
 | Delays | `sched_02`, `synth_04` | covered | Timed versus erased |
