@@ -1,0 +1,66 @@
+{
+  "id": "arith_04_shift_boundaries",
+  "title": "Shift counts at and beyond operand width",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "shift_boundary_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "shift_boundary_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "left_by_8": 8,
+      "left_by_9": 8,
+      "left_by_32": 8,
+      "right_by_8": 8,
+      "right_by_9": 8,
+      "arithmetic_right_by_8": 8,
+      "arithmetic_right_by_9": 8,
+      "left_by_negative": 8,
+      "arithmetic_right_by_negative": 8
+    },
+    "stimulus": [
+      {
+        "label": "boundaries",
+        "set": {},
+        "outputs": [
+          "left_by_8",
+          "left_by_9",
+          "left_by_32",
+          "right_by_8",
+          "right_by_9",
+          "arithmetic_right_by_8",
+          "arithmetic_right_by_9",
+          "left_by_negative",
+          "arithmetic_right_by_negative"
+        ]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "shift_boundary_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": [
+      "left_by_8",
+      "left_by_9",
+      "left_by_32",
+      "right_by_8",
+      "right_by_9",
+      "arithmetic_right_by_8",
+      "arithmetic_right_by_9",
+      "left_by_negative",
+      "arithmetic_right_by_negative"
+    ],
+    "stimulus": [
+      {"label": "boundaries", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "How are shift counts equal to width, greater than width, and negative evaluated?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,13 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_02_mixed_compare/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS mixed lt_same_width=0
+OBS mixed lt_wide_unsigned=0
+OBS mixed lt_both_signed=1
+OBS mixed eq_explicit_signed=0
+OBS mixed lt_explicit_mixed=0
+OBS mixed lt_neg_vs_9=0
+OBS mixed lt_neg_vs_129=1
+OBS mixed lt_signed_129=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

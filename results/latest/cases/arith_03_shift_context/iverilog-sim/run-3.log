@@ -1,0 +1,13 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_03_shift_context/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS shifts context_left=ff00
+OBS shifts self_left=0000
+OBS shifts wide_left=ff00
+OBS shifts context_arithmetic_right=ffc0
+OBS shifts self_arithmetic_right=00c0
+OBS shifts logical_right=0040
+OBS shifts signed_logical_right=7fc0
+OBS shifts small_context_arithmetic=fffc
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

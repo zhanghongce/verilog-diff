@@ -7,7 +7,7 @@ Language target: IEEE 1364-2005 plus selected IEEE 1800-2012 probes
 ## Executive summary
 
 The three tools cannot be treated as interchangeable implementations of one
-semantic function. Across 36 executable probes, the study found differences in
+semantic function. Across 48 executable probes, the study found differences in
 front-end acceptance, value representation, initial state, expression edge
 cases, event scheduling, net resolution, and synthesis interpretation.
 
@@ -22,6 +22,8 @@ drivers produced:
 
 The tools also split on uninitialized storage, Z handling, division by zero,
 out-of-range indexing, delays, and nonblocking updates in initial blocks.
+The arithmetic extension also found Yosys sign-extension of unsized based
+literals and a Verilator power-context difference.
 These are not all specification violations. Several reflect explicit tool
 design choices, especially Verilator's synthesis-oriented two-state and
 delay-free execution model.
@@ -50,7 +52,7 @@ Each corpus directory contains:
   sensitive to evaluation order.
 
 The harness executes Icarus simulation, Verilator lint and generated C++
-simulation, and Yosys read/elaboration or synthesis. It captures exit status,
+simulation, and Yosys read/elaboration, combinational `eval`, or synthesis. It captures exit status,
 normalized observations, diagnostics, source hashes, cell counts, module port
 widths, and derived output connectivity. Deterministic probes run at least
 three times; the explicit scheduling race ran ten times per simulator.
@@ -72,7 +74,8 @@ Rejections described in this report are classified language/tool outcomes.
 | Memories | 2 |
 | Synthesis-specific | 4 |
 | Functions | 1 |
-| Total | 36 |
+| Arithmetic | 12 |
+| Total | 48 |
 
 ## Key findings
 
@@ -109,7 +112,49 @@ See:
 - [F-VAL-02](findings/values/F-VAL-02-uninitialized-register.md)
 - [F-EXPR-03](findings/expressions/F-EXPR-03-unknown-control.md)
 
-### Arithmetic and indexing edge cases differ
+### Deep arithmetic probes
+
+The arithmetic study tested extension, mixed signedness, logical and
+arithmetic shifts, shift boundaries, multiplication, division, modulo, power,
+ternary signedness, unary minus, and unknown operands.
+
+All three tools agreed on several subtle rules:
+
+- A signed whole vector sign-extends, but a part-select zero-extends.
+- Mixed signed addition uses the narrower expression width before assignment
+  extension.
+- Assignment context widens the left operand before a shift.
+- `>>>` is arithmetic, while `>>` is logical even after a signed operand has
+  been sign-extended into a wider context.
+- Multiplication operands widen with assignment context, but a concat forces
+  self-determined multiplication width.
+- Minimum signed divided by -1 wraps at the fixed width rather than producing
+  X in the tested cases.
+- Basic power, zero exponents, negative exponents, and right-associative
+  exponentiation agreed.
+
+Two arithmetic disagreements were confirmed:
+
+1. Yosys extended `'h80000000` and `'hffffffff` to 64 bits with ones when bit
+   31 was set. Icarus and Verilator zero-extended the same unsized based
+   literals. Explicitly sized literals did not differ.
+2. With a 16-bit target, `(-8'd2) ** 2` produced `0004` in Icarus and Yosys
+   but `fc04` in Verilator. The explicit signed form `(-8'sd2) ** 2` agreed at
+   `0004`.
+
+Unknown shift amounts, addends, and denominators produced X in Icarus and
+two-state-zero arithmetic in Verilator.
+
+See:
+
+- [F-ARITH-01](findings/arithmetic/F-ARITH-01-extension-context.md)
+- [F-ARITH-02](findings/arithmetic/F-ARITH-02-shifts.md)
+- [F-ARITH-03](findings/arithmetic/F-ARITH-03-multiply-divide-power.md)
+- [F-ARITH-04](findings/arithmetic/F-ARITH-04-unsized-based-yosys.md)
+- [F-ARITH-05](findings/arithmetic/F-ARITH-05-power-context.md)
+- [F-ARITH-06](findings/arithmetic/F-ARITH-06-unknown-operands.md)
+
+### Indexing and zero-denominator edge cases differ
 
 - Division or modulo by runtime zero produced X in Icarus and zero in
   Verilator.
@@ -177,6 +222,8 @@ The study also found a useful common core:
 
 - Literal extension, truncation, and basic context sizing.
 - Signed division, modulo, comparison, and arithmetic right shift.
+- Mixed-sign comparison rules and ternary signedness propagation.
+- Context-sensitive multiplication widths and power associativity.
 - `===` and `!==` in the tested constant expressions.
 - Named parameter overrides, defparam, and generate-loop elaboration.
 - Function argument truncation and return-width extension.
@@ -202,22 +249,25 @@ The Lean scaffold currently distinguishes:
 | Division by zero | X | 0 | Not established |
 | Initial-block NBA | Deferred | Immediate | Not a runtime oracle |
 | Driver conflict | Four-state resolve | Last driver | First driver in probe |
+| Unsized based extension | Zero | Zero | Sign when bit 31 is one |
+| Unsigned unary power context | Self width | Widen before power | Self width |
 
 These are observed profile points, not exhaustive claims about every construct
 or release.
 
 ## Lean handoff
 
-`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves five
+`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves seven
 representative profile inequalities: division by zero, out-of-range selection,
-delay, initial storage, and conflicting drivers.
+delay, initial storage, conflicting drivers, unsized based extension, and
+unsigned unary-minus power context.
 
 The immediate modelling requirements are:
 
 1. Width and signedness-aware values.
 2. Four-state values with optional Z/strength metadata.
-3. Profile-parameterized initial, delay, indexing, division, scheduling, and
-   conflict policies.
+3. Profile-parameterized initial, delay, indexing, division, scheduling,
+   conflict, literal-extension, and power-context policies.
 4. A deferred NBA effect in the general scheduler.
 5. Race outcomes represented as allowed traces or sets.
 6. Separate elaboration, execution, and synthesis interpretation layers.

@@ -1,0 +1,15 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_05_multiplication/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS ff_ff mul_context=fe01
+OBS ff_ff mul_self=0001
+OBS ff_ff mul_wide=fe01
+OBS ff_ff mul_unsized=07f8
+OBS ff_ff mul_signed=0001
+OBS 80_02 mul_context=0100
+OBS 80_02 mul_self=0000
+OBS 80_02 mul_wide=0100
+OBS 80_02 mul_unsized=0400
+OBS 80_02 mul_signed=ff00
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

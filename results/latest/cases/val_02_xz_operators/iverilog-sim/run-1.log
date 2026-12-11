@@ -12,4 +12,4 @@ OBS reduce_xor=x
 OBS logical_not=0
 OBS condition=false
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

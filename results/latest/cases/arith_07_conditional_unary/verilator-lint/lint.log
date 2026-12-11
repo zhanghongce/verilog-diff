@@ -1,0 +1,57 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'conditional_unary_dut'
+    1 | module conditional_unary_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:11:36: Operator COND expects 16 bits on the Conditional True, but Conditional True's SIGNED generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   11 |   assign cond_both_signed = select ? $signed(b) : $signed(a);
+      |                                    ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:11:36: Operator COND expects 16 bits on the Conditional False, but Conditional False's SIGNED generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   11 |   assign cond_both_signed = select ? $signed(b) : $signed(a);
+      |                                    ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:12:30: Operator COND expects 16 bits on the Conditional True, but Conditional True's VARREF 'b' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   12 |   assign cond_mixed = select ? b : $signed(a);
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:12:30: Operator COND expects 16 bits on the Conditional False, but Conditional False's SIGNED generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   12 |   assign cond_mixed = select ? b : $signed(a);
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:13:26: Operator NEGATE expects 16 bits on the LHS, but LHS's VARREF 'a' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   13 |   assign unary_context = -a;
+      |                          ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:15:33: Operator NEGATE expects 16 bits on the LHS, but LHS's SIGNED generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   15 |   assign unary_signed_context = -$signed(a);
+      |                                 ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:26:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+   26 |     #1 begin
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:34:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+   34 |     #1 begin
+      |      ^
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:5:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.cond_both_signed'
+    5 |   wire [15:0] cond_both_signed;
+      |               ^~~~~~~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:5:15:      Example path: tb.cond_both_signed
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:22:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:4:13:      Example path: tb.b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:11:27:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:5:15:      Example path: tb.cond_both_signed
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:6:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.cond_mixed'
+    6 |   wire [15:0] cond_mixed;
+      |               ^~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:6:15:      Example path: tb.cond_mixed
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:22:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:4:13:      Example path: tb.b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:12:21:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:6:15:      Example path: tb.cond_mixed
+--- result: exit=0 timeout=False elapsed=0.028s ---

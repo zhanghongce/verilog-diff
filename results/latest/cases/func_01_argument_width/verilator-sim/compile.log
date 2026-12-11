@@ -20,4 +20,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                : ... In instance function_dut
    12 |   assign y = low_nibble(x);
       |            ^
---- result: exit=0 timeout=False elapsed=1.348s ---
+--- result: exit=0 timeout=False elapsed=1.335s ---

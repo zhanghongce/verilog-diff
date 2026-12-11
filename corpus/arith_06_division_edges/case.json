@@ -1,0 +1,49 @@
+{
+  "id": "arith_06_division_edges",
+  "title": "Signed division and modulo edge cases",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "division_edge_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "division_edge_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "div_context16": 16,
+      "div_8": 8,
+      "mod_context16": 16,
+      "mixed_div": 16,
+      "unsigned_div": 16,
+      "min_div_minus_one_8": 8
+    },
+    "stimulus": [
+      {
+        "label": "min_over_minus_one",
+        "set": {"s_a": 128, "s_b": 255, "u_a": 128, "u_b": 255},
+        "outputs": ["div_context16", "div_8", "mod_context16", "mixed_div", "unsigned_div", "min_div_minus_one_8"]
+      },
+      {
+        "label": "minus_one_over_two",
+        "set": {"s_a": 255, "s_b": 2, "u_a": 255, "u_b": 2},
+        "outputs": ["div_context16", "div_8", "mod_context16", "mixed_div", "unsigned_div", "min_div_minus_one_8"]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "division_edge_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"s_a": 8, "s_b": 8, "u_a": 8, "u_b": 8},
+    "outputs": ["div_context16", "div_8", "mod_context16", "mixed_div", "unsigned_div", "min_div_minus_one_8"],
+    "stimulus": [
+      {"label": "min_over_minus_one", "set": {"s_a": 128, "s_b": 255, "u_a": 128, "u_b": 255}},
+      {"label": "minus_one_over_two", "set": {"s_a": 255, "s_b": 2, "u_a": 255, "u_b": 2}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "What happens for minimum signed divided by -1, signed modulo, and mixed or unsigned division operands?",
+  "repeat": 3,
+  "timeout": 90
+}

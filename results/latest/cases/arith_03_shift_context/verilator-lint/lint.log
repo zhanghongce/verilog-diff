@@ -1,0 +1,33 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'shift_context_dut'
+    1 | module shift_context_dut(
+      |        ^~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v:11:31: Operator SHIFTL expects 16 bits on the LHS, but LHS's CONST '8'hff' generates 8 bits.
+                                                                                                               : ... In instance tb.u_dut
+   11 |   assign context_left = 8'hff << 8;
+      |                               ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v:14:52: Operator SHIFTRS expects 16 bits on the LHS, but LHS's SIGNED generates 8 bits.
+                                                                                                               : ... In instance tb.u_dut
+   14 |   assign context_arithmetic_right = $signed(8'h80) >>> 1;
+      |                                                    ^~~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v:16:32: Operator SHIFTR expects 16 bits on the LHS, but LHS's CONST '8'h80' generates 8 bits.
+                                                                                                               : ... In instance tb.u_dut
+   16 |   assign logical_right = 8'h80 >> 1;
+      |                                ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v:17:48: Operator SHIFTR expects 16 bits on the LHS, but LHS's SIGNED generates 8 bits.
+                                                                                                               : ... In instance tb.u_dut
+   17 |   assign signed_logical_right = $signed(8'h80) >> 1;
+      |                                                ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v:18:54: Operator SHIFTRS expects 16 bits on the LHS, but LHS's SIGNED generates 4 bits.
+                                                                                                               : ... In instance tb.u_dut
+   18 |   assign small_context_arithmetic = $signed(4'b1000) >>> 1;
+      |                                                      ^~~
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/tb.v:23:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                               : ... In instance tb
+   23 |     #0 begin
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

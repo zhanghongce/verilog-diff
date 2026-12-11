@@ -19,4 +19,4 @@ write_rtlil /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/n
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v
 --- stderr ---
 /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_05_pullup_strength/sources/dut.v:3: ERROR: syntax error, unexpected '(', expecting TOK_ID or '#'
---- result: exit=1 timeout=False elapsed=0.004s ---
+--- result: exit=1 timeout=False elapsed=0.003s ---

@@ -1,0 +1,11 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_12_power_context/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS power_context unary_then_power=0004
+OBS power_context negative_of_power=fffc
+OBS power_context unary_signed_then_power=0004
+OBS power_context signed_cast_power=0004
+OBS power_context small_signed_cast_power=fe00
+OBS power_context wide_negative_power=0004
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

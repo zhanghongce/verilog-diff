@@ -577,6 +577,96 @@ def yosys_profile(
     return compact
 
 
+def yosys_eval_profile(case: dict[str, Any], profile_dir: Path) -> dict[str, Any]:
+    config = case["yosys_eval"]
+    case_dir = Path(case["directory"])
+    source_names = config.get("sources", case.get("yosys_sources", case["sources"]))
+    sources = [(case_dir / source).resolve() for source in source_names]
+    top = config.get("top", case.get("yosys_top", case["top"]))
+    language_flag = LANGUAGE_FLAGS[case["language"]]["yosys"]
+    input_widths = {name: int(width) for name, width in config.get("input_widths", {}).items()}
+    outputs = list(config.get("outputs", []))
+
+    read_parts = ["read_verilog"]
+    if language_flag:
+        read_parts.append(language_flag)
+    read_parts.extend(shlex.quote(str(source)) for source in sources)
+    script = [
+        " ".join(read_parts),
+        f"hierarchy -check -top {shlex.quote(top)}",
+        "proc",
+        "opt",
+    ]
+    for phase in config.get("stimulus", []):
+        eval_parts = ["eval"]
+        for name, value in phase.get("set", {}).items():
+            if name not in input_widths:
+                raise ValueError(f"yosys-eval input width missing for {name!r}")
+            width = input_widths[name]
+            literal = f"{width}'h{int(value):x}"
+            eval_parts.extend(["-set", name, literal])
+        script.append(" ".join(eval_parts))
+
+    command = ["yosys", "-Q", "-p", "\n".join(script)]
+    result = run_process(
+        command,
+        case_dir,
+        case["timeout"],
+        profile_dir / "eval.log",
+    )
+    replacements = [
+        (str(ROOT), "<ROOT>"),
+        (str(case_dir.resolve()), "<CASE>"),
+        (str(profile_dir.resolve()), "<PROFILE>"),
+    ]
+    compact = compact_process(result, replacements)
+
+    parsed_values: list[dict[str, str]] = []
+    current: dict[str, str] = {}
+    eval_pattern = re.compile(r"Eval result:\s+\\?([A-Za-z0-9_.$]+)\s*=\s*(.+)")
+    for line in result["stdout"].splitlines():
+        match = eval_pattern.search(line)
+        if not match:
+            continue
+        name, raw_value = match.groups()
+        value = raw_value.strip().rstrip(".")
+        binary = re.fullmatch(r"(\d+)'([01xz]+)", value, re.IGNORECASE)
+        if binary:
+            width, bits = binary.groups()
+            bits = bits.lower()
+            if int(width) % 4 == 0 and all(bit in "01" for bit in bits):
+                value = f"{int(bits, 2):0{int(width) // 4}x}"
+            else:
+                value = f"{width}'b{bits}"
+        current[name] = value
+        if outputs and all(output in current for output in outputs):
+            parsed_values.append(current)
+            current = {}
+    if current and outputs:
+        parsed_values.append(current)
+
+    observations: list[str] = []
+    for index, phase in enumerate(config.get("stimulus", [])):
+        label = phase.get("label", f"phase_{index}")
+        if index >= len(parsed_values):
+            continue
+        values = parsed_values[index]
+        for output in phase.get("outputs", outputs):
+            if output in values:
+                observations.append(f"{label} {output}={values[output]}")
+
+    compact.update(
+        {
+            "profile": "yosys-eval",
+            "language_mode": case["language"],
+            "top": top,
+            "observations": observations,
+            "deterministic": True,
+        }
+    )
+    return compact
+
+
 def unique_observations(runs: list[dict[str, Any]]) -> list[str]:
     seen: set[str] = set()
     values: list[str] = []
@@ -620,6 +710,8 @@ def execute_case(case: dict[str, Any]) -> dict[str, Any]:
                 result = yosys_profile(case, profile_dir, profile, "synth")
             elif profile == "yosys-read":
                 result = yosys_profile(case, profile_dir, profile, "read")
+            elif profile == "yosys-eval":
+                result = yosys_eval_profile(case, profile_dir)
             else:
                 raise ValueError(f"unknown profile {profile!r}")
         except Exception as exc:  # Preserve one failing case in the overall run.

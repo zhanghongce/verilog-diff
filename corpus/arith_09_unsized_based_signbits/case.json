@@ -1,0 +1,69 @@
+{
+  "id": "arith_09_unsized_based_signbits",
+  "title": "Unsized based literal extension and signed comparison",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "unsized_based_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "unsized_based_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "top_bit_zero": 64,
+      "top_bit_one": 64,
+      "all_ones": 64,
+      "sized_top_bit_one": 64,
+      "parameter_unsized_high": 64,
+      "parameter_unsized_ones": 64,
+      "unsized_plus_zero": 64,
+      "parameter_plus_zero": 64,
+      "unsized_lt_signed_zero": 1,
+      "sized_lt_signed_zero": 1
+    },
+    "stimulus": [
+      {
+        "label": "signbits",
+        "set": {},
+        "outputs": [
+          "top_bit_zero",
+          "top_bit_one",
+          "all_ones",
+          "sized_top_bit_one",
+          "parameter_unsized_high",
+          "parameter_unsized_ones",
+          "unsized_plus_zero",
+          "parameter_plus_zero",
+          "unsized_lt_signed_zero",
+          "sized_lt_signed_zero"
+        ]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "unsized_based_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": [
+      "top_bit_zero",
+      "top_bit_one",
+      "all_ones",
+      "sized_top_bit_one",
+      "parameter_unsized_high",
+      "parameter_unsized_ones",
+      "unsized_plus_zero",
+      "parameter_plus_zero",
+      "unsized_lt_signed_zero",
+      "sized_lt_signed_zero"
+    ],
+    "stimulus": [
+      {"label": "signbits", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does an unsized based literal become signed when bit 31 is one, and does that signedness affect comparison?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -16,6 +16,8 @@ models:
 - Unknown versus zero division-by-zero results.
 - Deferred versus immediate initial-block nonblocking assignment.
 - Four-state net resolution versus first-driver and last-driver behavior.
+- Unsized based literal extension: zero versus sign.
+- Power base context after unsigned unary minus.
 
 ## Semantic axes
 
@@ -29,6 +31,8 @@ models:
 | Division by zero | X | 0 | Not established |
 | Initial-block NBA | Deferred region | Converted to immediate behavior | Not a simulation oracle |
 | Conflicting continuous drivers | X resolution | Last driver in tested case | Constant 0 from first driver in tested case |
+| Unsized based literal with bit 31 one | Zero-extend | Zero-extend | Sign-extend in probes |
+| `(-8'd2) ** 2` widened to 16 bits | `0004` | `fc04` | `0004` |
 | `fork` / `join` | Accepted | Unsupported | Unsupported |
 | `pullup` | Accepted and resolved | Unsupported | Unsupported by tested front end |
 
@@ -51,6 +55,10 @@ design but does not provide the same runtime oracle as the two simulators.
    an arbitrary semantic value.
 8. Include observations such as X, Z, zero, and rejection as first-class
    semantic outcomes.
+9. Keep unsized literal width and extension policy separate from operator
+   context.
+10. Treat power-base context as a profile property rather than assuming every
+    tool widens a unary-negated base identically.
 
 ## Compile checks
 
@@ -61,6 +69,8 @@ The scaffold proves representative inequalities for:
 - Delay: Icarus observes 10 versus Verilator 0.
 - Initial state: Icarus X versus Verilator zero.
 - Conflicting drivers: all three Baseline A profiles produce different values.
+- Unsized based high-bit extension: Icarus zero versus Yosys sign.
+- Unsigned unary-minus power context: Icarus `0004` versus Verilator `fc04`.
 
 Run:
 
@@ -73,8 +83,8 @@ lake build
 
 The next model increment should add:
 
-- Width inference and context-determined expression sizing.
-- Signed extension, truncation, and arithmetic operators.
+- A reusable width-inference algorithm covering every arithmetic operator.
+- Signed extension, truncation, mixed-sign comparisons, and division overflow.
 - A stratified event model with active, inactive, and NBA regions.
 - A small abstract syntax with elaboration into width-aware expressions.
 - Trace semantics for continuous assignments and net resolution.

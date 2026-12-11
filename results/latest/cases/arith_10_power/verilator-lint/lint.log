@@ -1,0 +1,37 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'power_dut'
+    1 | module power_dut(
+      |        ^~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v:9:32: Operator POW expects 16 bits on the LHS, but LHS's CONST '8'h2' generates 8 bits.
+                                                                                                      : ... In instance tb.u_dut
+    9 |   assign power_positive = 8'd2 ** 3;
+      |                                ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v:10:28: Operator POW expects 16 bits on the LHS, but LHS's CONST '8'h2' generates 8 bits.
+                                                                                                       : ... In instance tb.u_dut
+   10 |   assign power_zero = 8'd2 ** 0;
+      |                            ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v:11:41: Operator POW expects 16 bits on the LHS, but LHS's CONST '8'h2' generates 8 bits.
+                                                                                                       : ... In instance tb.u_dut
+   11 |   assign power_negative_exponent = 8'd2 ** -4'sd1;
+      |                                         ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v:12:48: Operator POW expects 16 bits on the LHS, but LHS's SIGNED generates 8 bits.
+                                                                                                       : ... In instance tb.u_dut
+   12 |   assign power_negative_base = $signed(-8'sd2) ** 3;
+      |                                                ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v:13:35: Operator POW expects 16 bits on the LHS, but LHS's NEGATE generates 8 bits.
+                                                                                                       : ... In instance tb.u_dut
+   13 |   assign power_precedence = -8'd2 ** 2;
+      |                                   ^~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/dut.v:14:40: Operator POW expects 16 bits on the LHS, but LHS's POWUS generates 8 bits.
+                                                                                                       : ... In instance tb.u_dut
+   14 |   assign power_right_assoc = 8'd2 ** 3 ** 2;
+      |                                        ^~
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_10_power/sources/tb.v:19:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                       : ... In instance tb
+   19 |     #0 begin
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

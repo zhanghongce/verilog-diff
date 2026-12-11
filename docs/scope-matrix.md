@@ -6,6 +6,7 @@ Status values are `covered`, `partial`, or `deferred`.
 |---|---|---|---|
 | Front end and language modes | `front_01` through `front_05` | covered | Macros, standards, subset acceptance |
 | Literals, width, signedness | `val_01`, `val_04` | covered | More exhaustive width sweeps deferred |
+| Deep arithmetic | `arith_01` through `arith_12` | covered | Extension, mixed sign, shifts, multiply, divide, power |
 | Four-state values and operators | `val_02`, `val_03`, `val_05`, `val_06` | covered | Variables and constant expressions differ |
 | Context-determined expressions | `val_01`, `expr_03`, `expr_04` | covered | Basic sizing and unknown control |
 | Blocking/nonblocking scheduling | `proc_01`, `proc_02`, `sched_03` | covered | Active and settled observations |

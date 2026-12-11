@@ -1,0 +1,14 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_04_shift_boundaries/verilator-sim/build/sim
+
+--- stdout ---
+OBS boundaries left_by_8=00
+OBS boundaries left_by_9=00
+OBS boundaries left_by_32=00
+OBS boundaries right_by_8=00
+OBS boundaries right_by_9=00
+OBS boundaries arithmetic_right_by_8=ff
+OBS boundaries arithmetic_right_by_9=ff
+OBS boundaries left_by_negative=00
+OBS boundaries arithmetic_right_by_negative=ff
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

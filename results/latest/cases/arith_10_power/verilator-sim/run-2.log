@@ -1,0 +1,11 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_10_power/verilator-sim/build/sim
+
+--- stdout ---
+OBS power power_positive=0008
+OBS power power_zero=0001
+OBS power power_negative_exponent=0000
+OBS power power_negative_base=fff8
+OBS power power_precedence=fc04
+OBS power power_right_assoc=0040
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

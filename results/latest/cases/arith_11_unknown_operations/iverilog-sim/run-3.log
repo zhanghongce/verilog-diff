@@ -1,0 +1,10 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_11_unknown_operations/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS unknown unknown_left=xx
+OBS unknown unknown_right=xx
+OBS unknown unknown_arithmetic_right=xx
+OBS unknown unknown_add=xx
+OBS unknown unknown_divide=xx
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

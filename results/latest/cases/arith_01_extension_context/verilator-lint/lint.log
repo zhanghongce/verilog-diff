@@ -1,0 +1,49 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'arith_extend_dut'
+    1 | module arith_extend_dut(
+      |        ^~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:13:28: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's VARREF 's8' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   13 |   assign from_signed_whole = s8;
+      |                            ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:14:30: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'u8' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   14 |   assign from_unsigned_whole = u8;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:15:27: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   15 |   assign from_signed_part = s8[7:0];
+      |                           ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:16:29: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   16 |   assign from_unsigned_part = u8[7:0];
+      |                             ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:17:29: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SIGNED generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   17 |   assign from_concat_signed = $signed({s8});
+      |                             ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:19:34: Operator ADD expects 16 bits on the LHS, but LHS's VARREF 's8' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   19 |   assign signed_add_context = s8 + 8'sd1;
+      |                                  ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:19:34: Operator ADD expects 16 bits on the RHS, but RHS's CONST '8'sh1' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   19 |   assign signed_add_context = s8 + 8'sd1;
+      |                                  ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:20:33: Operator ADD expects 16 bits on the LHS, but LHS's VARREF 's8' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   20 |   assign mixed_add_context = s8 + u8;
+      |                                 ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:20:33: Operator ADD expects 16 bits on the RHS, but RHS's VARREF 'u8' generates 8 bits.
+                                                                                                                   : ... In instance tb.u_dut
+   20 |   assign mixed_add_context = s8 + u8;
+      |                                 ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/tb.v:29:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+   29 |     #0 begin
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.031s ---

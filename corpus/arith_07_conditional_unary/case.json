@@ -1,0 +1,48 @@
+{
+  "id": "arith_07_conditional_unary",
+  "title": "Conditional and unary-minus signedness propagation",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "conditional_unary_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "conditional_unary_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "cond_both_signed": 16,
+      "cond_mixed": 16,
+      "unary_context": 16,
+      "unary_self": 16,
+      "unary_signed_context": 16
+    },
+    "stimulus": [
+      {
+        "label": "select_a",
+        "set": {"select": 0, "a": 128, "b": 1},
+        "outputs": ["cond_both_signed", "cond_mixed", "unary_context", "unary_self", "unary_signed_context"]
+      },
+      {
+        "label": "select_b",
+        "set": {"select": 1, "a": 128, "b": 1},
+        "outputs": ["cond_both_signed", "cond_mixed", "unary_context", "unary_self", "unary_signed_context"]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "conditional_unary_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"select": 1, "a": 8, "b": 8},
+    "outputs": ["cond_both_signed", "cond_mixed", "unary_context", "unary_self", "unary_signed_context"],
+    "stimulus": [
+      {"label": "select_a", "set": {"select": 0, "a": 128, "b": 1}},
+      {"label": "select_b", "set": {"select": 1, "a": 128, "b": 1}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "How does signedness from both ternary branches and unary minus affect extension into a wider result?",
+  "repeat": 3,
+  "timeout": 90
+}

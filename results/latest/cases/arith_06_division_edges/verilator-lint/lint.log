@@ -1,0 +1,89 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'division_edge_dut'
+    1 | module division_edge_dut(
+      |        ^~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:13:30: Operator DIVS expects 16 bits on the LHS, but LHS's VARREF 's_a' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   13 |   assign div_context16 = s_a / s_b;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:13:30: Operator DIVS expects 16 bits on the RHS, but RHS's VARREF 's_b' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   13 |   assign div_context16 = s_a / s_b;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:15:30: Operator MODDIVS expects 16 bits on the LHS, but LHS's VARREF 's_a' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   15 |   assign mod_context16 = s_a % s_b;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:15:30: Operator MODDIVS expects 16 bits on the RHS, but RHS's VARREF 's_b' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   15 |   assign mod_context16 = s_a % s_b;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:16:26: Operator DIV expects 16 bits on the LHS, but LHS's VARREF 's_a' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   16 |   assign mixed_div = s_a / u_b;
+      |                          ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:16:26: Operator DIV expects 16 bits on the RHS, but RHS's VARREF 'u_b' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   16 |   assign mixed_div = s_a / u_b;
+      |                          ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:17:29: Operator DIV expects 16 bits on the LHS, but LHS's VARREF 'u_a' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   17 |   assign unsigned_div = u_a / u_b;
+      |                             ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:17:29: Operator DIV expects 16 bits on the RHS, but RHS's VARREF 'u_b' generates 8 bits.
+                                                                                                                : ... In instance tb.u_dut
+   17 |   assign unsigned_div = u_a / u_b;
+      |                             ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:31:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                : ... In instance tb
+   31 |     #1 begin
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:44:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                : ... In instance tb
+   44 |     #1 begin
+      |      ^
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:6:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.div_context16'
+    6 |   wire [15:0] div_context16;
+      |               ^~~~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:6:15:      Example path: tb.div_context16
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:26:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:3:20:      Example path: tb.s_b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:13:24:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:6:15:      Example path: tb.div_context16
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:7:14: Signal unoptimizable: Feedback to clock or circular logic: 'tb.div_8'
+    7 |   wire [7:0] div_8;
+      |              ^~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:7:14:      Example path: tb.div_8
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:26:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:3:20:      Example path: tb.s_b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:14:16:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:7:14:      Example path: tb.div_8
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:8:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.mod_context16'
+    8 |   wire [15:0] mod_context16;
+      |               ^~~~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:8:15:      Example path: tb.mod_context16
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:26:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:3:20:      Example path: tb.s_b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:15:24:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:8:15:      Example path: tb.mod_context16
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:9:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.mixed_div'
+    9 |   wire [15:0] mixed_div;
+      |               ^~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:9:15:      Example path: tb.mixed_div
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:26:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:5:13:      Example path: tb.u_b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:16:20:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:9:15:      Example path: tb.mixed_div
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:10:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.unsigned_div'
+   10 |   wire [15:0] unsigned_div;
+      |               ^~~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:10:15:      Example path: tb.unsigned_div
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:26:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:4:13:      Example path: tb.u_a
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:17:23:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:10:15:      Example path: tb.unsigned_div
+--- result: exit=0 timeout=False elapsed=0.027s ---

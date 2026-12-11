@@ -1,0 +1,15 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_07_conditional_unary/verilator-sim/build/sim
+
+--- stdout ---
+OBS select_a cond_both_signed=ff80
+OBS select_a cond_mixed=0080
+OBS select_a unary_context=ff80
+OBS select_a unary_self=0080
+OBS select_a unary_signed_context=0080
+OBS select_b cond_both_signed=0001
+OBS select_b cond_mixed=0001
+OBS select_b unary_context=ff80
+OBS select_b unary_self=0080
+OBS select_b unary_signed_context=0080
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

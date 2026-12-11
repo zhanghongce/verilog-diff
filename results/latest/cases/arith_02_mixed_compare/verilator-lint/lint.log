@@ -1,0 +1,37 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'mixed_compare_dut'
+    1 | module mixed_compare_dut(
+      |        ^~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/dut.v:14:31: Operator LT expects 16 bits on the LHS, but LHS's VARREF 's' generates 8 bits.
+                                                                                                               : ... In instance tb.u_dut
+   14 |   assign lt_wide_unsigned = s < 16'd1;
+      |                               ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/dut.v:15:29: Operator LTS expects 16 bits on the LHS, but LHS's VARREF 's' generates 8 bits.
+                                                                                                               : ... In instance tb.u_dut
+   15 |   assign lt_both_signed = s < $signed(16'sd1);
+      |                             ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:29:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                               : ... In instance tb
+   29 |     #0 begin
+      |      ^
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:4:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.lt_same_width'
+    4 |   wire lt_same_width;
+      |        ^~~~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:4:8:      Example path: tb.lt_same_width
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:26:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:3:13:      Example path: tb.u
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/dut.v:13:24:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:4:8:      Example path: tb.lt_same_width
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:7:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.eq_explicit_signed'
+    7 |   wire eq_explicit_signed;
+      |        ^~~~~~~~~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:7:8:      Example path: tb.eq_explicit_signed
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:26:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:3:13:      Example path: tb.u
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/dut.v:16:29:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_02_mixed_compare/sources/tb.v:7:8:      Example path: tb.eq_explicit_signed
+--- result: exit=0 timeout=False elapsed=0.027s ---

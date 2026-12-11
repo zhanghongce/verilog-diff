@@ -1,0 +1,10 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_11_unknown_operations/verilator-sim/build/sim
+
+--- stdout ---
+OBS unknown unknown_left=01
+OBS unknown unknown_right=01
+OBS unknown unknown_arithmetic_right=80
+OBS unknown unknown_add=01
+OBS unknown unknown_divide=00
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

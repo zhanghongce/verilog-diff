@@ -32,6 +32,7 @@ def main() -> int:
             "verilator-lint",
             "verilator-sim",
             "yosys-read",
+            "yosys-eval",
             "yosys-synth",
         ):
             profile = profiles.get(name)

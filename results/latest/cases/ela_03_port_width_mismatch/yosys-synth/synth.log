@@ -162,8 +162,8 @@ Optimizing module width4_dut.
 Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/ela_03_port_width_mismatch/yosys-synth/build/design.rtlil
 
 Warnings: 2 unique messages, 2 total
-End of script. Logfile hash: 3fafbb8822, CPU: user 0.00s system 0.00s, MEM: 17.50 MB peak
+End of script. Logfile hash: 3fafbb8822, CPU: user 0.01s system 0.00s, MEM: 17.75 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 43% 3x opt_expr (0 sec), 15% 2x opt_merge (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.006s ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

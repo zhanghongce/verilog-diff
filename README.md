@@ -28,7 +28,7 @@ for the charter and execution plan.
 
 ## Baseline A results
 
-The completed initial corpus contains 36 probes. Results in
+The completed initial corpus contains 48 probes. Results in
 `results/latest/index.json` are reproducible from the case identifiers and
 recorded tool versions. Key differences include:
 
@@ -38,6 +38,10 @@ recorded tool versions. Key differences include:
   behavior.
 - X, last-driver, and first-driver interpretations of conflicting continuous
   drivers.
+- Yosys sign-extension of some unsized based literals that Icarus and Verilator
+  zero-extend.
+- A Verilator-specific 16-bit result for unsigned unary-minus followed by
+  power.
 - Distinct out-of-range indexing, tri-state, arithmetic edge-case, and
   front-end-subset behavior.
 

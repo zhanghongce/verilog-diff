@@ -1,0 +1,109 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v
+hierarchy -check -top shift_context_dut
+proc
+opt
+eval'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v
+hierarchy -check -top shift_context_dut
+proc
+opt
+eval' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_03_shift_context/sources/dut.v' to AST representation.
+Generating RTLIL representation for module `\shift_context_dut'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \shift_context_dut
+
+2.2. Analyzing design hierarchy..
+Top module:  \shift_context_dut
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_context_dut.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_context_dut.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_context_dut'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_context_dut..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_context_dut.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_context_dut'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_context_dut..
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_context_dut.
+
+4.9. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing EVAL pass (evaluate the circuit given an input).
+Eval result: \context_arithmetic_right = 16'1111111111000000.
+Eval result: \context_left = 16'1111111100000000.
+Eval result: \logical_right = 16'0000000001000000.
+Eval result: \self_arithmetic_right = 16'0000000011000000.
+Eval result: \self_left = 16'0000000000000000.
+Eval result: \signed_logical_right = 16'0111111111000000.
+Eval result: \small_context_arithmetic = 16'1111111111111100.
+Eval result: \wide_left = 16'1111111100000000.
+
+End of script. Logfile hash: d461bccc28, CPU: user 0.00s system 0.00s, MEM: 17.62 MB peak
+Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
+Time spent: 39% 3x opt_expr (0 sec), 15% 2x read_verilog (0 sec), ...
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.006s ---

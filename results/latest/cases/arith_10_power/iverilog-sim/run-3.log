@@ -1,0 +1,11 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_10_power/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS power power_positive=0008
+OBS power power_zero=0001
+OBS power power_negative_exponent=0000
+OBS power power_negative_base=fff8
+OBS power power_precedence=0004
+OBS power power_right_assoc=0040
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

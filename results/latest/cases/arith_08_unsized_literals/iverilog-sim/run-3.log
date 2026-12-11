@@ -1,0 +1,11 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_08_unsized_literals/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS literals decimal_minus_one=ffffffffffffffff
+OBS literals unsized_based=00000000ffffffff
+OBS literals signed_32=ffffffffffffffff
+OBS literals signed_8=ffffffffffffffff
+OBS literals unsigned_8=00000000000000ff
+OBS literals unary_negated_8=ffffffffffffffff
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

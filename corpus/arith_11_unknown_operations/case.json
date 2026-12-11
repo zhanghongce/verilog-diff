@@ -1,0 +1,31 @@
+{
+  "id": "arith_11_unknown_operations",
+  "title": "Unknown operands in shifts, addition, and division",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "verilator_harness": {
+    "top": "unknown_arithmetic_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "unknown_left": 8,
+      "unknown_right": 8,
+      "unknown_arithmetic_right": 8,
+      "unknown_add": 8,
+      "unknown_divide": 8
+    },
+    "stimulus": [
+      {
+        "label": "unknown",
+        "set": {},
+        "outputs": ["unknown_left", "unknown_right", "unknown_arithmetic_right", "unknown_add", "unknown_divide"]
+      }
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim"],
+  "question": "How do unknown shift counts, unknown addends, and unknown denominators propagate through arithmetic operators?",
+  "repeat": 3,
+  "timeout": 90
+}

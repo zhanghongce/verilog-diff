@@ -1,0 +1,17 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_06_division_edges/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS min_over_minus_one div_context16=0080
+OBS min_over_minus_one div_8=80
+OBS min_over_minus_one mod_context16=0000
+OBS min_over_minus_one mixed_div=0000
+OBS min_over_minus_one unsigned_div=0000
+OBS min_over_minus_one min_div_minus_one_8=80
+OBS minus_one_over_two div_context16=0000
+OBS minus_one_over_two div_8=00
+OBS minus_one_over_two mod_context16=ffff
+OBS minus_one_over_two mixed_div=007f
+OBS minus_one_over_two unsigned_div=007f
+OBS minus_one_over_two min_div_minus_one_8=01
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

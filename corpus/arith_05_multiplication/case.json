@@ -1,0 +1,48 @@
+{
+  "id": "arith_05_multiplication",
+  "title": "Multiplication width and signed context",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "multiply_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "multiply_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "mul_context": 16,
+      "mul_self": 16,
+      "mul_wide": 16,
+      "mul_unsized": 16,
+      "mul_signed": 16
+    },
+    "stimulus": [
+      {
+        "label": "ff_ff",
+        "set": {"a": 255, "b": 255},
+        "outputs": ["mul_context", "mul_self", "mul_wide", "mul_unsized", "mul_signed"]
+      },
+      {
+        "label": "80_02",
+        "set": {"a": 128, "b": 2},
+        "outputs": ["mul_context", "mul_self", "mul_wide", "mul_unsized", "mul_signed"]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "multiply_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8, "b": 8},
+    "outputs": ["mul_context", "mul_self", "mul_wide", "mul_unsized", "mul_signed"],
+    "stimulus": [
+      {"label": "ff_ff", "set": {"a": 255, "b": 255}},
+      {"label": "80_02", "set": {"a": 128, "b": 2}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does a wider assignment context widen multiplication operands, and how does concat or signed casting alter that width?",
+  "repeat": 3,
+  "timeout": 90
+}

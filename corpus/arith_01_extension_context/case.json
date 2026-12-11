@@ -1,0 +1,63 @@
+{
+  "id": "arith_01_extension_context",
+  "title": "Sign versus zero extension in assignment and expression contexts",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "arith_extend_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "arith_extend_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "from_signed_whole": 16,
+      "from_unsigned_whole": 16,
+      "from_signed_part": 16,
+      "from_unsigned_part": 16,
+      "from_concat_signed": 16,
+      "from_zeropad": 16,
+      "signed_add_context": 16,
+      "mixed_add_context": 16
+    },
+    "stimulus": [
+      {
+        "label": "extension",
+        "set": {"s8": 128, "u8": 1},
+        "outputs": [
+          "from_signed_whole",
+          "from_unsigned_whole",
+          "from_signed_part",
+          "from_unsigned_part",
+          "from_concat_signed",
+          "from_zeropad",
+          "signed_add_context",
+          "mixed_add_context"
+        ]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "arith_extend_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"s8": 8, "u8": 8},
+    "outputs": [
+      "from_signed_whole",
+      "from_unsigned_whole",
+      "from_signed_part",
+      "from_unsigned_part",
+      "from_concat_signed",
+      "from_zeropad",
+      "signed_add_context",
+      "mixed_add_context"
+    ],
+    "stimulus": [
+      {"label": "extension", "set": {"s8": 128, "u8": 1}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "When do signed values and signed vectors sign-extend rather than zero-extend, and does mixed sign change addition width?",
+  "repeat": 3,
+  "timeout": 90
+}

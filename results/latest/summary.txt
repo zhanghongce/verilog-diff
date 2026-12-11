@@ -1,4 +1,75 @@
 
+arith_01_extension_context: Sign versus zero extension in assignment and expression contexts
+  iverilog-sim     accepted           extension from_signed_whole=ff80 | extension from_unsigned_whole=0001 | extension from_signed_part=0080 | ... (+5)
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           extension from_signed_whole=ff80 | extension from_unsigned_whole=0001 | extension from_signed_part=0080 | ... (+5)
+  yosys-eval       accepted           extension from_signed_whole=ff80 | extension from_unsigned_whole=0001 | extension from_signed_part=0080 | ... (+5)
+
+arith_02_mixed_compare: Mixed signed and unsigned comparisons
+  iverilog-sim     accepted           mixed lt_same_width=0 | mixed lt_wide_unsigned=0 | mixed lt_both_signed=1 | ... (+5)
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           mixed lt_same_width=0 | mixed lt_wide_unsigned=0 | mixed lt_both_signed=1 | ... (+5)
+  yosys-eval       accepted           mixed lt_same_width=1'b0 | mixed lt_wide_unsigned=1'b0 | mixed lt_both_signed=1'b1 | ... (+5)
+
+arith_03_shift_context: Shift context width and right-shift signedness
+  iverilog-sim     accepted           shifts context_left=ff00 | shifts self_left=0000 | shifts wide_left=ff00 | ... (+5)
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           shifts context_left=ff00 | shifts self_left=0000 | shifts wide_left=ff00 | ... (+5)
+  yosys-eval       accepted           shifts context_left=ff00 | shifts self_left=0000 | shifts wide_left=ff00 | ... (+5)
+
+arith_04_shift_boundaries: Shift counts at and beyond operand width
+  iverilog-sim     accepted           boundaries left_by_8=00 | boundaries left_by_9=00 | boundaries left_by_32=00 | ... (+6)
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           boundaries left_by_8=00 | boundaries left_by_9=00 | boundaries left_by_32=00 | ... (+6)
+  yosys-eval       accepted           boundaries left_by_8=00 | boundaries left_by_9=00 | boundaries left_by_32=00 | ... (+6)
+
+arith_05_multiplication: Multiplication width and signed context
+  iverilog-sim     accepted           ff_ff mul_context=fe01 | ff_ff mul_self=0001 | ff_ff mul_wide=fe01 | ... (+7)
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           ff_ff mul_context=fe01 | ff_ff mul_self=0001 | ff_ff mul_wide=fe01 | ... (+7)
+  yosys-eval       accepted           ff_ff mul_context=fe01 | ff_ff mul_self=0001 | ff_ff mul_wide=fe01 | ... (+7)
+
+arith_06_division_edges: Signed division and modulo edge cases
+  iverilog-sim     accepted           min_over_minus_one div_context16=0080 | min_over_minus_one div_8=80 | min_over_minus_one mod_context16=0000 | ... (+9)
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           min_over_minus_one div_context16=0080 | min_over_minus_one div_8=80 | min_over_minus_one mod_context16=0000 | ... (+9)
+  yosys-eval       accepted           min_over_minus_one div_context16=0080 | min_over_minus_one div_8=80 | min_over_minus_one mod_context16=0000 | ... (+9)
+
+arith_07_conditional_unary: Conditional and unary-minus signedness propagation
+  iverilog-sim     accepted           select_a cond_both_signed=ff80 | select_a cond_mixed=0080 | select_a unary_context=ff80 | ... (+7)
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           select_a cond_both_signed=ff80 | select_a cond_mixed=0080 | select_a unary_context=ff80 | ... (+7)
+  yosys-eval       accepted           select_a cond_both_signed=ff80 | select_a cond_mixed=0080 | select_a unary_context=ff80 | ... (+7)
+
+arith_08_unsized_literals: Unsized decimal and based literal extension
+  iverilog-sim     accepted           literals decimal_minus_one=ffffffffffffffff | literals unsized_based=00000000ffffffff | literals signed_32=ffffffffffffffff | ... (+3)
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           literals decimal_minus_one=ffffffffffffffff | literals unsized_based=00000000ffffffff | literals signed_32=ffffffffffffffff | ... (+3)
+  yosys-eval       accepted           literals decimal_minus_one=ffffffffffffffff | literals unsized_based=ffffffffffffffff | literals signed_32=ffffffffffffffff | ... (+3)
+
+arith_09_unsized_based_signbits: Unsized based literal extension and signed comparison
+  iverilog-sim     accepted           signbits top_bit_zero=000000007fffffff | signbits top_bit_one=0000000080000000 | signbits all_ones=00000000ffffffff | ... (+7)
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           signbits top_bit_zero=000000007fffffff | signbits top_bit_one=0000000080000000 | signbits all_ones=00000000ffffffff | ... (+7)
+  yosys-eval       accepted           signbits top_bit_zero=000000007fffffff | signbits top_bit_one=ffffffff80000000 | signbits all_ones=ffffffffffffffff | ... (+7)
+
+arith_10_power: Power operator edge cases
+  iverilog-sim     accepted           power power_positive=0008 | power power_zero=0001 | power power_negative_exponent=0000 | ... (+3)
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           power power_positive=0008 | power power_zero=0001 | power power_negative_exponent=0000 | ... (+3)
+  yosys-eval       accepted           power power_positive=0008 | power power_zero=0001 | power power_negative_exponent=0000 | ... (+3)
+
+arith_11_unknown_operations: Unknown operands in shifts, addition, and division
+  iverilog-sim     accepted           unknown unknown_left=xx | unknown unknown_right=xx | unknown unknown_arithmetic_right=xx | ... (+2)
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           unknown unknown_left=01 | unknown unknown_right=01 | unknown unknown_arithmetic_right=80 | ... (+2)
+
+arith_12_power_context: Power operand context and unary-minus interaction
+  iverilog-sim     accepted           power_context unary_then_power=0004 | power_context negative_of_power=fffc | power_context unary_signed_then_power=0004 | ... (+3)
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           power_context unary_then_power=fc04 | power_context negative_of_power=fffc | power_context unary_signed_then_power=0004 | ... (+3)
+  yosys-eval       accepted           power_context unary_then_power=0004 | power_context negative_of_power=fffc | power_context unary_signed_then_power=0004 | ... (+3)
+
 ela_01_parameter_override: Named parameter override and resulting port width
   iverilog-sim     accepted           parameter_width o=a5
   verilator-lint   accepted           2 warning(s)

@@ -1,0 +1,43 @@
+{
+  "id": "arith_10_power",
+  "title": "Power operator edge cases",
+  "category": "arithmetic",
+  "priority": "P1",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "power_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "power_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "power_positive": 16,
+      "power_zero": 16,
+      "power_negative_exponent": 16,
+      "power_negative_base": 16,
+      "power_precedence": 16,
+      "power_right_assoc": 16
+    },
+    "stimulus": [
+      {
+        "label": "power",
+        "set": {},
+        "outputs": ["power_positive", "power_zero", "power_negative_exponent", "power_negative_base", "power_precedence", "power_right_assoc"]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "power_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["power_positive", "power_zero", "power_negative_exponent", "power_negative_base", "power_precedence", "power_right_assoc"],
+    "stimulus": [
+      {"label": "power", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Do tools agree on positive, zero, and negative exponents and a negative signed base for power?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -1,0 +1,43 @@
+{
+  "id": "arith_08_unsized_literals",
+  "title": "Unsized decimal and based literal extension",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "literal_extension_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "literal_extension_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "decimal_minus_one": 64,
+      "unsized_based": 64,
+      "signed_32": 64,
+      "signed_8": 64,
+      "unsigned_8": 64,
+      "unary_negated_8": 64
+    },
+    "stimulus": [
+      {
+        "label": "literals",
+        "set": {},
+        "outputs": ["decimal_minus_one", "unsized_based", "signed_32", "signed_8", "unsigned_8", "unary_negated_8"]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "literal_extension_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["decimal_minus_one", "unsized_based", "signed_32", "signed_8", "unsigned_8", "unary_negated_8"],
+    "stimulus": [
+      {"label": "literals", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "How do unsized decimal and based literals differ in signedness when extended to 64 bits?",
+  "repeat": 3,
+  "timeout": 90
+}

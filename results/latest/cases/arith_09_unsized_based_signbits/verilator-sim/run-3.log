@@ -1,0 +1,15 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_09_unsized_based_signbits/verilator-sim/build/sim
+
+--- stdout ---
+OBS signbits top_bit_zero=000000007fffffff
+OBS signbits top_bit_one=0000000080000000
+OBS signbits all_ones=00000000ffffffff
+OBS signbits sized_top_bit_one=0000000080000000
+OBS signbits parameter_unsized_high=0000000080000000
+OBS signbits parameter_unsized_ones=00000000ffffffff
+OBS signbits unsized_plus_zero=0000000080000000
+OBS signbits parameter_plus_zero=0000000080000000
+OBS signbits unsized_lt_signed_zero=0
+OBS signbits sized_lt_signed_zero=0
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

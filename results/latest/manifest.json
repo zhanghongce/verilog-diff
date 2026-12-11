@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "started_unix": 1796960470,
-  "started_at": "2026-12-11T11:41:10+0800",
+  "started_unix": 1796961082,
+  "started_at": "2026-12-11T11:51:22+0800",
   "tool_versions": {
     "yosys": {
       "available": true,
@@ -28,9 +28,21 @@
     "platform": "linux",
     "cwd": "/mnt/old_opt/bob_extra/verilog_language_model"
   },
-  "finished_unix": 1796960519,
-  "case_count": 36,
+  "finished_unix": 1796961147,
+  "case_count": 48,
   "case_ids": [
+    "arith_01_extension_context",
+    "arith_02_mixed_compare",
+    "arith_03_shift_context",
+    "arith_04_shift_boundaries",
+    "arith_05_multiplication",
+    "arith_06_division_edges",
+    "arith_07_conditional_unary",
+    "arith_08_unsized_literals",
+    "arith_09_unsized_based_signbits",
+    "arith_10_power",
+    "arith_11_unknown_operations",
+    "arith_12_power_context",
     "ela_01_parameter_override",
     "ela_02_generate_loop",
     "ela_03_port_width_mismatch",

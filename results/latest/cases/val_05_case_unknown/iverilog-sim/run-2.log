@@ -5,4 +5,4 @@ OBS case=default
 OBS casez=default
 OBS casex=known_pattern
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

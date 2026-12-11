@@ -1,0 +1,63 @@
+{
+  "id": "arith_03_shift_context",
+  "title": "Shift context width and right-shift signedness",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "shift_context_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "shift_context_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "context_left": 16,
+      "self_left": 16,
+      "wide_left": 16,
+      "context_arithmetic_right": 16,
+      "self_arithmetic_right": 16,
+      "logical_right": 16,
+      "signed_logical_right": 16,
+      "small_context_arithmetic": 16
+    },
+    "stimulus": [
+      {
+        "label": "shifts",
+        "set": {},
+        "outputs": [
+          "context_left",
+          "self_left",
+          "wide_left",
+          "context_arithmetic_right",
+          "self_arithmetic_right",
+          "logical_right",
+          "signed_logical_right",
+          "small_context_arithmetic"
+        ]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "shift_context_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": [
+      "context_left",
+      "self_left",
+      "wide_left",
+      "context_arithmetic_right",
+      "self_arithmetic_right",
+      "logical_right",
+      "signed_logical_right",
+      "small_context_arithmetic"
+    ],
+    "stimulus": [
+      {"label": "shifts", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does assignment context widen the left operand of a shift, and is the right-shift kind selected solely by the left operand's signedness?",
+  "repeat": 3,
+  "timeout": 90
+}

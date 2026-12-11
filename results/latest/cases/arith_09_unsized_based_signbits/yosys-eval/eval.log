@@ -1,0 +1,111 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v
+hierarchy -check -top unsized_based_dut
+proc
+opt
+eval'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v
+hierarchy -check -top unsized_based_dut
+proc
+opt
+eval' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v' to AST representation.
+Generating RTLIL representation for module `\unsized_based_dut'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \unsized_based_dut
+
+2.2. Analyzing design hierarchy..
+Top module:  \unsized_based_dut
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module unsized_based_dut.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module unsized_based_dut.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\unsized_based_dut'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \unsized_based_dut..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \unsized_based_dut.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\unsized_based_dut'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \unsized_based_dut..
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module unsized_based_dut.
+
+4.9. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing EVAL pass (evaluate the circuit given an input).
+Eval result: \all_ones = 64'1111111111111111111111111111111111111111111111111111111111111111.
+Eval result: \parameter_plus_zero = 64'1111111111111111111111111111111110000000000000000000000000000000.
+Eval result: \parameter_unsized_high = 64'1111111111111111111111111111111110000000000000000000000000000000.
+Eval result: \parameter_unsized_ones = 64'1111111111111111111111111111111111111111111111111111111111111111.
+Eval result: \sized_lt_signed_zero = 1'0.
+Eval result: \sized_top_bit_one = 64'0000000000000000000000000000000010000000000000000000000000000000.
+Eval result: \top_bit_one = 64'1111111111111111111111111111111110000000000000000000000000000000.
+Eval result: \top_bit_zero = 64'0000000000000000000000000000000001111111111111111111111111111111.
+Eval result: \unsized_lt_signed_zero = 1'0.
+Eval result: \unsized_plus_zero = 64'1111111111111111111111111111111110000000000000000000000000000000.
+
+End of script. Logfile hash: 7d9596ef79, CPU: user 0.00s system 0.00s, MEM: 17.62 MB peak
+Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
+Time spent: 38% 3x opt_expr (0 sec), 14% 1x opt_clean (0 sec), ...
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.006s ---

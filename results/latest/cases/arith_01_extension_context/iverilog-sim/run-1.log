@@ -1,0 +1,13 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_01_extension_context/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS extension from_signed_whole=ff80
+OBS extension from_unsigned_whole=0001
+OBS extension from_signed_part=0080
+OBS extension from_unsigned_part=0001
+OBS extension from_concat_signed=ff80
+OBS extension from_zeropad=0001
+OBS extension signed_add_context=ff81
+OBS extension mixed_add_context=0081
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

@@ -118,8 +118,8 @@ Optimizing module wired_dut.
 7. Executing RTLIL backend.
 Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_04_wired_logic/yosys-synth/build/design.rtlil
 
-End of script. Logfile hash: a266e63ac5, CPU: user 0.00s system 0.00s, MEM: 18.25 MB peak
+End of script. Logfile hash: a266e63ac5, CPU: user 0.00s system 0.00s, MEM: 18.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 42% 3x opt_expr (0 sec), 11% 1x opt_clean (0 sec), ...
+Time spent: 42% 3x opt_expr (0 sec), 12% 1x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.007s ---
+--- result: exit=0 timeout=False elapsed=0.006s ---

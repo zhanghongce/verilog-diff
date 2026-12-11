@@ -1,0 +1,43 @@
+{
+  "id": "arith_12_power_context",
+  "title": "Power operand context and unary-minus interaction",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "power_context_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "power_context_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "unary_then_power": 16,
+      "negative_of_power": 16,
+      "unary_signed_then_power": 16,
+      "signed_cast_power": 16,
+      "small_signed_cast_power": 16,
+      "wide_negative_power": 16
+    },
+    "stimulus": [
+      {
+        "label": "power_context",
+        "set": {},
+        "outputs": ["unary_then_power", "negative_of_power", "unary_signed_then_power", "signed_cast_power", "small_signed_cast_power", "wide_negative_power"]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "power_context_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["unary_then_power", "negative_of_power", "unary_signed_then_power", "signed_cast_power", "small_signed_cast_power", "wide_negative_power"],
+    "stimulus": [
+      {"label": "power_context", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does a 16-bit assignment context widen the base before power, and how does that interact with unary minus?",
+  "repeat": 3,
+  "timeout": 90
+}

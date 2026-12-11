@@ -1,0 +1,47 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module division_edge_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_06_division_edges/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_06_division_edges/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v
+
+--- stdout ---
+make: Entering directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_06_division_edges/verilator-sim/build'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o sim_main.o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_06_division_edges/verilator-sim/sim_main.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+/usr/bin/perl /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vdivision_edge_dut.cpp Vdivision_edge_dut__Slow.cpp Vdivision_edge_dut__Syms.cpp > Vdivision_edge_dut__ALL.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o Vdivision_edge_dut__ALL.o Vdivision_edge_dut__ALL.cpp
+ar -cr Vdivision_edge_dut__ALL.a Vdivision_edge_dut__ALL.o
+ranlib Vdivision_edge_dut__ALL.a
+g++    sim_main.o verilated.o Vdivision_edge_dut__ALL.a      -o sim
+make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_06_division_edges/verilator-sim/build'
+--- stderr ---
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:13:30: Operator DIVS expects 16 bits on the LHS, but LHS's VARREF 's_a' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   13 |   assign div_context16 = s_a / s_b;
+      |                              ^
+                ... Use "/* verilator lint_off WIDTH */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:13:30: Operator DIVS expects 16 bits on the RHS, but RHS's VARREF 's_b' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   13 |   assign div_context16 = s_a / s_b;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:15:30: Operator MODDIVS expects 16 bits on the LHS, but LHS's VARREF 's_a' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   15 |   assign mod_context16 = s_a % s_b;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:15:30: Operator MODDIVS expects 16 bits on the RHS, but RHS's VARREF 's_b' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   15 |   assign mod_context16 = s_a % s_b;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:16:26: Operator DIV expects 16 bits on the LHS, but LHS's VARREF 's_a' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   16 |   assign mixed_div = s_a / u_b;
+      |                          ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:16:26: Operator DIV expects 16 bits on the RHS, but RHS's VARREF 'u_b' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   16 |   assign mixed_div = s_a / u_b;
+      |                          ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:17:29: Operator DIV expects 16 bits on the LHS, but LHS's VARREF 'u_a' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   17 |   assign unsigned_div = u_a / u_b;
+      |                             ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:17:29: Operator DIV expects 16 bits on the RHS, but RHS's VARREF 'u_b' generates 8 bits.
+                                                                                                                : ... In instance division_edge_dut
+   17 |   assign unsigned_div = u_a / u_b;
+      |                             ^
+--- result: exit=0 timeout=False elapsed=1.341s ---

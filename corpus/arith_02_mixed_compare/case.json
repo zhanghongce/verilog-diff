@@ -1,0 +1,63 @@
+{
+  "id": "arith_02_mixed_compare",
+  "title": "Mixed signed and unsigned comparisons",
+  "category": "arithmetic",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "mixed_compare_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "mixed_compare_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {
+      "lt_same_width": 1,
+      "lt_wide_unsigned": 1,
+      "lt_both_signed": 1,
+      "eq_explicit_signed": 1,
+      "lt_explicit_mixed": 1,
+      "lt_neg_vs_9": 1,
+      "lt_neg_vs_129": 1,
+      "lt_signed_129": 1
+    },
+    "stimulus": [
+      {
+        "label": "mixed",
+        "set": {"s": 128, "u": 1},
+        "outputs": [
+          "lt_same_width",
+          "lt_wide_unsigned",
+          "lt_both_signed",
+          "eq_explicit_signed",
+          "lt_explicit_mixed",
+          "lt_neg_vs_9",
+          "lt_neg_vs_129",
+          "lt_signed_129"
+        ]
+      }
+    ]
+  },
+  "yosys_eval": {
+    "top": "mixed_compare_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"s": 8, "u": 8},
+    "outputs": [
+      "lt_same_width",
+      "lt_wide_unsigned",
+      "lt_both_signed",
+      "eq_explicit_signed",
+      "lt_explicit_mixed",
+      "lt_neg_vs_9",
+      "lt_neg_vs_129",
+      "lt_signed_129"
+    ],
+    "stimulus": [
+      {"label": "mixed", "set": {"s": 128, "u": 1}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "When does mixed signedness force unsigned comparison, and when does a signed operand extend before that comparison?",
+  "repeat": 3,
+  "timeout": 90
+}

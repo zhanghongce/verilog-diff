@@ -1,0 +1,5 @@
+$ iverilog -g2005 -s tb -o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_07_conditional_unary/iverilog-sim/build/sim.vvp /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.004s ---

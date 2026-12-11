@@ -4,7 +4,8 @@ Lean-facing semantic axes extracted from the Baseline A differential study.
 This is intentionally a small interface model, not a complete Verilog
 semantics. It records choices that otherwise get silently baked into a Lean
 formalization: value domain, initial state, out-of-range indexing, division by
-zero, delays, initial-block nonblocking assignment, and conflicting drivers.
+zero, delays, initial-block nonblocking assignment, conflicting drivers,
+unsized literal extension, and arithmetic operand context.
 -/
 
 namespace VerilogSemantics
@@ -77,6 +78,17 @@ inductive ConflictBehavior where
   | lastDriver
 deriving Repr, DecidableEq
 
+inductive UnsizedBasedExtension where
+  | zero
+  | sign
+deriving Repr, DecidableEq
+
+/-- How assignment context influences the base operand of `**`. -/
+inductive PowerBaseContext where
+  | selfThenExtend
+  | widenBeforePower
+deriving Repr, DecidableEq
+
 /--
 A tool profile makes semantic choices explicit. `none` means that this study
 did not establish a native runtime interpretation for that axis.
@@ -89,6 +101,8 @@ structure ToolProfile where
   divisionByZero : Option DivisionByZeroBehavior
   initialNba : Option InitialNbaBehavior
   conflicts : Option ConflictBehavior
+  unsizedBasedExtension : Option UnsizedBasedExtension
+  powerBaseContext : Option PowerBaseContext
   supportsSimulation : Bool
 deriving Repr, DecidableEq
 
@@ -100,6 +114,8 @@ def icarusVerilog11 : ToolProfile where
   divisionByZero := some .unknown
   initialNba := some .deferred
   conflicts := some .fourStateResolve
+  unsizedBasedExtension := some .zero
+  powerBaseContext := some .selfThenExtend
   supportsSimulation := true
 
 def verilator4038 : ToolProfile where
@@ -110,6 +126,8 @@ def verilator4038 : ToolProfile where
   divisionByZero := some .zero
   initialNba := some .immediate
   conflicts := some .lastDriver
+  unsizedBasedExtension := some .zero
+  powerBaseContext := some .widenBeforePower
   supportsSimulation := true
 
 def yosys051 : ToolProfile where
@@ -120,6 +138,8 @@ def yosys051 : ToolProfile where
   divisionByZero := none
   initialNba := none
   conflicts := some .firstDriver
+  unsizedBasedExtension := some .sign
+  powerBaseContext := some .selfThenExtend
   supportsSimulation := false
 
 def selectBit (profile : ToolProfile) (word : Word) (index : Nat) : Option LogicVal :=
@@ -151,6 +171,20 @@ def conflictingDriverValue (profile : ToolProfile) : Option LogicVal :=
     | .fourStateResolve => .x
     | .firstDriver => .zero
     | .lastDriver => .one
+
+/-- Extension of an unsized based literal whose bit 31 is one. -/
+def unsizedBasedHighBitValue (profile : ToolProfile) : Option Nat :=
+  profile.unsizedBasedExtension.map fun behavior =>
+    match behavior with
+    | .zero => 0x0000000080000000
+    | .sign => 0xffffffff80000000
+
+/-- 16-bit result of `(-8'd2) ** 2` under the observed context policy. -/
+def unsignedUnaryPowerSquare (profile : ToolProfile) : Option Nat :=
+  profile.powerBaseContext.map fun behavior =>
+    match behavior with
+    | .selfThenExtend => 0x0004
+    | .widenBeforePower => 0xfc04
 
 def ten8 : Word :=
   { width := 8, bits := [.zero, .one, .zero, .one, .zero, .zero, .zero, .zero] }
@@ -184,6 +218,18 @@ theorem conflictingDriversDiverge :
       conflictingDriverValue verilator4038 ≠ conflictingDriverValue yosys051 := by
   decide
 
+/-- Yosys sign-extends an unsized based literal that the simulators zero-extend. -/
+theorem unsizedBasedExtensionDiverges :
+    unsizedBasedHighBitValue icarusVerilog11 ≠
+      unsizedBasedHighBitValue yosys051 := by
+  decide
+
+/-- Verilator widens unsigned unary-minus power bases before evaluation. -/
+theorem unsignedUnaryPowerDiverges :
+    unsignedUnaryPowerSquare icarusVerilog11 ≠
+      unsignedUnaryPowerSquare verilator4038 := by
+  decide
+
 structure DifferentialExample where
   caseId : String
   profiles : List String
@@ -206,6 +252,21 @@ def baselineExamples : List DifferentialExample :=
       profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
       observations :=
         [("iverilog-11.0", "x"), ("verilator-4.038", "1"), ("yosys-0.51+46", "constant 0")]
+    },
+    {
+      caseId := "arith_09_unsized_based_signbits"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "0000000080000000"),
+          ("verilator-4.038", "0000000080000000"),
+          ("yosys-0.51+46", "ffffffff80000000")]
+    },
+    {
+      caseId := "arith_12_power_context"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "0004"), ("verilator-4.038", "fc04"),
+          ("yosys-0.51+46", "0004")]
     }
   ]
 

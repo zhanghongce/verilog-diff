@@ -1,0 +1,49 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'multiply_dut'
+    1 | module multiply_dut(
+      |        ^~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:23:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                : ... In instance tb
+   23 |     #1 begin
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:33:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                : ... In instance tb
+   33 |     #1 begin
+      |      ^
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:4:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.mul_context'
+    4 |   wire [15:0] mul_context;
+      |               ^~~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:4:15:      Example path: tb.mul_context
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:3:13:      Example path: tb.b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v:10:22:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:4:15:      Example path: tb.mul_context
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:5:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.mul_self'
+    5 |   wire [15:0] mul_self;
+      |               ^~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:5:15:      Example path: tb.mul_self
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:3:13:      Example path: tb.b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v:11:19:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:5:15:      Example path: tb.mul_self
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:6:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.mul_wide'
+    6 |   wire [15:0] mul_wide;
+      |               ^~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:6:15:      Example path: tb.mul_wide
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:3:13:      Example path: tb.b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v:12:19:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:6:15:      Example path: tb.mul_wide
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:8:15: Signal unoptimizable: Feedback to clock or circular logic: 'tb.mul_signed'
+    8 |   wire [15:0] mul_signed;
+      |               ^~~~~~~~~~
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:8:15:      Example path: tb.mul_signed
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:20:3:      Example path: INITIAL
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:3:13:      Example path: tb.b
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/dut.v:14:21:      Example path: ASSIGNW
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_05_multiplication/sources/tb.v:8:15:      Example path: tb.mul_signed
+--- result: exit=0 timeout=False elapsed=0.027s ---

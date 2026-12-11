@@ -1,0 +1,51 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module unsized_based_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_09_unsized_based_signbits/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_09_unsized_based_signbits/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v
+
+--- stdout ---
+make: Entering directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_09_unsized_based_signbits/verilator-sim/build'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o sim_main.o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_09_unsized_based_signbits/verilator-sim/sim_main.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+/usr/bin/perl /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vunsized_based_dut.cpp Vunsized_based_dut__Slow.cpp Vunsized_based_dut__Syms.cpp > Vunsized_based_dut__ALL.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o Vunsized_based_dut__ALL.o Vunsized_based_dut__ALL.cpp
+ar -cr Vunsized_based_dut__ALL.a Vunsized_based_dut__ALL.o
+ranlib Vunsized_based_dut__ALL.a
+g++    sim_main.o verilated.o Vunsized_based_dut__ALL.a      -o sim
+make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_09_unsized_based_signbits/verilator-sim/build'
+--- stderr ---
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:17:22: Operator ASSIGNW expects 64 bits on the Assign RHS, but Assign RHS's CONST '?32?h80000000' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   17 |   assign top_bit_one = 'h80000000;
+      |                      ^
+                ... Use "/* verilator lint_off WIDTH */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:18:19: Operator ASSIGNW expects 64 bits on the Assign RHS, but Assign RHS's CONST '?32?hffffffff' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   18 |   assign all_ones = 'hffffffff;
+      |                   ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:19:28: Operator ASSIGNW expects 64 bits on the Assign RHS, but Assign RHS's CONST '32'h80000000' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   19 |   assign sized_top_bit_one = 32'h80000000;
+      |                            ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:20:33: Operator ASSIGNW expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'PARAM_UNSIZED_HIGH' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   20 |   assign parameter_unsized_high = PARAM_UNSIZED_HIGH;
+      |                                 ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:21:33: Operator ASSIGNW expects 64 bits on the Assign RHS, but Assign RHS's VARREF 'PARAM_UNSIZED_ONES' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   21 |   assign parameter_unsized_ones = PARAM_UNSIZED_ONES;
+      |                                 ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:22:41: Operator ADD expects 64 bits on the LHS, but LHS's CONST '?32?h80000000' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   22 |   assign unsized_plus_zero = 'h80000000 + 64'd0;
+      |                                         ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:23:51: Operator ADD expects 64 bits on the LHS, but LHS's VARREF 'PARAM_UNSIZED_HIGH' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   23 |   assign parameter_plus_zero = PARAM_UNSIZED_HIGH + 64'd0;
+      |                                                   ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:24:46: Operator LT expects 64 bits on the LHS, but LHS's CONST '?32?hffffffff' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   24 |   assign unsized_lt_signed_zero = 'hffffffff < 64'sd0;
+      |                                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_09_unsized_based_signbits/sources/dut.v:25:46: Operator LT expects 64 bits on the LHS, but LHS's CONST '32'hffffffff' generates 32 bits.
+                                                                                                                        : ... In instance unsized_based_dut
+   25 |   assign sized_lt_signed_zero = 32'hffffffff < 64'sd0;
+      |                                              ^
+--- result: exit=0 timeout=False elapsed=1.327s ---

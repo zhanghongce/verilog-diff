@@ -1,0 +1,51 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module arith_extend_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_01_extension_context/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_01_extension_context/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v
+
+--- stdout ---
+make: Entering directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_01_extension_context/verilator-sim/build'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o sim_main.o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_01_extension_context/verilator-sim/sim_main.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+/usr/bin/perl /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Varith_extend_dut.cpp Varith_extend_dut__Slow.cpp Varith_extend_dut__Syms.cpp > Varith_extend_dut__ALL.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow      -Os -c -o Varith_extend_dut__ALL.o Varith_extend_dut__ALL.cpp
+ar -cr Varith_extend_dut__ALL.a Varith_extend_dut__ALL.o
+ranlib Varith_extend_dut__ALL.a
+g++    sim_main.o verilated.o Varith_extend_dut__ALL.a      -o sim
+make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_01_extension_context/verilator-sim/build'
+--- stderr ---
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:13:28: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's VARREF 's8' generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   13 |   assign from_signed_whole = s8;
+      |                            ^
+                ... Use "/* verilator lint_off WIDTH */" and lint_on around source to disable this message.
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:14:30: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'u8' generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   14 |   assign from_unsigned_whole = u8;
+      |                              ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:15:27: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   15 |   assign from_signed_part = s8[7:0];
+      |                           ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:16:29: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   16 |   assign from_unsigned_part = u8[7:0];
+      |                             ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:17:29: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SIGNED generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   17 |   assign from_concat_signed = $signed({s8});
+      |                             ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:19:34: Operator ADD expects 16 bits on the LHS, but LHS's VARREF 's8' generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   19 |   assign signed_add_context = s8 + 8'sd1;
+      |                                  ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:19:34: Operator ADD expects 16 bits on the RHS, but RHS's CONST '8'sh1' generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   19 |   assign signed_add_context = s8 + 8'sd1;
+      |                                  ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:20:33: Operator ADD expects 16 bits on the LHS, but LHS's VARREF 's8' generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   20 |   assign mixed_add_context = s8 + u8;
+      |                                 ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_01_extension_context/sources/dut.v:20:33: Operator ADD expects 16 bits on the RHS, but RHS's VARREF 'u8' generates 8 bits.
+                                                                                                                   : ... In instance arith_extend_dut
+   20 |   assign mixed_add_context = s8 + u8;
+      |                                 ^
+--- result: exit=0 timeout=False elapsed=1.342s ---
