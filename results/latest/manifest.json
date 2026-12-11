@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "started_unix": 1796961848,
-  "started_at": "2026-12-11T12:04:08+0800",
+  "started_unix": 1796965852,
+  "started_at": "2026-12-11T13:10:52+0800",
   "tool_versions": {
     "yosys": {
       "available": true,
@@ -28,8 +28,8 @@
     "platform": "linux",
     "cwd": "/mnt/old_opt/bob_extra/verilog_language_model"
   },
-  "finished_unix": 1796961946,
-  "case_count": 72,
+  "finished_unix": 1796965957,
+  "case_count": 86,
   "case_ids": [
     "arith_01_extension_context",
     "arith_02_mixed_compare",
@@ -43,6 +43,20 @@
     "arith_10_power",
     "arith_11_unknown_operations",
     "arith_12_power_context",
+    "decl_01_implicit_net_basic",
+    "decl_02_default_nettype_none",
+    "decl_03_use_before_wire_decl",
+    "decl_04_use_before_reg_decl",
+    "decl_05_forward_function_call",
+    "decl_06_forward_task_call",
+    "decl_07_duplicate_wire",
+    "decl_08_output_without_reg",
+    "decl_09_undeclared_procedural_lvalue",
+    "decl_10_implicit_port_width",
+    "decl_11_nonansi_port_order",
+    "decl_12_conflicting_wire_reg",
+    "decl_13_block_decl_after_statement",
+    "decl_14_implicit_part_select",
     "driver_01_constant_resolution",
     "driver_02_tristate_resolution",
     "driver_03_disjoint_overlap",

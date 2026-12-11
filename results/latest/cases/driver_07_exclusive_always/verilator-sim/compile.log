@@ -11,4 +11,4 @@ ranlib Vexclusive_always_dut__ALL.a
 g++    sim_main.o verilated.o Vexclusive_always_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_07_exclusive_always/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.315s ---
+--- result: exit=0 timeout=False elapsed=1.269s ---

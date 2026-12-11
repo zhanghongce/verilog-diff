@@ -26,4 +26,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:3:7:      Example path: tb.data
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:4:8:      Example path: ASSIGNW
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/net_02_tristate/sources/tb.v:4:8:      Example path: tb.y
---- result: exit=0 timeout=False elapsed=0.031s ---
+--- result: exit=0 timeout=False elapsed=0.026s ---

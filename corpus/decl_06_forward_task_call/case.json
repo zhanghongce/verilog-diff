@@ -1,0 +1,32 @@
+{
+  "id": "decl_06_forward_task_call",
+  "title": "Call a task before its module-item definition",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "forward_task_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "forward_task_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "forward", "set": {"a": 165}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "forward_task_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "forward", "set": {"a": 165}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does a task call require the task definition to appear earlier?",
+  "repeat": 3,
+  "timeout": 90
+}

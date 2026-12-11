@@ -9,4 +9,4 @@ hierarchy -check' --
 1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_03_sv_logic_1364/sources/tb.v
 --- stderr ---
 /mnt/old_opt/bob_extra/verilog_language_model/corpus/front_03_sv_logic_1364/sources/tb.v:1: ERROR: syntax error, unexpected TOK_ID, expecting ',' or '=' or ')'
---- result: exit=1 timeout=False elapsed=0.004s ---
+--- result: exit=1 timeout=False elapsed=0.003s ---

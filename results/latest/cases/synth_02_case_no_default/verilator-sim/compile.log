@@ -15,4 +15,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
     8 |     case (select)
       |     ^~~~
                          ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
---- result: exit=0 timeout=False elapsed=1.339s ---
+--- result: exit=0 timeout=False elapsed=1.275s ---

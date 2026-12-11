@@ -8,4 +8,4 @@ OBS power_context signed_cast_power=0004
 OBS power_context small_signed_cast_power=fe00
 OBS power_context wide_negative_power=0004
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

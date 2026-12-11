@@ -1,0 +1,11 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module wire_reg_conflict_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_12_conflicting_wire_reg/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_12_conflicting_wire_reg/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_12_conflicting_wire_reg/sources/dut.v
+
+--- stdout ---
+--- stderr ---
+%Error-CONTASSREG: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_12_conflicting_wire_reg/sources/dut.v:4:10: Continuous assignment to reg, perhaps intended wire (IEEE 1364-2005 6.1; Verilog only, legal in SV): 'signal'
+                                                                                                                       : ... In instance wire_reg_conflict_dut
+    4 |   assign signal = 8'ha5;
+      |          ^~~~~~
+%Error: Exiting due to 1 error(s)
+        ... See the manual and https://verilator.org for more assistance.
+--- result: exit=1 timeout=False elapsed=0.025s ---

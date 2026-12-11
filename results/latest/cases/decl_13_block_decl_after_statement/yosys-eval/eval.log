@@ -1,0 +1,21 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v
+hierarchy -check -top late_block_decl_dut
+proc
+opt
+eval -set a 8'"'"'ha5 late_block_decl_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v
+hierarchy -check -top late_block_decl_dut
+proc
+opt
+eval -set a 8'ha5 late_block_decl_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v' to AST representation.
+Generating RTLIL representation for module `\late_block_decl_dut'.
+Warning: wire '\temporary' is assigned in a block at /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v:8.5-8.25.
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v:7: ERROR: Local declaration in unnamed block is only supported in SystemVerilog mode!
+--- result: exit=1 timeout=False elapsed=0.003s ---

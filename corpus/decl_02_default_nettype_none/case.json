@@ -1,0 +1,32 @@
+{
+  "id": "decl_02_default_nettype_none",
+  "title": "Undeclared net under default_nettype none",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "no_implicit_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "no_implicit_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "none", "set": {"a": 165}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "no_implicit_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "none", "set": {"a": 165}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does default_nettype none uniformly reject an undeclared net?",
+  "repeat": 1,
+  "timeout": 90
+}

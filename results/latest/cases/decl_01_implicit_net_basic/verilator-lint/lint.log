@@ -1,0 +1,28 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'implicit_net_dut'
+    1 | module implicit_net_dut(
+      |        ^~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-IMPLICIT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/dut.v:5:14: Signal definition not found, creating implicitly: 'implicit_signal'
+    5 |   assign y = implicit_signal;
+      |              ^~~~~~~~~~~~~~~
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/dut.v:5:12: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's VARREF 'implicit_signal' generates 1 bits.
+                                                                                                                  : ... In instance tb.u_dut
+    5 |   assign y = implicit_signal;
+      |            ^
+%Warning-WIDTH: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/dut.v:6:26: Operator ASSIGNW expects 1 bits on the Assign RHS, but Assign RHS's VARREF 'a' generates 8 bits.
+                                                                                                                  : ... In instance tb.u_dut
+    6 |   assign implicit_signal = a;
+      |                          ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                  : ... In instance tb
+    9 |     #0 $display("OBS implicit_basic y=%h", y);
+      |      ^
+%Warning-UNUSED: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/dut.v:2:20: Bits of signal are not used: 'a'[7:1]
+                                                                                                                   : ... In instance tb.u_dut
+    2 |   input wire [7:0] a,
+      |                    ^
+--- result: exit=0 timeout=False elapsed=0.026s ---

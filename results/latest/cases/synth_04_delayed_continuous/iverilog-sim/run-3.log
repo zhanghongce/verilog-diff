@@ -4,4 +4,4 @@ $ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/synt
 OBS before_delay_elapses time=2 y=x
 OBS after_delay_elapses time=7 y=1
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

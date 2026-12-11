@@ -1,0 +1,32 @@
+{
+  "id": "decl_01_implicit_net_basic",
+  "title": "Basic undeclared implicit wire inference",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "implicit_net_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "implicit_net_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "implicit", "set": {"a": 165}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "implicit_net_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "implicit", "set": {"a": 165}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "What width does an undeclared net have, and is the source accepted under the default net type?",
+  "repeat": 3,
+  "timeout": 90
+}

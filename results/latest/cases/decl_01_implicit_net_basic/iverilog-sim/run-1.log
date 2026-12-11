@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_01_implicit_net_basic/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS implicit_basic y=01
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

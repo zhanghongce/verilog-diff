@@ -1,0 +1,32 @@
+{
+  "id": "decl_08_output_without_reg",
+  "title": "Procedural assignment to an output not declared reg",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "output_without_reg_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "output_without_reg_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "output_kind", "set": {"a": 165}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "output_without_reg_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "output_kind", "set": {"a": 165}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "May an output implicitly declared as a wire be assigned procedurally?",
+  "repeat": 1,
+  "timeout": 90
+}

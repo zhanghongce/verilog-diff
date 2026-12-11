@@ -7,4 +7,4 @@ OBS static_task call3=03
 OBS automatic_task call1=01
 OBS automatic_task call2=01
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

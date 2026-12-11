@@ -48,4 +48,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                    : ... In instance arith_extend_dut
    20 |   assign mixed_add_context = s8 + u8;
       |                                 ^
---- result: exit=0 timeout=False elapsed=1.328s ---
+--- result: exit=0 timeout=False elapsed=1.323s ---

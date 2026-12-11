@@ -70,6 +70,90 @@ arith_12_power_context: Power operand context and unary-minus interaction
   verilator-sim    accepted           power_context unary_then_power=fc04 | power_context negative_of_power=fffc | power_context unary_signed_then_power=0004 | ... (+3)
   yosys-eval       accepted           power_context unary_then_power=0004 | power_context negative_of_power=fffc | power_context unary_signed_then_power=0004 | ... (+3)
 
+decl_01_implicit_net_basic: Basic undeclared implicit wire inference
+  iverilog-sim     accepted           implicit_basic y=01
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           implicit y=01
+  yosys-eval       accepted           implicit y=01
+
+decl_02_default_nettype_none: Undeclared net under default_nettype none
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           1 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       accepted           none y=01
+
+decl_03_use_before_wire_decl: Use wire before its explicit declaration
+  iverilog-sim     accepted           before_wire y=a5
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           before y=a5
+  yosys-eval       accepted           before y=a5
+
+decl_04_use_before_reg_decl: Use reg before its explicit declaration
+  iverilog-sim     accepted           before_reg y=a6
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           before y=a6
+  yosys-eval       accepted           before y=a6
+
+decl_05_forward_function_call: Call a function before its module-item definition
+  iverilog-sim     accepted           forward_function y=5a
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           forward y=5a
+  yosys-eval       accepted           forward y=5a
+
+decl_06_forward_task_call: Call a task before its module-item definition
+  iverilog-sim     accepted           forward_task y=5a
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           forward y=5a
+  yosys-eval       accepted           forward y=5a
+
+decl_07_duplicate_wire: Duplicate internal wire declaration
+  iverilog-sim     rejected           -
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           duplicate y=a5
+  yosys-eval       accepted           duplicate y=a5
+
+decl_08_output_without_reg: Procedural assignment to an output not declared reg
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           2 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       accepted           output_kind y=a5
+
+decl_09_undeclared_procedural_lvalue: Procedural assignment to an undeclared identifier
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           1 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       accepted           lvalue y=01
+
+decl_10_implicit_port_width: Implicit net width in a module output connection
+  iverilog-sim     accepted           implicit_port y=01
+  verilator-lint   accepted           5 warning(s)
+  verilator-sim    accepted           implicit_port y=01
+  yosys-eval       evaluation-incomplete -
+
+decl_11_nonansi_port_order: Non-ANSI port direction declarations after a procedural body
+  iverilog-sim     rejected           -
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           port_order y=a5
+  yosys-eval       accepted           port_order y=a5
+
+decl_12_conflicting_wire_reg: Conflicting wire and reg declarations
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           2 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       accepted           conflict y=a5
+
+decl_13_block_decl_after_statement: Block-local declaration after the first statement
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           0 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       rejected           -
+
+decl_14_implicit_part_select: Part-select assignments to an implicit net
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           3 warning(s)
+  verilator-sim    rejected           -
+  yosys-eval       evaluation-incomplete -
+
 driver_01_constant_resolution: Continuous-driver resolution for constant and Z pairs
   iverilog-sim     accepted           constants y00=0 | constants y11=1 | constants y01=x | ... (+5)
   verilator-lint   accepted           2 warning(s)

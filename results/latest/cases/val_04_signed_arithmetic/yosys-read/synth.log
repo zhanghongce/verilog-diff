@@ -22,8 +22,8 @@ Successfully finished Verilog frontend.
 2. Executing HIERARCHY pass (managing design hierarchy).
 Module tb directly or indirectly displays text -> setting "keep" attribute.
 
-End of script. Logfile hash: fc0aabc5cf, CPU: user 0.00s system 0.00s, MEM: 18.74 MB peak
+End of script. Logfile hash: fc0aabc5cf, CPU: user 0.00s system 0.00s, MEM: 19.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 92% 2x read_verilog (0 sec), 7% 1x hierarchy (0 sec)
+Time spent: 93% 2x read_verilog (0 sec), 6% 1x hierarchy (0 sec)
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.004s ---

@@ -1,0 +1,18 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_08_output_without_reg/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_08_output_without_reg/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_08_output_without_reg/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'output_without_reg_dut'
+    1 | module output_without_reg_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_08_output_without_reg/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                  : ... In instance tb
+    9 |     #0 $display("OBS output_kind y=%h", y);
+      |      ^
+%Error-PROCASSWIRE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_08_output_without_reg/sources/dut.v:6:5: Procedural assignment to wire, perhaps intended var (IEEE 1800-2017 6.5): 'y'
+                                                                                                                     : ... In instance tb.u_dut
+    6 |     y = a;
+      |     ^
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.025s ---

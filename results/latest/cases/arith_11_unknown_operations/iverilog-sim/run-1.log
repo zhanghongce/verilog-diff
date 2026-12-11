@@ -7,4 +7,4 @@ OBS unknown unknown_arithmetic_right=xx
 OBS unknown unknown_add=xx
 OBS unknown unknown_divide=xx
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

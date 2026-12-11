@@ -28,7 +28,7 @@ for the charter and execution plan.
 
 ## Baseline A results
 
-The completed initial corpus contains 72 probes. Results in
+The completed initial corpus contains 86 probes. Results in
 `results/latest/index.json` are reproducible from the case identifiers and
 recorded tool versions. Key differences include:
 
@@ -49,6 +49,8 @@ recorded tool versions. Key differences include:
 - Function/task differences in static-local persistence, recursion support,
   unassigned outputs, nonblocking outputs, task delay, and actual-argument
   evaluation order.
+- Declaration-order differences for implicit nets, `default_nettype none`,
+  duplicate declarations, procedural inference, and non-ANSI port order.
 - Distinct out-of-range indexing, tri-state, arithmetic edge-case, and
   front-end-subset behavior.
 

@@ -23,6 +23,10 @@ models:
 - Static-persistent versus per-call callable-local lifetime.
 - Left-to-right versus right-to-left actual-argument evaluation.
 - X versus immediate-visible nonblocking task outputs.
+- Implicit-net policy, including acceptance under `default_nettype none`.
+- Rejection versus scalar inference for undeclared procedural assignment
+  targets.
+- Duplicate-wire and conflicting wire/reg declaration policies.
 
 ## Semantic axes
 
@@ -44,6 +48,10 @@ models:
 | Side-effecting actual order | Left-to-right | Right-to-left | Not established |
 | Recursive automatic callable | Supported | Unsupported | Function probe crashed |
 | Nonblocking task output | Copy occurs before update: X | Updated value visible | Not established |
+| Implicit net under `default_nettype none` | Rejected | Rejected | Accepted as scalar in probe |
+| Undeclared procedural lvalue | Rejected | Rejected | Inferred as scalar net |
+| Duplicate identical wire declaration | Rejected | Accepted | Accepted |
+| Same name as wire and reg | Rejected | Rejected | Accepted |
 | `fork` / `join` | Accepted | Unsupported | Unsupported |
 | `pullup` | Accepted and resolved | Unsupported | Unsupported by tested front end |
 
@@ -75,6 +83,8 @@ design but does not provide the same runtime oracle as the two simulators.
 12. Separate static callable storage from automatic invocation frames.
 13. Keep actual-argument evaluation order and task output copy-back timing
     explicit in the effect semantics.
+14. Resolve module symbol declarations before module-item bodies, while keeping
+    implicit-net inference and duplicate-declaration checks profile-specific.
 
 ## Compile checks
 
@@ -93,6 +103,9 @@ The scaffold proves representative inequalities for:
 - Static callable local: Icarus persists `1,2,3`; Verilator repeats `1`.
 - Side-effecting actual order: Icarus `1,2`; Verilator `2,1`.
 - Nonblocking task output: Icarus X; Verilator immediate value.
+- `default_nettype none`: Icarus/Verilator reject; Yosys accepts.
+- Duplicate wire declaration: Icarus rejects; Verilator accepts.
+- Undeclared procedural lvalue: Icarus rejects; Yosys infers a scalar net.
 
 Run:
 
@@ -113,3 +126,5 @@ The next model increment should add:
 - Explicit front-end acceptance and diagnostic outcomes.
 - A translation-validation bridge for the executable probe corpus.
 - Callable frames, static storage, argument modes, and copy-back scheduling.
+- A declaration environment with forward resolution, inferred-net events, and
+  duplicate/conflict diagnostics.

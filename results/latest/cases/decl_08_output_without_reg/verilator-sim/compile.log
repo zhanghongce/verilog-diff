@@ -1,0 +1,11 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module output_without_reg_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_08_output_without_reg/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_08_output_without_reg/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_08_output_without_reg/sources/dut.v
+
+--- stdout ---
+--- stderr ---
+%Error-PROCASSWIRE: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_08_output_without_reg/sources/dut.v:6:5: Procedural assignment to wire, perhaps intended var (IEEE 1800-2017 6.5): 'y'
+                                                                                                                     : ... In instance output_without_reg_dut
+    6 |     y = a;
+      |     ^
+%Error: Exiting due to 1 error(s)
+        ... See the manual and https://verilator.org for more assistance.
+--- result: exit=1 timeout=False elapsed=0.025s ---

@@ -100,8 +100,8 @@ Eval result: \unary_negated_8 = 64'111111111111111111111111111111111111111111111
 Eval result: \unsigned_8 = 64'0000000000000000000000000000000000000000000000000000000011111111.
 Eval result: \unsized_based = 64'1111111111111111111111111111111111111111111111111111111111111111.
 
-End of script. Logfile hash: 9ebc4cad1a, CPU: user 0.00s system 0.00s, MEM: 17.74 MB peak
+End of script. Logfile hash: 9ebc4cad1a, CPU: user 0.00s system 0.00s, MEM: 17.50 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 40% 3x opt_expr (0 sec), 14% 1x opt_clean (0 sec), ...
+Time spent: 38% 3x opt_expr (0 sec), 13% 2x read_verilog (0 sec), ...
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.006s ---

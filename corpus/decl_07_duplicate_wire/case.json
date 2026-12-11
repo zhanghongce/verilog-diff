@@ -1,0 +1,32 @@
+{
+  "id": "decl_07_duplicate_wire",
+  "title": "Duplicate internal wire declaration",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "duplicate_wire_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "duplicate_wire_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "duplicate", "set": {}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "duplicate_wire_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "duplicate", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Are duplicate declarations of the same internal wire accepted or rejected?",
+  "repeat": 1,
+  "timeout": 90
+}

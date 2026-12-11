@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_03_use_before_wire_decl/verilator-sim/build/sim
+
+--- stdout ---
+OBS before y=a5
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

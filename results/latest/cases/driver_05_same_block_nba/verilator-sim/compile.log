@@ -11,4 +11,4 @@ ranlib Vsame_block_nba_dut__ALL.a
 g++    sim_main.o verilated.o Vsame_block_nba_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_05_same_block_nba/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.325s ---
+--- result: exit=0 timeout=False elapsed=1.278s ---

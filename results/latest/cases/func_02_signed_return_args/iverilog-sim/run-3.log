@@ -5,4 +5,4 @@ OBS signedness unsigned_arg_return=0088
 OBS signedness signed_arg_return=ff88
 OBS signedness signed_narrow_arg_return=fff8
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

@@ -7,7 +7,7 @@ Language target: IEEE 1364-2005 plus selected IEEE 1800-2012 probes
 ## Executive summary
 
 The three tools cannot be treated as interchangeable implementations of one
-semantic function. Across 72 executable probes, the study found differences in
+semantic function. Across 86 executable probes, the study found differences in
 front-end acceptance, value representation, initial state, expression edge
 cases, event scheduling, net resolution, and synthesis interpretation.
 
@@ -29,6 +29,8 @@ consistent, while assignments from separate processes and multiple continuous
 drivers remain highly tool-specific.
 The callable extension found differences in static-local lifetime, recursion,
 task output copy behavior, timing, and actual-argument evaluation order.
+The declaration extension found different implicit-net and duplicate-
+declaration policies.
 These are not all specification violations. Several reflect explicit tool
 design choices, especially Verilator's synthesis-oriented two-state and
 delay-free execution model.
@@ -71,6 +73,7 @@ outcome rather than hidden as a harness failure.
 | Category | Probes |
 |---|---:|
 | Front end | 5 |
+| Declarations | 14 |
 | Values | 6 |
 | Expressions | 4 |
 | Procedural assignment | 2 |
@@ -83,7 +86,7 @@ outcome rather than hidden as a harness failure.
 | Arithmetic | 12 |
 | Multiple assignment and drivers | 9 |
 | Tasks | 9 |
-| Total | 72 |
+| Total | 86 |
 
 ## Key findings
 
@@ -293,6 +296,47 @@ See:
 - [F-TASK-07](findings/tasks/F-TASK-07-argument-order.md)
 - [F-TASK-08](findings/tasks/F-TASK-08-synth-task.md)
 
+### Declaration order and implicit inference
+
+Ordinary explicit module-item order is flexible in the tested cases. All three
+tools accepted:
+
+- A wire referenced by an assignment before its declaration.
+- A reg referenced by an `always` block before its declaration.
+- A function called before its definition.
+- A task called before its definition.
+
+Implicit inference is much less consistent:
+
+| Case | Icarus | Verilator | Yosys |
+|---|---|---|---|
+| Basic undeclared continuous-assignment net | Scalar 0/1 | Scalar 0/1 | Scalar 0/1 |
+| Implicit net with `default_nettype none` | Rejected | Rejected | Accepted, scalar |
+| 8-bit module output connected to undeclared net | 1 bit, result `01` | 1 bit, result `01` | Eval missing value |
+| Undeclared procedural assignment target | Rejected | Rejected | Inferred scalar net |
+| Procedural assignment to output declared without `reg` | Rejected | Rejected | Accepted |
+
+Declaration reuse and placement also differ:
+
+| Case | Icarus | Verilator | Yosys |
+|---|---|---|---|
+| Duplicate identical wire declarations | Rejected | Accepted | Accepted |
+| Same identifier as wire and reg | Rejected | Rejected | Accepted |
+| Non-ANSI port declarations after procedural body | Rejected | Accepted | Accepted |
+| Local declaration after first block statement | Rejected | Rejected | Rejected |
+
+The basic implicit net is always one bit, not the 8-bit width of the signal
+being assigned. `A5` therefore truncates to `01`.
+
+See:
+
+- [F-DECL-01](findings/declarations/F-DECL-01-implicit-scalar.md)
+- [F-DECL-02](findings/declarations/F-DECL-02-default-nettype-none.md)
+- [F-DECL-03](findings/declarations/F-DECL-03-forward-declarations.md)
+- [F-DECL-04](findings/declarations/F-DECL-04-implicit-port-width.md)
+- [F-DECL-05](findings/declarations/F-DECL-05-procedural-inference.md)
+- [F-DECL-06](findings/declarations/F-DECL-06-conflicts-and-blocks.md)
+
 ### Incomplete logic retains state and infers hardware
 
 Icarus retained prior values with X startup. Verilator retained prior values
@@ -346,18 +390,23 @@ The Lean scaffold currently distinguishes:
 | Actual-argument order | Left-to-right | Right-to-left | Not established |
 | Recursive automatic callable | Supported | Unsupported | Probe crashed |
 | Nonblocking task output copy | Before update | Immediate update | Not established |
+| Implicit net under `default_nettype none` | Rejected | Rejected | Accepted scalar |
+| Undeclared procedural lvalue | Rejected | Rejected | Inferred scalar |
+| Duplicate identical wire declaration | Rejected | Accepted | Accepted |
+| Same name as wire and reg | Rejected | Rejected | Accepted |
 
 These are observed profile points, not exhaustive claims about every construct
 or release.
 
 ## Lean handoff
 
-`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves twelve
+`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves fifteen
 representative profile inequalities: division by zero, out-of-range selection,
 delay, initial storage, conflicting drivers, unsized based extension, and
 unsigned unary-minus power context, plus tri-state and cross-process NBA
 resolution, callable-local lifetime, actual-argument order, and nonblocking
-task-output copy behavior.
+task-output copy behavior, implicit-net policy, duplicate declarations, and
+procedural lvalue inference.
 
 The immediate modelling requirements are:
 
@@ -372,6 +421,8 @@ The immediate modelling requirements are:
    storage.
 8. Model actual-argument evaluation and task copy-back as effects with explicit
    ordering.
+9. Build a declaration environment before resolving module-item bodies, while
+   retaining profile-specific implicit-net and duplicate-declaration checks.
 
 See [lean-semantics.md](lean-semantics.md).
 

@@ -1,0 +1,9 @@
+$ verilator --cc --exe --build -Wno-fatal -O1 --language 1364-2005 --top-module no_implicit_dut --Mdir /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_02_default_nettype_none/verilator-sim/build -o sim /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_02_default_nettype_none/verilator-sim/sim_main.cpp /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_02_default_nettype_none/sources/dut.v
+
+--- stdout ---
+--- stderr ---
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_02_default_nettype_none/sources/dut.v:6:14: Signal definition not found, and implicit disabled with `default_nettype: 'implicit_signal'
+    6 |   assign y = implicit_signal;
+      |              ^~~~~~~~~~~~~~~
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.026s ---

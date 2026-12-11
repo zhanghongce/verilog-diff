@@ -158,7 +158,7 @@ Eval result: \y = 1'0.
 Eval result: \y = 1'1.
 
 Warnings: 2 unique messages, 2 total
-End of script. Logfile hash: a65f21c8d5, CPU: user 0.00s system 0.00s, MEM: 17.86 MB peak
+End of script. Logfile hash: a65f21c8d5, CPU: user 0.01s system 0.00s, MEM: 18.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 38% 4x opt_expr (0 sec), 13% 2x opt_clean (0 sec), ...
 --- stderr ---

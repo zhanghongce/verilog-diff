@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_02_default_nettype_none/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_02_default_nettype_none/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_02_default_nettype_none/sources/dut.v:2:8: Filename 'dut' does not match MODULE name: 'no_implicit_dut'
+    2 | module no_implicit_dut(
+      |        ^~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_02_default_nettype_none/sources/dut.v:6:14: Signal definition not found, and implicit disabled with `default_nettype: 'implicit_signal'
+    6 |   assign y = implicit_signal;
+      |              ^~~~~~~~~~~~~~~
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.026s ---

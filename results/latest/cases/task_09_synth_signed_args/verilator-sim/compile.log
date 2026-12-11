@@ -20,4 +20,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                   : ... In instance synth_task_dut
    18 |       result = value;
       |              ^
---- result: exit=0 timeout=False elapsed=1.317s ---
+--- result: exit=0 timeout=False elapsed=1.283s ---

@@ -8,4 +8,4 @@ OBS a_zero y_chain=ff
 OBS a_zero y_final=5a
 OBS a_zero y_partial=00
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

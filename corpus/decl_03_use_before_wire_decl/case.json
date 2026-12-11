@@ -1,0 +1,32 @@
+{
+  "id": "decl_03_use_before_wire_decl",
+  "title": "Use wire before its explicit declaration",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "use_before_wire_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "use_before_wire_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "before", "set": {"a": 165}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "use_before_wire_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "before", "set": {"a": 165}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "May a continuous assignment reference a wire that is explicitly declared later in the module?",
+  "repeat": 3,
+  "timeout": 90
+}

@@ -147,8 +147,8 @@ Optimizing module same_block_nba_dut.
 7. Executing RTLIL backend.
 Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_05_same_block_nba/yosys-synth/build/design.rtlil
 
-End of script. Logfile hash: 0599a80d4c, CPU: user 0.00s system 0.00s, MEM: 17.99 MB peak
+End of script. Logfile hash: 0599a80d4c, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 39% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
+Time spent: 38% 4x opt_expr (0 sec), 14% 2x opt_clean (0 sec), ...
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.007s ---

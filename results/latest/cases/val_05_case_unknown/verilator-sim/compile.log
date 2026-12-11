@@ -15,4 +15,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
    17 |     casex (value)
       |     ^~~~~
                 ... Use "/* verilator lint_off CASEX */" and lint_on around source to disable this message.
---- result: exit=0 timeout=False elapsed=1.549s ---
+--- result: exit=0 timeout=False elapsed=1.469s ---

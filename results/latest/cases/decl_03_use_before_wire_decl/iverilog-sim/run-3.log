@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_03_use_before_wire_decl/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS before_wire y=a5
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

@@ -10,4 +10,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
    11 |         factorial = value * factorial(value - 1);
       |                             ^~~~~~~~~
 %Error: Exiting due to 1 error(s)
---- result: exit=1 timeout=False elapsed=0.027s ---
+--- result: exit=1 timeout=False elapsed=0.026s ---

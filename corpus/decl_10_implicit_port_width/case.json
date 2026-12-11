@@ -1,0 +1,32 @@
+{
+  "id": "decl_10_implicit_port_width",
+  "title": "Implicit net width in a module output connection",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "implicit_port_top",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "implicit_port_top",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "implicit_port", "set": {}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "implicit_port_top",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "implicit_port", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Is an implicit net connected to an 8-bit module output inferred as one bit or eight bits?",
+  "repeat": 3,
+  "timeout": 90
+}

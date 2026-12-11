@@ -1,0 +1,32 @@
+{
+  "id": "decl_12_conflicting_wire_reg",
+  "title": "Conflicting wire and reg declarations",
+  "category": "declarations",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "wire_reg_conflict_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "wire_reg_conflict_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "conflict", "set": {}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "wire_reg_conflict_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "conflict", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Is the same identifier rejected when declared as both wire and reg?",
+  "repeat": 1,
+  "timeout": 90
+}

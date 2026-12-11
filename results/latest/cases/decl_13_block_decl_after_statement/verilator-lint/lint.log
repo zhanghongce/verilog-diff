@@ -1,0 +1,9 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_13_block_decl_after_statement/sources/dut.v:7:15: syntax error, unexpected IDENTIFIER, expecting "'{"
+    7 |     reg [7:0] temporary;
+      |               ^~~~~~~~~
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.025s ---

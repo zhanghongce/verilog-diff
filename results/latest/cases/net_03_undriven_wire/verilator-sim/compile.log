@@ -16,4 +16,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
     5 |     #0 $display("OBS undriven y=%b", y);
       |      ^
                   ... Use "/* verilator lint_off STMTDLY */" and lint_on around source to disable this message.
---- result: exit=0 timeout=False elapsed=1.54s ---
+--- result: exit=0 timeout=False elapsed=1.482s ---

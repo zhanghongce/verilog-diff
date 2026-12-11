@@ -1,0 +1,5 @@
+$ iverilog -g2005 -s tb -o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_01_implicit_net_basic/iverilog-sim/build/sim.vvp /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_01_implicit_net_basic/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

@@ -86,4 +86,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:4:13:      Example path: tb.u_a
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/dut.v:17:23:      Example path: ASSIGNW
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_06_division_edges/sources/tb.v:10:15:      Example path: tb.unsigned_div
---- result: exit=0 timeout=False elapsed=0.028s ---
+--- result: exit=0 timeout=False elapsed=0.027s ---

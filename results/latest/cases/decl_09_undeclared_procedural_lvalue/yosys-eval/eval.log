@@ -1,0 +1,135 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v
+hierarchy -check -top procedural_inference_dut
+proc
+opt
+eval -set a 8'"'"'ha5 procedural_inference_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v
+hierarchy -check -top procedural_inference_dut
+proc
+opt
+eval -set a 8'ha5 procedural_inference_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v
+Parsing Verilog input from `/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v' to AST representation.
+Generating RTLIL representation for module `\procedural_inference_dut'.
+Warning: wire '\hidden_variable' is assigned in a block at /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:6.5-6.24.
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:6: Warning: Identifier `\hidden_variable' is implicitly declared.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \procedural_inference_dut
+
+2.2. Analyzing design hierarchy..
+Top module:  \procedural_inference_dut
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\procedural_inference_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:5$1'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\procedural_inference_dut.\y' from process `\procedural_inference_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:5$1'.
+No latch inferred for signal `\procedural_inference_dut.\hidden_variable' from process `\procedural_inference_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:5$1'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `procedural_inference_dut.$proc$/mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:5$1'.
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module procedural_inference_dut.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module procedural_inference_dut.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\procedural_inference_dut'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \procedural_inference_dut..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \procedural_inference_dut.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\procedural_inference_dut'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \procedural_inference_dut..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module procedural_inference_dut.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \procedural_inference_dut..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \procedural_inference_dut.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\procedural_inference_dut'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \procedural_inference_dut..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module procedural_inference_dut.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing EVAL pass (evaluate the circuit given an input).
+Eval result: \y = 8'00000001.
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 5208dc0cf5, CPU: user 0.00s system 0.00s, MEM: 17.88 MB peak
+Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
+Time spent: 41% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.007s ---

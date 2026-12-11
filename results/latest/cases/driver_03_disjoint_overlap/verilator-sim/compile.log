@@ -11,4 +11,4 @@ ranlib Vslice_driver_dut__ALL.a
 g++    sim_main.o verilated.o Vslice_driver_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_03_disjoint_overlap/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.345s ---
+--- result: exit=0 timeout=False elapsed=1.271s ---

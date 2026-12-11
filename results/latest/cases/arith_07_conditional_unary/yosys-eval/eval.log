@@ -138,8 +138,8 @@ Eval result: \unary_context = 16'1111111110000000.
 Eval result: \unary_self = 16'0000000010000000.
 Eval result: \unary_signed_context = 16'0000000010000000.
 
-End of script. Logfile hash: 5573a7a8e8, CPU: user 0.00s system 0.00s, MEM: 17.74 MB peak
+End of script. Logfile hash: 5573a7a8e8, CPU: user 0.01s system 0.00s, MEM: 18.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 36% 4x opt_expr (0 sec), 17% 2x opt_clean (0 sec), ...
+Time spent: 37% 4x opt_expr (0 sec), 16% 2x opt_clean (0 sec), ...
 --- stderr ---
 --- result: exit=0 timeout=False elapsed=0.008s ---

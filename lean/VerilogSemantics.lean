@@ -125,6 +125,17 @@ inductive TaskNbaOutputBehavior where
   | immediateUpdate
 deriving Repr, DecidableEq
 
+inductive ImplicitNetPolicy where
+  | allowScalar
+  | reject
+  | allowEvenWhenDisabled
+deriving Repr, DecidableEq
+
+inductive UndeclaredProceduralPolicy where
+  | reject
+  | inferScalarNet
+deriving Repr, DecidableEq
+
 /--
 A tool profile makes semantic choices explicit. `none` means that this study
 did not establish a native runtime interpretation for that axis.
@@ -146,6 +157,11 @@ structure ToolProfile where
   actualArgumentOrder : Option ActualArgumentOrder
   taskNbaOutput : Option TaskNbaOutputBehavior
   allowsZeroArgumentFunctions : Bool
+  implicitNetPolicy : ImplicitNetPolicy
+  undeclaredProcedural : UndeclaredProceduralPolicy
+  allowsDuplicateWireDeclarations : Bool
+  allowsConflictingWireRegDeclarations : Bool
+  allowsLateNonAnsiPortDeclarations : Bool
   supportsSimulation : Bool
 deriving Repr, DecidableEq
 
@@ -166,6 +182,11 @@ def icarusVerilog11 : ToolProfile where
   actualArgumentOrder := some .leftToRight
   taskNbaOutput := some .copyBeforeUpdate
   allowsZeroArgumentFunctions := false
+  implicitNetPolicy := .allowScalar
+  undeclaredProcedural := .reject
+  allowsDuplicateWireDeclarations := false
+  allowsConflictingWireRegDeclarations := false
+  allowsLateNonAnsiPortDeclarations := false
   supportsSimulation := true
 
 def verilator4038 : ToolProfile where
@@ -185,6 +206,11 @@ def verilator4038 : ToolProfile where
   actualArgumentOrder := some .rightToLeft
   taskNbaOutput := some .immediateUpdate
   allowsZeroArgumentFunctions := true
+  implicitNetPolicy := .allowScalar
+  undeclaredProcedural := .reject
+  allowsDuplicateWireDeclarations := true
+  allowsConflictingWireRegDeclarations := false
+  allowsLateNonAnsiPortDeclarations := true
   supportsSimulation := true
 
 def yosys051 : ToolProfile where
@@ -204,6 +230,11 @@ def yosys051 : ToolProfile where
   actualArgumentOrder := none
   taskNbaOutput := none
   allowsZeroArgumentFunctions := true
+  implicitNetPolicy := .allowEvenWhenDisabled
+  undeclaredProcedural := .inferScalarNet
+  allowsDuplicateWireDeclarations := true
+  allowsConflictingWireRegDeclarations := true
+  allowsLateNonAnsiPortDeclarations := true
   supportsSimulation := false
 
 def selectBit (profile : ToolProfile) (word : Word) (index : Nat) : Option LogicVal :=
@@ -287,6 +318,19 @@ def taskNbaOutputValue (profile : ToolProfile) : Option Nat :=
     | .copyBeforeUpdate => 0x100
     | .immediateUpdate => 0x06
 
+/-- Whether an implicit net survives an explicit `default_nettype none`. -/
+def acceptsImplicitNetWhenDisabled (profile : ToolProfile) : Bool :=
+  match profile.implicitNetPolicy with
+  | .allowScalar => false
+  | .reject => false
+  | .allowEvenWhenDisabled => true
+
+/-- Whether an undeclared procedural assignment target is inferred as a scalar net. -/
+def infersProceduralLvalue (profile : ToolProfile) : Bool :=
+  match profile.undeclaredProcedural with
+  | .reject => false
+  | .inferScalarNet => true
+
 def ten8 : Word :=
   { width := 8, bits := [.zero, .one, .zero, .one, .zero, .zero, .zero, .zero] }
 
@@ -365,6 +409,23 @@ theorem taskNbaOutputDiverges :
       taskNbaOutputValue verilator4038 := by
   decide
 
+/-- Icarus rejects implicit nets under default_nettype none; Yosys accepts them. -/
+theorem defaultNettypeNoneDiverges :
+    acceptsImplicitNetWhenDisabled icarusVerilog11 ≠
+      acceptsImplicitNetWhenDisabled yosys051 := by
+  decide
+
+/-- Only Verilator accepts duplicate identical wire declarations in the probe set. -/
+theorem duplicateWireDeclarationDiverges :
+    icarusVerilog11.allowsDuplicateWireDeclarations ≠
+      verilator4038.allowsDuplicateWireDeclarations := by
+  decide
+
+/-- Icarus rejects an undeclared procedural lvalue while Yosys infers a scalar net. -/
+theorem proceduralLvalueInferenceDiverges :
+    infersProceduralLvalue icarusVerilog11 ≠ infersProceduralLvalue yosys051 := by
+  decide
+
 structure DifferentialExample where
   caseId : String
   profiles : List String
@@ -428,6 +489,20 @@ def baselineExamples : List DifferentialExample :=
       profiles := ["iverilog-11.0", "verilator-4.038"]
       observations :=
         [("iverilog-11.0", "01,02"), ("verilator-4.038", "02,01")]
+    },
+    {
+      caseId := "decl_02_default_nettype_none"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "rejected"), ("verilator-4.038", "rejected"),
+          ("yosys-0.51+46", "01")]
+    },
+    {
+      caseId := "decl_09_undeclared_procedural_lvalue"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "rejected"), ("verilator-4.038", "rejected"),
+          ("yosys-0.51+46", "01")]
     }
   ]
 

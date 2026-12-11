@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_04_use_before_reg_decl/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_04_use_before_reg_decl/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_04_use_before_reg_decl/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'use_before_reg_dut'
+    1 | module use_before_reg_dut(
+      |        ^~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_04_use_before_reg_decl/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                   : ... In instance tb
+    9 |     #0 $display("OBS before_reg y=%h", y);
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.026s ---

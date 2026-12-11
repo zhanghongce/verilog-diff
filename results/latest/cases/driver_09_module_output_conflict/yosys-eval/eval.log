@@ -141,7 +141,7 @@ Optimizing module one_output_dut.
 5. Executing EVAL pass (evaluate the circuit given an input).
 Eval result: \y = 1'0.
 
-End of script. Logfile hash: 46529e688b, CPU: user 0.01s system 0.00s, MEM: 18.11 MB peak
+End of script. Logfile hash: 46529e688b, CPU: user 0.00s system 0.00s, MEM: 18.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 43% 4x opt_expr (0 sec), 18% 3x opt_merge (0 sec), ...
 --- stderr ---

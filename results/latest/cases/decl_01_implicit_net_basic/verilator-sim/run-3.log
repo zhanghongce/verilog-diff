@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/decl_01_implicit_net_basic/verilator-sim/build/sim
+
+--- stdout ---
+OBS implicit y=01
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

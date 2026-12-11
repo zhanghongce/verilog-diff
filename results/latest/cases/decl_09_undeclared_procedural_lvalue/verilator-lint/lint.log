@@ -1,0 +1,13 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'procedural_inference_dut'
+    1 | module procedural_inference_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/decl_09_undeclared_procedural_lvalue/sources/dut.v:6:5: Can't find definition of variable: 'hidden_variable'
+    6 |     hidden_variable = a;
+      |     ^~~~~~~~~~~~~~~
+%Error: Exiting due to 1 error(s)
+--- result: exit=1 timeout=False elapsed=0.025s ---
