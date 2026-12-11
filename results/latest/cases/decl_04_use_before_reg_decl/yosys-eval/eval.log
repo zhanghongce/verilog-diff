@@ -127,8 +127,8 @@ Optimizing module use_before_reg_dut.
 5. Executing EVAL pass (evaluate the circuit given an input).
 Eval result: \y = 8'10100110.
 
-End of script. Logfile hash: 8aec8729d8, CPU: user 0.00s system 0.00s, MEM: 17.75 MB peak
+End of script. Logfile hash: 8aec8729d8, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 41% 4x opt_expr (0 sec), 16% 2x opt_clean (0 sec), ...
+Time spent: 40% 4x opt_expr (0 sec), 16% 2x opt_clean (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.007s ---
+--- result: exit=0 timeout=False elapsed=0.006s ---

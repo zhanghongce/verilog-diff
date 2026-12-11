@@ -1,0 +1,18 @@
+$ yosys -Q -p 'read_verilog -sv /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_12_do_while_2012/sources/dut.v
+hierarchy -check -top do_while_dut
+proc
+opt
+eval -set a 8'"'"'h96 do_while_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog -sv /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_12_do_while_2012/sources/dut.v
+hierarchy -check -top do_while_dut
+proc
+opt
+eval -set a 8'h96 do_while_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_12_do_while_2012/sources/dut.v
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_12_do_while_2012/sources/dut.v:10: ERROR: syntax error, unexpected TOK_BEGIN
+--- result: exit=1 timeout=False elapsed=0.003s ---

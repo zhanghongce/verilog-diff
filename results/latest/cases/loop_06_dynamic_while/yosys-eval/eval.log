@@ -1,0 +1,18 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_06_dynamic_while/sources/dut.v
+hierarchy -check -top dynamic_while_dut
+proc
+opt
+eval -set a 8'"'"'h96 -set count 4'"'"'h5 dynamic_while_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_06_dynamic_while/sources/dut.v
+hierarchy -check -top dynamic_while_dut
+proc
+opt
+eval -set a 8'h96 -set count 4'h5 dynamic_while_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_06_dynamic_while/sources/dut.v
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_06_dynamic_while/sources/dut.v:0: ERROR: While loops are only allowed in constant functions!
+--- result: exit=1 timeout=False elapsed=0.004s ---

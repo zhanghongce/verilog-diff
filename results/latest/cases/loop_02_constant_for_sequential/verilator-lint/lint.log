@@ -1,0 +1,17 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_02_constant_for_sequential/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_02_constant_for_sequential/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_02_constant_for_sequential/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'constant_for_seq_dut'
+    1 | module constant_for_seq_dut(
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_02_constant_for_sequential/sources/tb.v:11:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                        : ... In instance tb
+   11 |     #1 clk = 1'b1;
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_02_constant_for_sequential/sources/tb.v:12:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                        : ... In instance tb
+   12 |     #1 $display("OBS constant_for_seq q=%h", q);
+      |      ^
+--- result: exit=0 timeout=False elapsed=0.027s ---

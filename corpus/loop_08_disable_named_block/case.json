@@ -1,0 +1,32 @@
+{
+  "id": "loop_08_disable_named_block",
+  "title": "Loop exit using disable of a named block",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "disable_loop_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "disable_loop_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "disable", "set": {"a": 150}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "disable_loop_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "disable", "set": {"a": 150}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does a Verilog-2005 disable of a named block terminate the loop consistently across tools?",
+  "repeat": 3,
+  "timeout": 90
+}

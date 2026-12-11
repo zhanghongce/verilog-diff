@@ -16,4 +16,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
    14 |     $display("OBS logical_not=%b", !v);
       |                                    ^
                 ... Use "/* verilator lint_off WIDTH */" and lint_on around source to disable this message.
---- result: exit=0 timeout=False elapsed=1.476s ---
+--- result: exit=0 timeout=False elapsed=1.471s ---

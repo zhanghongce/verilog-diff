@@ -126,7 +126,7 @@ Optimizing module output_without_reg_dut.
 Eval result: \y = 8'10100101.
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: 53a8e320b0, CPU: user 0.00s system 0.00s, MEM: 17.88 MB peak
+End of script. Logfile hash: 53a8e320b0, CPU: user 0.00s system 0.00s, MEM: 18.00 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 42% 4x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
 --- stderr ---

@@ -1,0 +1,32 @@
+{
+  "id": "loop_06_dynamic_while",
+  "title": "Runtime-bounded while loop in combinational logic",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "dynamic_while_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "dynamic_while_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "dynamic", "set": {"a": 150, "count": 5}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "dynamic_while_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8, "count": 4},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "dynamic", "set": {"a": 150, "count": 5}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Can simulation execute a while loop bounded by a runtime input while Yosys rejects the dynamic loop?",
+  "repeat": 3,
+  "timeout": 90
+}

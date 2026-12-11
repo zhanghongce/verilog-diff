@@ -1,0 +1,19 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_14_nonblocking_combinational/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_14_nonblocking_combinational/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_14_nonblocking_combinational/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'loop_nba_dut'
+    1 | module loop_nba_dut(
+      |        ^~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_14_nonblocking_combinational/sources/tb.v:9:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                                         : ... In instance tb
+    9 |     #1 $display("OBS loop_nba y=%h", y);
+      |      ^
+%Warning-COMBDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_14_nonblocking_combinational/sources/dut.v:10:12: Delayed assignments (<=) in non-clocked (non flop or latch) block
+                                                                                                                            : ... Suggest blocking assignments (=)
+   10 |       y[i] <= a[7-i];
+      |            ^~
+                  *** See the manual before disabling this,
+                  else you may end up with different sim results.
+--- result: exit=0 timeout=False elapsed=0.026s ---

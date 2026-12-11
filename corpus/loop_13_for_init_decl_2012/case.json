@@ -1,0 +1,32 @@
+{
+  "id": "loop_13_for_init_decl_2012",
+  "title": "Loop-local integer declared in for initializer",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1800-2012",
+  "top": "tb",
+  "yosys_top": "for_init_decl_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "for_init_decl_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "for_decl", "set": {"a": 150}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "for_init_decl_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "for_decl", "set": {"a": 150}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Does a for-loop-local integer declaration have consistent scope and synthesis behavior?",
+  "repeat": 3,
+  "timeout": 90
+}

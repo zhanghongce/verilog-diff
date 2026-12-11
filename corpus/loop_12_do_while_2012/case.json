@@ -1,0 +1,32 @@
+{
+  "id": "loop_12_do_while_2012",
+  "title": "SystemVerilog do-while loop",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1800-2012",
+  "top": "tb",
+  "yosys_top": "do_while_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "do_while_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "do_while", "set": {"a": 150}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "do_while_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "do_while", "set": {"a": 150}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Is do-while accepted and synthesized consistently in SystemVerilog-2012 mode?",
+  "repeat": 3,
+  "timeout": 90
+}

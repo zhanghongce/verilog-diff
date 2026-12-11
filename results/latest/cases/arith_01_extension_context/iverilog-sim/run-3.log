@@ -10,4 +10,4 @@ OBS extension from_zeropad=0001
 OBS extension signed_add_context=ff81
 OBS extension mixed_add_context=0081
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

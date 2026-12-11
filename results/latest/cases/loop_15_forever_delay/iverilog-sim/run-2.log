@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_15_forever_delay/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS forever_delay q=1
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

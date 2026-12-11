@@ -1,0 +1,15 @@
+{
+  "id": "loop_10_break_continue_1364",
+  "title": "break and continue under Verilog-2005 mode",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "break_continue_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "profiles": ["iverilog-sim", "verilator-lint", "yosys-read"],
+  "question": "Are SystemVerilog break and continue loop controls rejected in explicit IEEE 1364-2005 mode?",
+  "repeat": 1,
+  "timeout": 90
+}

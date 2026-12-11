@@ -1,0 +1,23 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'forever_delay_dut'
+    1 | module forever_delay_dut(output reg q);
+      |        ^~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/dut.v:7:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                              : ... In instance tb.u_dut
+    7 |     #5 q = ~q;
+      |      ^
+%Warning-STMTDLY: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/tb.v:7:6: Unsupported: Ignoring delay on this delayed statement.
+                                                                                                             : ... In instance tb
+    7 |     #7 $display("OBS forever_delay q=%b", q);
+      |      ^
+%Warning-UNOPTFLAT: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/tb.v:2:8: Signal unoptimizable: Feedback to clock or circular logic: 'tb.q'
+    2 |   wire q;
+      |        ^
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/tb.v:2:8:      Example path: tb.q
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/dut.v:6:3:      Example path: ALWAYS
+                    /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/tb.v:2:8:      Example path: tb.q
+--- result: exit=0 timeout=False elapsed=0.026s ---

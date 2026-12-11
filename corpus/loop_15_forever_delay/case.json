@@ -1,0 +1,24 @@
+{
+  "id": "loop_15_forever_delay",
+  "title": "Timed forever loop in an always block",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "forever_delay_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "yosys_eval": {
+    "top": "forever_delay_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {},
+    "outputs": ["q"],
+    "stimulus": [
+      {"label": "forever", "set": {}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "yosys-synth", "yosys-eval"],
+  "question": "Is a timed forever loop simulated by Icarus, accepted by Verilator lint, and rejected by Yosys synthesis?",
+  "repeat": 3,
+  "timeout": 90
+}

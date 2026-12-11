@@ -11,4 +11,4 @@ ranlib Vmultiply_dut__ALL.a
 g++    sim_main.o verilated.o Vmultiply_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/arith_05_multiplication/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.272s ---
+--- result: exit=0 timeout=False elapsed=1.288s ---

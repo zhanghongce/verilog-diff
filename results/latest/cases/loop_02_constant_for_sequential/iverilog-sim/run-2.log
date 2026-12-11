@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_02_constant_for_sequential/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS constant_for_seq q=96
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

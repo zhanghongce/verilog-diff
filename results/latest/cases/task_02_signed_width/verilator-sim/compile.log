@@ -28,4 +28,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                            : ... In instance tb
    25 |     signed_argument(source, signed_result);
       |     ^~~~~~~~~~~~~~~
---- result: exit=0 timeout=False elapsed=1.471s ---
+--- result: exit=0 timeout=False elapsed=1.466s ---

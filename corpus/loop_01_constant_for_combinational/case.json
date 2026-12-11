@@ -1,0 +1,32 @@
+{
+  "id": "loop_01_constant_for_combinational",
+  "title": "Constant-bound for loop in combinational logic",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "constant_for_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "constant_for_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "reverse", "set": {"a": 150}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "constant_for_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "reverse", "set": {"a": 150}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "Do all tools unroll an eight-iteration constant for loop with the same combinational result?",
+  "repeat": 3,
+  "timeout": 90
+}

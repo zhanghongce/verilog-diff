@@ -8,4 +8,4 @@ OBS automatic_task call1=01
 OBS automatic_task call2=01
 - /mnt/old_opt/bob_extra/verilog_language_model/corpus/task_05_static_automatic/sources/tb.v:41: Verilog $finish
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.001s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

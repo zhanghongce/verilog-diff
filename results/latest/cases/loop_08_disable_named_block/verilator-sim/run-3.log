@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_08_disable_named_block/verilator-sim/build/sim
+
+--- stdout ---
+OBS disable y=09
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

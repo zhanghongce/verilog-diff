@@ -1,0 +1,18 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_08_disable_named_block/sources/dut.v
+hierarchy -check -top disable_loop_dut
+proc
+opt
+eval -set a 8'"'"'h96 disable_loop_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_08_disable_named_block/sources/dut.v
+hierarchy -check -top disable_loop_dut
+proc
+opt
+eval -set a 8'h96 disable_loop_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_08_disable_named_block/sources/dut.v
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_08_disable_named_block/sources/dut.v:11: ERROR: syntax error, unexpected TOK_ID
+--- result: exit=1 timeout=False elapsed=0.003s ---

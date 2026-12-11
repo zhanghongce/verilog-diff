@@ -5,4 +5,4 @@ OBS unsigned_divide=xx
 OBS unsigned_modulo=xx
 OBS signed_divide=xx
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.003s ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

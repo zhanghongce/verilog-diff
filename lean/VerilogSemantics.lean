@@ -136,6 +136,12 @@ inductive UndeclaredProceduralPolicy where
   | inferScalarNet
 deriving Repr, DecidableEq
 
+inductive TimedForeverBehavior where
+  | togglesWithTime
+  | delayErasedInLint
+  | acceptedUnconnectedOutput
+deriving Repr, DecidableEq
+
 /--
 A tool profile makes semantic choices explicit. `none` means that this study
 did not establish a native runtime interpretation for that axis.
@@ -162,6 +168,12 @@ structure ToolProfile where
   allowsDuplicateWireDeclarations : Bool
   allowsConflictingWireRegDeclarations : Bool
   allowsLateNonAnsiPortDeclarations : Bool
+  supportsDynamicLoopBounds : Bool
+  supportsWhileInAlways : Bool
+  supportsNamedDisableLoopExit : Bool
+  supportsBreakContinue : Bool
+  supportsDoWhile : Bool
+  timedForever : Option TimedForeverBehavior
   supportsSimulation : Bool
 deriving Repr, DecidableEq
 
@@ -187,6 +199,12 @@ def icarusVerilog11 : ToolProfile where
   allowsDuplicateWireDeclarations := false
   allowsConflictingWireRegDeclarations := false
   allowsLateNonAnsiPortDeclarations := false
+  supportsDynamicLoopBounds := true
+  supportsWhileInAlways := true
+  supportsNamedDisableLoopExit := true
+  supportsBreakContinue := false
+  supportsDoWhile := true
+  timedForever := some .togglesWithTime
   supportsSimulation := true
 
 def verilator4038 : ToolProfile where
@@ -211,6 +229,12 @@ def verilator4038 : ToolProfile where
   allowsDuplicateWireDeclarations := true
   allowsConflictingWireRegDeclarations := false
   allowsLateNonAnsiPortDeclarations := true
+  supportsDynamicLoopBounds := true
+  supportsWhileInAlways := true
+  supportsNamedDisableLoopExit := true
+  supportsBreakContinue := true
+  supportsDoWhile := true
+  timedForever := some .delayErasedInLint
   supportsSimulation := true
 
 def yosys051 : ToolProfile where
@@ -235,6 +259,12 @@ def yosys051 : ToolProfile where
   allowsDuplicateWireDeclarations := true
   allowsConflictingWireRegDeclarations := true
   allowsLateNonAnsiPortDeclarations := true
+  supportsDynamicLoopBounds := false
+  supportsWhileInAlways := false
+  supportsNamedDisableLoopExit := false
+  supportsBreakContinue := false
+  supportsDoWhile := false
+  timedForever := some .acceptedUnconnectedOutput
   supportsSimulation := false
 
 def selectBit (profile : ToolProfile) (word : Word) (index : Nat) : Option LogicVal :=
@@ -331,6 +361,14 @@ def infersProceduralLvalue (profile : ToolProfile) : Bool :=
   | .reject => false
   | .inferScalarNet => true
 
+/-- Encoded timed-forever observation: 0 = toggle, 1 = lint-only, 2 = unconnected. -/
+def timedForeverCode (profile : ToolProfile) : Option Nat :=
+  profile.timedForever.map fun behavior =>
+    match behavior with
+    | .togglesWithTime => 0
+    | .delayErasedInLint => 1
+    | .acceptedUnconnectedOutput => 2
+
 def ten8 : Word :=
   { width := 8, bits := [.zero, .one, .zero, .one, .zero, .zero, .zero, .zero] }
 
@@ -426,6 +464,29 @@ theorem proceduralLvalueInferenceDiverges :
     infersProceduralLvalue icarusVerilog11 ≠ infersProceduralLvalue yosys051 := by
   decide
 
+/-- Dynamic loop bounds run in Icarus and are rejected by the Yosys synthesis profile. -/
+theorem dynamicLoopSupportDiverges :
+    icarusVerilog11.supportsDynamicLoopBounds ≠
+      yosys051.supportsDynamicLoopBounds := by
+  decide
+
+/-- Named-block disable runs in simulation but is unsupported by Yosys. -/
+theorem namedDisableLoopExitDiverges :
+    icarusVerilog11.supportsNamedDisableLoopExit ≠
+      yosys051.supportsNamedDisableLoopExit := by
+  decide
+
+/-- Verilator accepts break/continue while the tested Icarus and Yosys profiles do not. -/
+theorem breakContinueSupportDiverges :
+    verilator4038.supportsBreakContinue ≠
+      yosys051.supportsBreakContinue := by
+  decide
+
+/-- Yosys accepts the timed forever loop syntactically but leaves the output unconnected. -/
+theorem timedForeverDiverges :
+    timedForeverCode icarusVerilog11 ≠ timedForeverCode yosys051 := by
+  decide
+
 structure DifferentialExample where
   caseId : String
   profiles : List String
@@ -503,6 +564,20 @@ def baselineExamples : List DifferentialExample :=
       observations :=
         [("iverilog-11.0", "rejected"), ("verilator-4.038", "rejected"),
           ("yosys-0.51+46", "01")]
+    },
+    {
+      caseId := "loop_05_dynamic_for"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "09"), ("verilator-4.038", "09"),
+          ("yosys-0.51+46", "rejected: non-constant condition")]
+    },
+    {
+      caseId := "loop_15_forever_delay"
+      profiles := ["iverilog-11.0", "verilator-4.038", "yosys-0.51+46"]
+      observations :=
+        [("iverilog-11.0", "q=1 at time 7"), ("verilator-4.038", "delay erased"),
+          ("yosys-0.51+46", "accepted, q unconnected")]
     }
   ]
 

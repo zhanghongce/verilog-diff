@@ -14,4 +14,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                                                                                                                     : ... In instance tb
    22 |     #1 begin
       |      ^
---- result: exit=0 timeout=False elapsed=0.026s ---
+--- result: exit=0 timeout=False elapsed=0.027s ---

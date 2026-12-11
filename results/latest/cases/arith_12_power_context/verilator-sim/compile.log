@@ -32,4 +32,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                : ... In instance power_context_dut
    13 |   assign small_signed_cast_power = $signed(4'h8) ** 3;
       |                                                  ^~
---- result: exit=0 timeout=False elapsed=1.269s ---
+--- result: exit=0 timeout=False elapsed=1.266s ---

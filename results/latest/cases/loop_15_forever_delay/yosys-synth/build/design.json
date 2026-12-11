@@ -1,0 +1,28 @@
+{
+  "creator": "Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)",
+  "modules": {
+    "forever_delay_dut": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/dut.v:1.1-9.10"
+      },
+      "ports": {
+        "q": {
+          "direction": "output",
+          "bits": [ 2 ]
+        }
+      },
+      "cells": {
+      },
+      "netnames": {
+        "q": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_15_forever_delay/sources/dut.v:1.37-1.38"
+          }
+        }
+      }
+    }
+  }
+}

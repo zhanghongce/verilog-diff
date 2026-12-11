@@ -6,7 +6,7 @@ Status: Baseline A executed; next study cycle pending
 Source of scope: `project_scope.md`  
 Prepared: 2026-12-11
 
-Execution note: the initial 86-case Baseline A corpus, cross-tool report,
+Execution note: the initial 101-case Baseline A corpus, cross-tool report,
 reproducible harness, and compile-checked Lean semantic scaffold have been
 completed. Remaining items are version-sensitivity work and the deferred scope
 listed in `docs/scope-matrix.md`.

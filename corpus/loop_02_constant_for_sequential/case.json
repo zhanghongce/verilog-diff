@@ -1,0 +1,24 @@
+{
+  "id": "loop_02_constant_for_sequential",
+  "title": "Constant-bound for loop assigning sequential bits",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "constant_for_seq_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "constant_for_seq_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"q": 8},
+    "stimulus": [
+      {"label": "before", "set": {"clk": 0, "d": 150}, "outputs": ["q"]},
+      {"label": "after", "set": {"clk": 1, "d": 150}, "outputs": ["q"]}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-synth"],
+  "question": "Does a constant sequential for loop create the same eight-bit register update in simulation and synthesis?",
+  "repeat": 3,
+  "timeout": 90
+}

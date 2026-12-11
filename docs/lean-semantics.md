@@ -27,6 +27,10 @@ models:
 - Rejection versus scalar inference for undeclared procedural assignment
   targets.
 - Duplicate-wire and conflicting wire/reg declaration policies.
+- Dynamic-loop support, while-in-always support, named-block disable, and
+  SystemVerilog break/continue/do-while availability.
+- Timed `forever` behavior: simulation toggling versus Yosys acceptance with
+  an unconnected output.
 
 ## Semantic axes
 
@@ -52,6 +56,12 @@ models:
 | Undeclared procedural lvalue | Rejected | Rejected | Inferred as scalar net |
 | Duplicate identical wire declaration | Rejected | Accepted | Accepted |
 | Same name as wire and reg | Rejected | Rejected | Accepted |
+| Dynamic-bound procedural loops | Accepted | Accepted in simulation/lint | Rejected for synthesis |
+| Constant while inside `always` | Accepted | Accepted | Rejected outside constant functions |
+| Named-block disable as loop exit | Accepted | Accepted | Syntax rejected |
+| break/continue in 1800-2012 | `break` unsupported | Accepted | Rejected |
+| do-while in 1800-2012 | Accepted | Accepted | Syntax rejected |
+| Timed `forever` loop | Toggles over time | Delay erased in lint | Accepted with unconnected output |
 | `fork` / `join` | Accepted | Unsupported | Unsupported |
 | `pullup` | Accepted and resolved | Unsupported | Unsupported by tested front end |
 
@@ -85,6 +95,8 @@ design but does not provide the same runtime oracle as the two simulators.
     explicit in the effect semantics.
 14. Resolve module symbol declarations before module-item bodies, while keeping
     implicit-net inference and duplicate-declaration checks profile-specific.
+15. Keep simulation loop execution separate from synthesis loop unrolling and
+    realizability checks.
 
 ## Compile checks
 
@@ -106,6 +118,10 @@ The scaffold proves representative inequalities for:
 - `default_nettype none`: Icarus/Verilator reject; Yosys accepts.
 - Duplicate wire declaration: Icarus rejects; Verilator accepts.
 - Undeclared procedural lvalue: Icarus rejects; Yosys infers a scalar net.
+- Dynamic loop: Icarus/Verilator support; Yosys synthesis rejects.
+- Named-block disable: Icarus/Verilator support; Yosys rejects.
+- Verilator supports break/continue; tested Icarus/Yosys profiles do not.
+- Timed forever: Icarus toggles; Yosys accepts with an unconnected output.
 
 Run:
 
@@ -128,3 +144,5 @@ The next model increment should add:
 - Callable frames, static storage, argument modes, and copy-back scheduling.
 - A declaration environment with forward resolution, inferred-net events, and
   duplicate/conflict diagnostics.
+- A loop semantics parameterized by runtime execution versus bounded synthesis
+  unrolling, with explicit unsupported-control outcomes.

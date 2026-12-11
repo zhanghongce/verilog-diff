@@ -118,6 +118,6 @@ Output filename: /mnt/old_opt/bob_extra/verilog_language_model/results/latest/ca
 
 End of script. Logfile hash: 1694660c50, CPU: user 0.00s system 0.00s, MEM: 18.12 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
-Time spent: 41% 3x opt_expr (0 sec), 13% 2x read_verilog (0 sec), ...
+Time spent: 40% 3x opt_expr (0 sec), 13% 2x read_verilog (0 sec), ...
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.006s ---
+--- result: exit=0 timeout=False elapsed=0.005s ---

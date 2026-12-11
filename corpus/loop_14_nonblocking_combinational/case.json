@@ -1,0 +1,32 @@
+{
+  "id": "loop_14_nonblocking_combinational",
+  "title": "Combinational loop containing nonblocking assignments",
+  "category": "loops",
+  "priority": "P0",
+  "language": "1364-2005",
+  "top": "tb",
+  "yosys_top": "loop_nba_dut",
+  "sources": ["sources/dut.v", "sources/tb.v"],
+  "yosys_sources": ["sources/dut.v"],
+  "verilator_harness": {
+    "top": "loop_nba_dut",
+    "sources": ["sources/dut.v"],
+    "output_widths": {"y": 8},
+    "stimulus": [
+      {"label": "loop_nba", "set": {"a": 150}, "outputs": ["y"]}
+    ]
+  },
+  "yosys_eval": {
+    "top": "loop_nba_dut",
+    "sources": ["sources/dut.v"],
+    "input_widths": {"a": 8},
+    "outputs": ["y"],
+    "stimulus": [
+      {"label": "loop_nba", "set": {"a": 150}}
+    ]
+  },
+  "profiles": ["iverilog-sim", "verilator-lint", "verilator-sim", "yosys-eval"],
+  "question": "What behavior results when a combinational loop assigns its outputs nonblockingly?",
+  "repeat": 3,
+  "timeout": 90
+}

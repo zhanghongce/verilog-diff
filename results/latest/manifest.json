@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "started_unix": 1796965852,
-  "started_at": "2026-12-11T13:10:52+0800",
+  "started_unix": 1796966630,
+  "started_at": "2026-12-11T13:23:50+0800",
   "tool_versions": {
     "yosys": {
       "available": true,
@@ -28,8 +28,8 @@
     "platform": "linux",
     "cwd": "/mnt/old_opt/bob_extra/verilog_language_model"
   },
-  "finished_unix": 1796965957,
-  "case_count": 86,
+  "finished_unix": 1796966752,
+  "case_count": 101,
   "case_ids": [
     "arith_01_extension_context",
     "arith_02_mixed_compare",
@@ -86,6 +86,21 @@
     "func_05_default_input_width",
     "func_06_global_side_effect",
     "func_07_zero_arg_acceptance",
+    "loop_01_constant_for_combinational",
+    "loop_02_constant_for_sequential",
+    "loop_03_while_constant",
+    "loop_04_repeat_constant",
+    "loop_05_dynamic_for",
+    "loop_06_dynamic_while",
+    "loop_07_dynamic_repeat",
+    "loop_08_disable_named_block",
+    "loop_09_constant_function_while",
+    "loop_10_break_continue_1364",
+    "loop_11_break_continue_2012",
+    "loop_12_do_while_2012",
+    "loop_13_for_init_decl_2012",
+    "loop_14_nonblocking_combinational",
+    "loop_15_forever_delay",
     "mem_01_out_of_range_index",
     "mem_02_out_of_range_write",
     "net_01_multiple_driver",

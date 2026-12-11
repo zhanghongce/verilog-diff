@@ -1,0 +1,6 @@
+$ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_08_disable_named_block/iverilog-sim/build/sim.vvp
+
+--- stdout ---
+OBS disable_loop y=09
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.002s ---

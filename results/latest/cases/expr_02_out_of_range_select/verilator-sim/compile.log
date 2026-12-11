@@ -20,4 +20,4 @@ make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/l
                                                                                                                      : ... In instance tb
     9 |     selected_slice = value[11:8];
       |                           ^
---- result: exit=0 timeout=False elapsed=1.48s ---
+--- result: exit=0 timeout=False elapsed=1.487s ---

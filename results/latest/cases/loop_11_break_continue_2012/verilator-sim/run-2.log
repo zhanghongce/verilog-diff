@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_11_break_continue_2012/verilator-sim/build/sim
+
+--- stdout ---
+OBS break_continue y=09
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

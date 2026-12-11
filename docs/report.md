@@ -7,7 +7,7 @@ Language target: IEEE 1364-2005 plus selected IEEE 1800-2012 probes
 ## Executive summary
 
 The three tools cannot be treated as interchangeable implementations of one
-semantic function. Across 86 executable probes, the study found differences in
+semantic function. Across 101 executable probes, the study found differences in
 front-end acceptance, value representation, initial state, expression edge
 cases, event scheduling, net resolution, and synthesis interpretation.
 
@@ -31,6 +31,8 @@ The callable extension found differences in static-local lifetime, recursion,
 task output copy behavior, timing, and actual-argument evaluation order.
 The declaration extension found different implicit-net and duplicate-
 declaration policies.
+The loop extension found simulation/synthesis subset differences and one
+accepted Yosys synthesis with an unconnected timed-loop output.
 These are not all specification violations. Several reflect explicit tool
 design choices, especially Verilator's synthesis-oriented two-state and
 delay-free execution model.
@@ -74,6 +76,7 @@ outcome rather than hidden as a harness failure.
 |---|---:|
 | Front end | 5 |
 | Declarations | 14 |
+| Loops | 15 |
 | Values | 6 |
 | Expressions | 4 |
 | Procedural assignment | 2 |
@@ -86,7 +89,7 @@ outcome rather than hidden as a harness failure.
 | Arithmetic | 12 |
 | Multiple assignment and drivers | 9 |
 | Tasks | 9 |
-| Total | 86 |
+| Total | 101 |
 
 ## Key findings
 
@@ -337,6 +340,51 @@ See:
 - [F-DECL-05](findings/declarations/F-DECL-05-procedural-inference.md)
 - [F-DECL-06](findings/declarations/F-DECL-06-conflicts-and-blocks.md)
 
+### Loop execution and synthesis
+
+Bounded loops that all tools accepted agreed in the tested cases:
+
+| Loop | Result |
+|---|---:|
+| Eight-iteration combinational `for` reversing `96` | `69` |
+| Constant sequential `for` assigning eight register bits | `96` |
+| Constant `repeat(8)` | `69` |
+| `while` inside a constant function | `69` |
+| Combinational loop with nonblocking bit assignments | `69` |
+
+Synthesis support diverged:
+
+| Loop form | Icarus | Verilator | Yosys |
+|---|---|---|---|
+| `for` bounded by runtime input | Simulates | Simulates/lints | Rejected: nonconstant condition |
+| `while` bounded by runtime input | Simulates | Simulates/lints | Rejected |
+| Runtime-count `repeat` | Simulates | Simulates/lints | Rejected |
+| Constant-condition `while` in `always` | Simulates | Simulates | Rejected outside constant functions |
+| Named-block `disable` as loop exit | Simulates | Simulates | Syntax rejected |
+| break/continue in 1800-2012 | `break` unsupported | Accepted | Rejected |
+| do-while in 1800-2012 | Accepted | Accepted | Syntax rejected |
+| Loop-local integer in `for` initializer | Accepted | Accepted | Accepted |
+
+Verilator lint accepts the dynamic loops as simulation constructs; it is not a
+synthesis success oracle. Yosys supports constant `for` and `repeat`, while
+inside constant functions, but rejects the tested procedural `while`.
+
+The most important accepted-synthesis difference is the timed `forever` loop:
+
+- Icarus toggles `q` at simulation time.
+- Verilator lint accepts it while warning that the delay is ignored.
+- Yosys accepts synthesis, but the resulting output `q` has no driver and cannot
+  be evaluated.
+
+See:
+
+- [F-LOOP-01](findings/loops/F-LOOP-01-bounded-agreement.md)
+- [F-LOOP-02](findings/loops/F-LOOP-02-while-in-always.md)
+- [F-LOOP-03](findings/loops/F-LOOP-03-dynamic-bounds.md)
+- [F-LOOP-04](findings/loops/F-LOOP-04-disable.md)
+- [F-LOOP-05](findings/loops/F-LOOP-05-sv-controls.md)
+- [F-LOOP-06](findings/loops/F-LOOP-06-forever.md)
+
 ### Incomplete logic retains state and infers hardware
 
 Icarus retained prior values with X startup. Verilator retained prior values
@@ -394,19 +442,25 @@ The Lean scaffold currently distinguishes:
 | Undeclared procedural lvalue | Rejected | Rejected | Inferred scalar |
 | Duplicate identical wire declaration | Rejected | Accepted | Accepted |
 | Same name as wire and reg | Rejected | Rejected | Accepted |
+| Dynamic-bound procedural loops | Accepted | Accepted in simulation/lint | Rejected for synthesis |
+| Named-block disable loop exit | Accepted | Accepted | Rejected |
+| break/continue in 1800-2012 | `break` unsupported | Accepted | Rejected |
+| do-while in 1800-2012 | Accepted | Accepted | Rejected |
+| Timed `forever` loop | Toggles over time | Delay erased in lint | Accepted, output unconnected |
 
 These are observed profile points, not exhaustive claims about every construct
 or release.
 
 ## Lean handoff
 
-`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves fifteen
+`lean/VerilogSemantics.lean` compiles with Lean 4.35.0 and proves nineteen
 representative profile inequalities: division by zero, out-of-range selection,
 delay, initial storage, conflicting drivers, unsized based extension, and
 unsigned unary-minus power context, plus tri-state and cross-process NBA
 resolution, callable-local lifetime, actual-argument order, and nonblocking
 task-output copy behavior, implicit-net policy, duplicate declarations, and
-procedural lvalue inference.
+procedural lvalue inference, dynamic-loop support, named-block disable,
+break/continue support, and timed-forever realizability.
 
 The immediate modelling requirements are:
 
@@ -423,6 +477,8 @@ The immediate modelling requirements are:
    ordering.
 9. Build a declaration environment before resolving module-item bodies, while
    retaining profile-specific implicit-net and duplicate-declaration checks.
+10. Separate runtime loop execution from synthesis unrolling and require an
+    explicit realizability result for accepted synthesized loops.
 
 See [lean-semantics.md](lean-semantics.md).
 

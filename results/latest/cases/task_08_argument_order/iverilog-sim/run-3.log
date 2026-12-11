@@ -3,4 +3,4 @@ $ vvp -n /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/task
 --- stdout ---
 OBS argument_order first=01 second=02 counter=02
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

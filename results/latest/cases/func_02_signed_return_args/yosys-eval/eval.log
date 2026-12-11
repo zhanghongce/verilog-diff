@@ -138,7 +138,7 @@ Eval result: \signed_arg_return = 16'1111111110001000.
 Eval result: \signed_narrow_arg_return = 16'1111111111111000.
 Eval result: \unsigned_arg_return = 16'0000000010001000.
 
-End of script. Logfile hash: 63e3afb4da, CPU: user 0.00s system 0.00s, MEM: 18.25 MB peak
+End of script. Logfile hash: 63e3afb4da, CPU: user 0.00s system 0.00s, MEM: 18.50 MB peak
 Yosys 0.51+46 (git sha1 f92ad7d90, g++ 11.4.0-1ubuntu1~22.04 -fPIC -O3)
 Time spent: 36% 4x opt_expr (0 sec), 15% 2x read_verilog (0 sec), ...
 --- stderr ---

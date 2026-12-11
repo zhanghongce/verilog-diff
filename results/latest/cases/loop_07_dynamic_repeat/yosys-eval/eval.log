@@ -1,0 +1,18 @@
+$ yosys -Q -p 'read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_07_dynamic_repeat/sources/dut.v
+hierarchy -check -top dynamic_repeat_dut
+proc
+opt
+eval -set a 8'"'"'h96 -set count 4'"'"'h5 dynamic_repeat_dut'
+
+--- stdout ---
+
+-- Running command `read_verilog /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_07_dynamic_repeat/sources/dut.v
+hierarchy -check -top dynamic_repeat_dut
+proc
+opt
+eval -set a 8'h96 -set count 4'h5 dynamic_repeat_dut' --
+
+1. Executing Verilog-2005 frontend: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_07_dynamic_repeat/sources/dut.v
+--- stderr ---
+/mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_07_dynamic_repeat/sources/dut.v:0: ERROR: Repeat loops outside must have constant repeat counts!
+--- result: exit=1 timeout=False elapsed=0.004s ---

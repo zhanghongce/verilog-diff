@@ -10,4 +10,4 @@ OBS constants yz1=1
 OBS constants yzz=z
 OBS constants y0z=0
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.002s ---
+--- result: exit=0 timeout=False elapsed=0.003s ---

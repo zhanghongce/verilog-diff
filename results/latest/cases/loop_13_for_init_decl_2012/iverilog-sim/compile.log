@@ -1,0 +1,5 @@
+$ iverilog -g2012 -s tb -o /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_13_for_init_decl_2012/iverilog-sim/build/sim.vvp /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_13_for_init_decl_2012/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_13_for_init_decl_2012/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.004s ---

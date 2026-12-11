@@ -1,0 +1,7 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_02_constant_for_sequential/verilator-sim/build/sim
+
+--- stdout ---
+OBS before q=00
+OBS after q=96
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

@@ -38,4 +38,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
     9 |     #0 $display("OBS implicit_select y=%h", y);
       |      ^
 %Error: Exiting due to 4 error(s)
---- result: exit=1 timeout=False elapsed=0.025s ---
+--- result: exit=1 timeout=False elapsed=0.026s ---

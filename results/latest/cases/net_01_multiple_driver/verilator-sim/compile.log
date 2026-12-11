@@ -11,4 +11,4 @@ ranlib Vmulti_driver_dut__ALL.a
 g++    sim_main.o verilated.o Vmulti_driver_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/net_01_multiple_driver/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.276s ---
+--- result: exit=0 timeout=False elapsed=1.268s ---

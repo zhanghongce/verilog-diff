@@ -2,4 +2,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
 
 --- stdout ---
 --- stderr ---
---- result: exit=0 timeout=False elapsed=0.025s ---
+--- result: exit=0 timeout=False elapsed=0.026s ---

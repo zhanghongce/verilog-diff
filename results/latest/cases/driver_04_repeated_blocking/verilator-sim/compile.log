@@ -11,4 +11,4 @@ ranlib Vrepeated_blocking_dut__ALL.a
 g++    sim_main.o verilated.o Vrepeated_blocking_dut__ALL.a      -o sim
 make: Leaving directory '/mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/driver_04_repeated_blocking/verilator-sim/build'
 --- stderr ---
---- result: exit=0 timeout=False elapsed=1.289s ---
+--- result: exit=0 timeout=False elapsed=1.268s ---

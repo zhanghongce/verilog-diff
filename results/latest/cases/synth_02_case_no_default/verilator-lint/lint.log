@@ -13,4 +13,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                                                                                                                      : ... Suggest blocking assignments (=)
    15 |     done <= 1'b1;
       |          ^~
---- result: exit=0 timeout=False elapsed=0.026s ---
+--- result: exit=0 timeout=False elapsed=0.027s ---

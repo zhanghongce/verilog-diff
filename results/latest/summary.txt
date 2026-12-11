@@ -322,6 +322,95 @@ func_07_zero_arg_acceptance: Zero-input function acceptance
   verilator-sim    accepted           zero_arg result=a5
   yosys-read       accepted           -
 
+loop_01_constant_for_combinational: Constant-bound for loop in combinational logic
+  iverilog-sim     accepted           constant_for y=69
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           reverse y=69
+  yosys-eval       accepted           reverse y=69
+
+loop_02_constant_for_sequential: Constant-bound for loop assigning sequential bits
+  iverilog-sim     accepted           constant_for_seq q=96
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           before q=00 | after q=96
+  yosys-synth      accepted           $dff=1
+
+loop_03_while_constant: Constant-bound while loop
+  iverilog-sim     accepted           constant_while y=69
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           while y=69
+  yosys-eval       rejected           -
+
+loop_04_repeat_constant: Constant repeat loop
+  iverilog-sim     accepted           constant_repeat y=69
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           repeat y=69
+  yosys-eval       accepted           repeat y=69
+
+loop_05_dynamic_for: Runtime-bounded for loop in combinational logic
+  iverilog-sim     accepted           dynamic_for y=09
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           dynamic y=09
+  yosys-eval       rejected           -
+
+loop_06_dynamic_while: Runtime-bounded while loop in combinational logic
+  iverilog-sim     accepted           dynamic_while y=09
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           dynamic y=09
+  yosys-eval       rejected           -
+
+loop_07_dynamic_repeat: Runtime-count repeat loop in combinational logic
+  iverilog-sim     accepted           dynamic_repeat y=09
+  verilator-lint   accepted           4 warning(s)
+  verilator-sim    accepted           dynamic y=09
+  yosys-eval       rejected           -
+
+loop_08_disable_named_block: Loop exit using disable of a named block
+  iverilog-sim     accepted           disable_loop y=09
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           disable y=09
+  yosys-eval       rejected           -
+
+loop_09_constant_function_while: While loop inside a constant function
+  iverilog-sim     accepted           while_function y=69
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           while_function y=69
+  yosys-eval       accepted           while_function y=69
+
+loop_10_break_continue_1364: break and continue under Verilog-2005 mode
+  iverilog-sim     rejected           -
+  verilator-lint   rejected           1 warning(s)
+  yosys-read       rejected           -
+
+loop_11_break_continue_2012: break and continue under SystemVerilog-2012 mode
+  iverilog-sim     rejected           -
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           break_continue y=09
+  yosys-eval       rejected           -
+
+loop_12_do_while_2012: SystemVerilog do-while loop
+  iverilog-sim     accepted           do_while y=69
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           do_while y=69
+  yosys-eval       rejected           -
+
+loop_13_for_init_decl_2012: Loop-local integer declared in for initializer
+  iverilog-sim     accepted           for_decl y=69
+  verilator-lint   accepted           2 warning(s)
+  verilator-sim    accepted           for_decl y=69
+  yosys-eval       accepted           for_decl y=69
+
+loop_14_nonblocking_combinational: Combinational loop containing nonblocking assignments
+  iverilog-sim     accepted           loop_nba y=69
+  verilator-lint   accepted           3 warning(s)
+  verilator-sim    accepted           loop_nba y=69
+  yosys-eval       accepted           loop_nba y=69
+
+loop_15_forever_delay: Timed forever loop in an always block
+  iverilog-sim     accepted           forever_delay q=1
+  verilator-lint   accepted           4 warning(s)
+  yosys-eval       evaluation-incomplete -
+  yosys-synth      accepted           -
+
 mem_01_out_of_range_index: Out-of-range memory read
   iverilog-sim     accepted           out_of_range_memory data=xx
   verilator-lint   accepted           4 warning(s)

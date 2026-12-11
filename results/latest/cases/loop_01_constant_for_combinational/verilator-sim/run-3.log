@@ -1,0 +1,6 @@
+$ /mnt/old_opt/bob_extra/verilog_language_model/results/latest/cases/loop_01_constant_for_combinational/verilator-sim/build/sim
+
+--- stdout ---
+OBS reverse y=69
+--- stderr ---
+--- result: exit=0 timeout=False elapsed=0.001s ---

@@ -1,0 +1,16 @@
+$ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_10_break_continue_1364/sources/dut.v /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_10_break_continue_1364/sources/tb.v
+
+--- stdout ---
+--- stderr ---
+%Warning-DECLFILENAME: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_10_break_continue_1364/sources/dut.v:1:8: Filename 'dut' does not match MODULE name: 'break_continue_dut'
+    1 | module break_continue_dut(
+      |        ^~~~~~~~~~~~~~~~~~
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_10_break_continue_1364/sources/dut.v:11:9: Can't find definition of task/function: 'continue'
+   11 |         continue;
+      |         ^~~~~~~~
+%Error: /mnt/old_opt/bob_extra/verilog_language_model/corpus/loop_10_break_continue_1364/sources/dut.v:13:9: Can't find definition of task/function: 'break'
+   13 |         break;
+      |         ^~~~~
+%Error: Exiting due to 2 error(s)
+--- result: exit=1 timeout=False elapsed=0.026s ---

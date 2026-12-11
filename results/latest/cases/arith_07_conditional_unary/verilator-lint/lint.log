@@ -54,4 +54,4 @@ $ verilator --lint-only -Wall -Wno-fatal --language 1364-2005 --top-module tb /m
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:4:13:      Example path: tb.b
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/dut.v:12:21:      Example path: ASSIGNW
                     /mnt/old_opt/bob_extra/verilog_language_model/corpus/arith_07_conditional_unary/sources/tb.v:6:15:      Example path: tb.cond_mixed
---- result: exit=0 timeout=False elapsed=0.027s ---
+--- result: exit=0 timeout=False elapsed=0.026s ---
